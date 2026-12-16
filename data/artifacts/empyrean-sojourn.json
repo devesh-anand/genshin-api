@@ -1,0 +1,36 @@
+{
+  "id": 15050,
+  "name": "Empyrean Sojourn",
+  "rarity": 5,
+  "bonus": {
+    "2pc": "Energy Recharge +20%.",
+    "4pc": "Increases the equipping character's Elemental Skill and Elemental Burst DMG by 25%.\nThis may gain completely new blessings once the Xiao Lanterns rise high in the sky once more..."
+  },
+  "pieces": {
+    "flower": {
+      "name": "Blossom of the Ephemeral Dawn",
+      "description": "A delicate flower carved from jade, once gifted by a certain musician to a dear friend as a keepsake.",
+      "img": "https://gi.deve.sh/artifacts/empyrean-sojourn/flower.png"
+    },
+    "plume": {
+      "name": "Plume of the Crystal Rill",
+      "description": "A feather embellished with jade, once kept beside the tuning pegs of a certain musician's instrument.",
+      "img": "https://gi.deve.sh/artifacts/empyrean-sojourn/plume.png"
+    },
+    "sands": {
+      "name": "Sundial of the Lingering Hours",
+      "description": "A jade sundial, whose shadow can tell no time once the sun has slipped beyond the horizon.",
+      "img": "https://gi.deve.sh/artifacts/empyrean-sojourn/sands.png"
+    },
+    "goblet": {
+      "name": "Goblet of Vernal Splendor",
+      "description": "A jade goblet, once placed beside a certain musician's instrument.",
+      "img": "https://gi.deve.sh/artifacts/empyrean-sojourn/goblet.png"
+    },
+    "circlet": {
+      "name": "Circlet of the Sunlit Firmament",
+      "description": "A finely wrought jade hairpiece, once held dear by a certain musician, who kept it carefully tucked away in a dressing case.",
+      "img": "https://gi.deve.sh/artifacts/empyrean-sojourn/circlet.png"
+    }
+  }
+}

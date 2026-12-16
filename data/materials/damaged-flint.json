@@ -4,7 +4,9 @@
   "description": "A flint that is damaged, yet clearly has been carefully preserved.\nIt is said that Aberrant Chimeric Monsters retain some of the traits of their constituent creatures. For instance, their soft-bodied parts may instinctively seek out hard materials to form an almost indestructible shell, while the parts resembling sea otters naturally retain a favorite stone, holding on to it until they have no choice but to let go of the little pocket beneath their armpit.",
   "rarity": 4,
   "category": "boss-drop",
-  "dropped_by": [],
+  "dropped_by": [
+    "chimeric-shellspinner"
+  ],
   "used_by": {
     "characters": [
       "danica"

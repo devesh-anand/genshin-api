@@ -1,0 +1,21 @@
+{
+  "id": 29170101,
+  "name": "Matrix of Eternally Transcendent Algorithms",
+  "description": "An illusion born of light-suffused thought.",
+  "type": "Boss",
+  "drops": [
+    "borderland-sword-billet",
+    "borderland-bow-billet",
+    "borderland-claymore-billet",
+    "borderland-catalyst-billet",
+    "borderland-polearm-billet",
+    "shivada-jade-sliver",
+    "shivada-jade-fragment",
+    "shivada-jade-chunk",
+    "shivada-jade-gemstone",
+    "effulgent-illusions-armor",
+    "effulgent-illusions-crown",
+    "effulgent-illusions-essence"
+  ],
+  "img": "https://gi.deve.sh/enemies/matrix-of-eternally-transcendent-algorithms/icon.png"
+}
