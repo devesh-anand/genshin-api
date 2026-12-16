@@ -1,0 +1,22 @@
+{
+  "id": 113096,
+  "name": "Effulgent Illusion's Essence",
+  "description": "The essence that emerged from the core of the Matrix of Eternally Transcendent Algorithms after it was subdued.\nThe essence of illusion is both past and future, both the fading memories of countless millennia and the designs that lead to the end of the world. For it understands that the small realm cradled in that cold embrace has now become more important than the entire universe.",
+  "rarity": 5,
+  "category": "weekly-boss-drop",
+  "dropped_by": [
+    "matrix-of-eternally-transcendent-algorithms"
+  ],
+  "used_by": {
+    "characters": [],
+    "weapons": []
+  },
+  "img": "https://gi.deve.sh/materials/effulgent-illusions-essence/icon.png",
+  "family": null,
+  "tier": null,
+  "source": {
+    "type": "boss",
+    "description": "Lv. 70+ Matrix of Eternally Transcendent Algorithms Challenge Reward"
+  },
+  "craft": null
+}

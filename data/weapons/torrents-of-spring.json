@@ -1,0 +1,160 @@
+{
+  "id": 12517,
+  "name": "Torrents of Spring",
+  "description": "A colossal sword as weighty as a ship's anchor. Legend has it that it once belonged to the founder of Port Belovodye.",
+  "rarity": 5,
+  "type": "Claymore",
+  "type_key": "Claymore",
+  "sub_stat": "ATK%",
+  "sub_stat_key": "FIGHT_PROP_ATTACK_PERCENT",
+  "base_atk": 49.1,
+  "passive_name": "Wavebreaking Thunder",
+  "passive_desc": "The equipping character's ATK is increased by 16%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 20%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 16% ATK and the active party member an additional 20% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+  "passive_upgrades": [
+    "The equipping character's ATK is increased by 16%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 20%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 16% ATK and the active party member an additional 20% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+    "The equipping character's ATK is increased by 20%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 25%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 20% ATK and the active party member an additional 25% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+    "The equipping character's ATK is increased by 24%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 30%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 24% ATK and the active party member an additional 30% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+    "The equipping character's ATK is increased by 28%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 35%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 28% ATK and the active party member an additional 35% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+    "The equipping character's ATK is increased by 32%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 40%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 32% ATK and the active party member an additional 40% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+  ],
+  "img": {
+    "icon": "https://gi.deve.sh/weapons/torrents-of-spring/icon.png",
+    "icon-awaken": "https://gi.deve.sh/weapons/torrents-of-spring/icon-awaken.png"
+  },
+  "ascension_costs": [
+    {
+      "phase": 1,
+      "max_level": 40,
+      "mora": 10000,
+      "materials": [
+        {
+          "slug": "chimeric-core",
+          "quantity": 3
+        },
+        {
+          "slug": "accreted-fragment",
+          "quantity": 5
+        },
+        {
+          "slug": "rise-of-the-pale-star-army",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "max_level": 50,
+      "mora": 20000,
+      "materials": [
+        {
+          "slug": "chimeric-core",
+          "quantity": 12
+        },
+        {
+          "slug": "accreted-fragment",
+          "quantity": 18
+        },
+        {
+          "slug": "muster-of-the-pale-star-army",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "max_level": 60,
+      "mora": 30000,
+      "materials": [
+        {
+          "slug": "symbiotic-chimeric-nucleus",
+          "quantity": 9
+        },
+        {
+          "slug": "accreted-mass",
+          "quantity": 9
+        },
+        {
+          "slug": "muster-of-the-pale-star-army",
+          "quantity": 9
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "max_level": 70,
+      "mora": 45000,
+      "materials": [
+        {
+          "slug": "symbiotic-chimeric-nucleus",
+          "quantity": 14
+        },
+        {
+          "slug": "accreted-mass",
+          "quantity": 18
+        },
+        {
+          "slug": "clarion-of-the-pale-star-army",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "max_level": 80,
+      "mora": 55000,
+      "materials": [
+        {
+          "slug": "prime-chimeric-nexus",
+          "quantity": 9
+        },
+        {
+          "slug": "accreted-growth",
+          "quantity": 14
+        },
+        {
+          "slug": "clarion-of-the-pale-star-army",
+          "quantity": 9
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "max_level": 90,
+      "mora": 65000,
+      "materials": [
+        {
+          "slug": "prime-chimeric-nexus",
+          "quantity": 18
+        },
+        {
+          "slug": "accreted-growth",
+          "quantity": 27
+        },
+        {
+          "slug": "triumph-of-the-pale-star-army",
+          "quantity": 6
+        }
+      ]
+    }
+  ],
+  "growth": {
+    "atk": {
+      "init": 49.1377,
+      "curve": "GROW_CURVE_ATTACK_303"
+    },
+    "sub_stat": {
+      "init": 0.036,
+      "curve": "GROW_CURVE_CRITICAL_301"
+    },
+    "ascension_atk": [
+      0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "max_level": 90
+  }
+}

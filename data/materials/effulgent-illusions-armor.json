@@ -1,0 +1,22 @@
+{
+  "id": 113094,
+  "name": "Effulgent Illusion's Armor",
+  "description": "Armor that fell from the body of the Matrix of Eternally Transcendent Algorithms after it was subdued.\nThe armor of illusion is both a wall and a prison, the armor of righteousness and the cloak of vengeance. For it repays each according to their deeds, so that from the setting of the sun, the name of the king of the heavens shall be feared, and from the rising of the sun, the glory of heaven's supreme truth shall be revered.",
+  "rarity": 5,
+  "category": "weekly-boss-drop",
+  "dropped_by": [
+    "matrix-of-eternally-transcendent-algorithms"
+  ],
+  "used_by": {
+    "characters": [],
+    "weapons": []
+  },
+  "img": "https://gi.deve.sh/materials/effulgent-illusions-armor/icon.png",
+  "source": {
+    "type": "boss",
+    "description": "Lv. 70+ Matrix of Eternally Transcendent Algorithms Challenge Reward"
+  },
+  "craft": null,
+  "family": null,
+  "tier": null
+}

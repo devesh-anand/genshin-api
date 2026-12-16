@@ -1,0 +1,18 @@
+{
+  "id": 26311001,
+  "name": "Chimeric Shellspinner",
+  "description": "An aberrant chimeric monster, a product of bio-alchemy abandoned in the coastal waters.\nIt is said that this species was originally engineered to serve as a maritime patrol force, but the creatures produced proved too frail to endure the bitter cold of the northern icy seas.\nOnly one survived long enough to develop the ability to regulate its own body temperature. There, amid dark ocean currents unknown to any observer, it continued to grow and evolve until it finally took on the form seen today.",
+  "type": "Beast",
+  "drops": [
+    "agnidus-agate-sliver",
+    "agnidus-agate-fragment",
+    "agnidus-agate-chunk",
+    "agnidus-agate-gemstone",
+    "shivada-jade-sliver",
+    "shivada-jade-fragment",
+    "shivada-jade-chunk",
+    "shivada-jade-gemstone",
+    "damaged-flint"
+  ],
+  "img": "https://gi.deve.sh/enemies/chimeric-shellspinner/icon.png"
+}
