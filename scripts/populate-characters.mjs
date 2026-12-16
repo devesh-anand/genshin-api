@@ -18,6 +18,7 @@ import { fileURLToPath } from 'url';
 import { BUCKET, PUBLIC_URL } from './lib/r2.mjs';
 import { cleanText } from './lib/text.mjs';
 import { USER_AGENT, isReleased } from './lib/source.mjs';
+import { talentSlots } from './lib/talents.mjs';
 
 dotenv.config();
 
@@ -158,14 +159,7 @@ async function processCharacter(charId, charRoute, existing) {
 
    process.stdout.write(`\n→ ${slug.padEnd(24)}`);
 
-   let d;
-   try {
-      const res = await fetchJSON(`${YATTA}/api/v2/en/avatar/${charId}`);
-      d = res.data;
-   } catch (e) {
-      process.stdout.write(` FETCH_ERROR: ${e.message}`);
-      return;
-   }
+   const { data: d } = await fetchJSON(`${YATTA}/api/v2/en/avatar/${charId}`);
    // Never add unreleased content, however this script was invoked (list, slug or raw ID)
    if (!isReleased(d)) {
       process.stdout.write(' SKIPPED: not released yet');
@@ -183,77 +177,23 @@ async function processCharacter(charId, charRoute, existing) {
    const nation = !region || region === 'MAINACTOR' ? 'Unknown' : titleCase(region);
    const yattaUI = `${YATTA}/assets/UI`;
 
-   // talent is a 0-indexed array:
-   //   [0] Normal Attack  [1] Elemental Skill  [2] Elemental Burst
-   //   [3] Passive A1     [4] Passive A4       [5] Passive (auto/utility)
-   const talents = Array.isArray(d.talent) ? d.talent : Object.values(d.talent || {});
-
    const talentImg = (icon, r2name) =>
       tryImg([`${yattaUI}/${icon}.png`, `${ENKA}/${icon}.png`], `${slug}/${r2name}`);
 
-   // ── Skill Talents ────────────────────────────────────────────────────────────
-   const skillTalents = [
-      {
-         name: talents[0]?.name || 'Normal Attack',
-         unlock: 'Normal Attack',
-         description: cleanText(talents[0]?.description),
-         upgrades: [],
-         type: 'NORMAL_ATTACK',
-         img: talents[0]?.icon
-            ? await talentImg(talents[0].icon, 'talent-1.png')
-            : `${PUBLIC_URL}/${slug}/talent-1.png`,
-      },
-      {
-         name: talents[1]?.name || 'Elemental Skill',
-         unlock: 'Elemental Skill',
-         description: cleanText(talents[1]?.description),
-         upgrades: [],
-         type: 'ELEMENTAL_SKILL',
-         img: talents[1]?.icon
-            ? await talentImg(talents[1].icon, 'talent-skill.png')
-            : `${PUBLIC_URL}/${slug}/talent-skill.png`,
-      },
-      {
-         name: talents[2]?.name || 'Elemental Burst',
-         unlock: 'Elemental Burst',
-         description: cleanText(talents[2]?.description),
-         upgrades: [],
-         type: 'ELEMENTAL_BURST',
-         img: talents[2]?.icon
-            ? await talentImg(talents[2].icon, 'talent-burst.png')
-            : `${PUBLIC_URL}/${slug}/talent-burst.png`,
-      },
-   ];
-
-   // ── Passive Talents ──────────────────────────────────────────────────────────
-   const passiveTalents = [
-      {
-         name: talents[3]?.name || '',
-         unlock: 'Unlocked at Ascension 1',
-         description: cleanText(talents[3]?.description),
-         level: 1,
-         img: talents[3]?.icon
-            ? await talentImg(talents[3].icon, 'talent-passive-1.png')
-            : `${PUBLIC_URL}/${slug}/talent-passive-1.png`,
-      },
-      {
-         name: talents[4]?.name || '',
-         unlock: 'Unlocked at Ascension 4',
-         description: cleanText(talents[4]?.description),
-         level: 4,
-         img: talents[4]?.icon
-            ? await talentImg(talents[4].icon, 'talent-passive-2.png')
-            : `${PUBLIC_URL}/${slug}/talent-passive-2.png`,
-      },
-      {
-         name: talents[5]?.name || '',
-         unlock: 'Unlocked Automatically',
-         description: cleanText(talents[5]?.description),
-         img: talents[5]?.icon
-            ? await talentImg(talents[5].icon, 'talent-passive-0.png')
-            : `${PUBLIC_URL}/${slug}/talent-passive-0.png`,
-      },
-   ];
+   // ── Talents ──────────────────────────────────────────────────────────────────
+   // Slots come from each talent's type, not its position (scripts/lib/talents.mjs)
+   const slots = talentSlots(d.talent);
+   const fill = async ({ from, file, fields }, extra = {}) => ({
+      name: from.name,
+      ...fields,
+      description: cleanText(from.description),
+      ...extra,
+      img: from.icon ? await talentImg(from.icon, file) : null,
+   });
+   const skillTalents = [];
+   for (const slot of slots.skillTalents) skillTalents.push(await fill(slot, { upgrades: [] }));
+   const passiveTalents = [];
+   for (const slot of slots.passiveTalents) passiveTalents.push(await fill(slot));
 
    // ── Constellations ───────────────────────────────────────────────────────────
    const constArr = Array.isArray(d.constellation)
@@ -345,6 +285,8 @@ async function processCharacter(charId, charRoute, existing) {
       constellations,
       vision_key: vision ? vision.toUpperCase() : null,
       weapon_type: weaponInfo.key,
+      // The game's avatar ID: later scripts use it to find this character without yatta's list
+      id: Number(charId),
       img: {
          card,
          constellation: constellationImg,
@@ -402,6 +344,7 @@ async function main() {
          processed++;
       } catch (e) {
          console.error(`\n  ERROR processing ${getSlug(char.route)}: ${e.message}`);
+         process.exitCode = 1;
       }
       await sleep(800); // respectful rate limiting
    }

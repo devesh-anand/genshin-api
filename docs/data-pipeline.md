@@ -105,7 +105,8 @@ All images are downloaded and re-uploaded to R2. The public R2 URL never changes
   the highest one yatta lists, and every character must have a yatta `release` time in the past
   (`isReleased` in `scripts/lib/source.mjs`); `populate-characters.mjs` re-checks it, so a run by raw
   ID can't add an unreleased character either. Weapons, materials, enemies and artifact sets come
-  only from yatta's public lists (they have no release field to check).
+  only from yatta's public lists (they have no release field to check) — except materials that a
+  released character or weapon's costs name, which are fetched by ID when the list lacks them.
 - **One honest User-Agent.** Every request sends `USER_AGENT` from `scripts/lib/source.mjs` (project
   name + repo URL) — never a browser string. `scripts/lib/source.test.js` fails if a script
   hard-codes its own.
@@ -113,7 +114,7 @@ All images are downloaded and re-uploaded to R2. The public R2 URL never changes
 
 ## Scripts
 
-For a normal patch update, run `node scripts/sync.mjs` (also runs weekly via `.github/workflows/sync.yml`). It finds new characters, weapons, materials and enemies on yatta.moe and calls `populate-characters` + `add-character-costs` (then `add-game-ids` for any character missing game IDs), `populate-weapons` + `add-weapon-costs`, `populate-materials` and `populate-enemies`. It does **not** handle traveler variants, so run `fix-traveler.mjs` by hand when a new traveler element ships. The per-script sections below are for that and for one-off fixes.
+For a normal patch update, run `node scripts/sync.mjs` (also runs weekly via `.github/workflows/sync.yml`). It finds new characters, weapons, materials and enemies on yatta.moe and calls `populate-characters` + `add-character-costs` (then `add-game-ids` for any character missing game IDs), `populate-weapons` + `add-weapon-costs`, `populate-materials` and `populate-enemies`. On patch day yatta's lists lag behind its detail pages, so materials that new costs name but the list lacks are then fetched by ID (`populate-materials.mjs <id>…`). It does **not** handle traveler variants, so run `fix-traveler.mjs` by hand when a new traveler element ships. The per-script sections below are for that and for one-off fixes.
 
 
 ### `scripts/populate-characters.mjs`
@@ -126,6 +127,10 @@ node scripts/populate-characters.mjs nahida    # one character
 ```
 
 - Fetches data from yatta.moe
+- Sorts talents by type and skips nameless entries (`scripts/lib/talents.mjs`), never by position: yatta's
+  list can hold placeholder buttons, extra combat actions and any number of passives. An unreadable list is
+  an error, not a record with blanks. Extra combat actions become `skillTalents` entries without `type`/`id`
+- Writes the game `id`, so the later scripts find the character even while yatta's list lacks it
 - Card, portrait and constellation art: tries the wiki first (`{Name}_Card.png`, `{Name}_Portrait.png`, `{ConstellationName}.png`), falls back to Enka/yatta if the wiki doesn't have it yet
 - Other images (icons, splash, talents, constellation icons) from Enka/yatta
 - Uploads to R2

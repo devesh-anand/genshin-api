@@ -100,8 +100,9 @@ function extractTalentCosts(talentObj, matMap) {
 }
 
 // Resolve the yatta API ID for a character file.
-// Handles aether-*, lumine-*, traveler-* (mapped to aether), and regular characters.
-function resolveYattaId(slug, charName, yattaByName) {
+// Handles aether-*, lumine-*, traveler-* (mapped to aether), and regular characters. Those use the
+// record's own game ID first: yatta's list can lag behind its detail pages.
+function resolveYattaId(slug, charData, yattaByName) {
   const aetherMatch = slug.match(/^aether-(\w+)$/);
   if (aetherMatch) return `10000005-${aetherMatch[1]}`;
 
@@ -112,7 +113,7 @@ function resolveYattaId(slug, charName, yattaByName) {
   const travelerMatch = slug.match(/^traveler-(\w+)$/);
   if (travelerMatch) return `10000005-${travelerMatch[1]}`;
 
-  return yattaByName.get(charName) ?? null;
+  return charData.id ?? yattaByName.get(charData.name) ?? null;
 }
 
 async function main() {
@@ -153,7 +154,7 @@ async function main() {
       continue;
     }
 
-    const yattaId = resolveYattaId(slug, charData.name, yattaByName);
+    const yattaId = resolveYattaId(slug, charData, yattaByName);
     if (!yattaId) {
       console.log(`\n⚠ No yatta ID for ${slug} (name: "${charData.name}")`);
       failed++;
@@ -188,6 +189,7 @@ async function main() {
   }
 
   console.log(`\n\nDone. processed=${processed}, skipped=${skipped}, failed=${failed}`);
+  if (failed) process.exit(1);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

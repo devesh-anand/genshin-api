@@ -66,6 +66,17 @@ export function charSlug(name) {
 // Characters excluded from auto-sync (none today — Manekin/Manekina are live and synced)
 export const SKIP_CHAR_SLUGS = new Set();
 
+// ── Material types ────────────────────────────────────────────────────────────
+
+/**
+ * yatta's detail pages spell a material's type out ("Character Level-Up Material", "Local Specialty
+ * (Nod-Krai)"); its list uses keys (characterLevelUpMaterial, localSpecialtyNodKrai). → the key.
+ */
+export function materialTypeKey(type) {
+  const letters = String(type ?? '').replace(/[^A-Za-z]/g, '');
+  return letters.charAt(0).toLowerCase() + letters.slice(1);
+}
+
 // ── Character discovery ───────────────────────────────────────────────────────
 
 /**

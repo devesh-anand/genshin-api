@@ -1,0 +1,2263 @@
+{
+  "name": "Anastasya",
+  "title": "Frostcrown Revival",
+  "vision": "Cryo",
+  "weapon": "Bow",
+  "nation": "Snezhnaya",
+  "affiliation": "Court of the Pale Star",
+  "rarity": 5,
+  "constellation": "Autocratrix Anastasis",
+  "birthday": "0000-12-22",
+  "description": "The Tsaritsa, sovereign of all Snezhnaya and the Cryo Archon whom the Fatui serve — she who has sworn to defy the Heavenly Principles.",
+  "skillTalents": [
+    {
+      "name": "The Dawn Beyond the Everwinter",
+      "unlock": "Normal Attack",
+      "description": "Normal Attack\nPerforms up to 5 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, Cryo will accumulate on the arrowhead. A fully charged Cryo arrow will deal Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, hitting opponents along the path and dealing AoE DMG upon impact.",
+      "upgrades": [],
+      "type": "NORMAL_ATTACK",
+      "img": "https://gi.deve.sh/anastasya/talent-1.png",
+      "id": 11491,
+      "scaling": {
+        "labels": [
+          "1-Hit DMG|{param1:F1P}",
+          "2-Hit DMG|{param2:F1P}",
+          "3-Hit DMG|{param3:F1P}×2",
+          "4-Hit DMG|{param4:F1P}×3",
+          "5-Hit DMG|{param5:F1P}",
+          "Aimed Shot|{param6:F1P}",
+          "Fully-Charged Aimed Shot|{param7:F1P}",
+          "Plunge DMG|{param8:F1P}",
+          "Low/High Plunge DMG|{param9:F1P}/{param10:F1P}"
+        ],
+        "params": [
+          [
+            0.396193,
+            0.402936,
+            0.25247,
+            0.18318,
+            0.657135,
+            0.4386,
+            1.24,
+            0.568288,
+            1.136335,
+            1.419344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.428442,
+            0.435733,
+            0.27302,
+            0.19809,
+            0.710622,
+            0.4743,
+            1.333,
+            0.614544,
+            1.228828,
+            1.534872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.46069,
+            0.46853,
+            0.29357,
+            0.213,
+            0.76411,
+            0.51,
+            1.426,
+            0.6608,
+            1.32132,
+            1.6504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.506759,
+            0.515383,
+            0.322927,
+            0.2343,
+            0.840521,
+            0.561,
+            1.55,
+            0.72688,
+            1.453452,
+            1.81544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.539007,
+            0.54818,
+            0.343477,
+            0.24921,
+            0.894009,
+            0.5967,
+            1.643,
+            0.773136,
+            1.545944,
+            1.930968,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.575862,
+            0.585662,
+            0.366962,
+            0.26625,
+            0.955137,
+            0.6375,
+            1.736,
+            0.826,
+            1.65165,
+            2.063,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.626538,
+            0.637201,
+            0.399255,
+            0.28968,
+            1.03919,
+            0.6936,
+            1.86,
+            0.898688,
+            1.796995,
+            2.244544,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.677214,
+            0.688739,
+            0.431548,
+            0.31311,
+            1.123242,
+            0.7497,
+            1.984,
+            0.971376,
+            1.94234,
+            2.426088,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.72789,
+            0.740277,
+            0.463841,
+            0.33654,
+            1.207294,
+            0.8058,
+            2.108,
+            1.044064,
+            2.087686,
+            2.607632,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.783173,
+            0.796501,
+            0.499069,
+            0.3621,
+            1.298987,
+            0.867,
+            2.232,
+            1.12336,
+            2.246244,
+            2.80568,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.838456,
+            0.852725,
+            0.534297,
+            0.38766,
+            1.39068,
+            0.9282,
+            2.356,
+            1.202656,
+            2.404802,
+            3.003728,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.893739,
+            0.908948,
+            0.569526,
+            0.41322,
+            1.482373,
+            0.9894,
+            2.48,
+            1.281952,
+            2.563361,
+            3.201776,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.949021,
+            0.965172,
+            0.604754,
+            0.43878,
+            1.574067,
+            1.0506,
+            2.635,
+            1.361248,
+            2.721919,
+            3.399824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.004304,
+            1.021395,
+            0.639983,
+            0.46434,
+            1.66576,
+            1.1118,
+            2.79,
+            1.440544,
+            2.880478,
+            3.597872,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.059587,
+            1.077619,
+            0.675211,
+            0.4899,
+            1.757453,
+            1.173,
+            2.945,
+            1.51984,
+            3.039036,
+            3.79592,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Polestar's Divine Judgment",
+      "unlock": "Elemental Skill",
+      "description": "Reveals the true nature of Transcendence, dealing AoE Cryo DMG and unleashing her power in different ways and gaining different Blessings depending on whether the skill is tapped or held.\n\nTap\nGains the Blessing of Love and summons the Palestar Crown, an heirloom of the imperial court.\nThe Palestar Crown follows the active character and deals 2 instances of AoE Cryo DMG to nearby opponents every 2s.\nRadiance: Stellar Glimmer: The second instance of DMG dealt by each Palestar Crown attack becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\nHold\nGains the Blessing of Honor and demonstrates the consummate skill at arms passed down by the imperial court.\nIn this mode, Anastasya's Normal Attacks are replaced by a sequence of up to 5 attacks with the Blessed Spear: Dolgomernoye, dealing AoE Cryo DMG that cannot be overridden by other Elemental Infusions. She cannot perform Charged Attacks in this mode, and gains increased interruption resistance along with the ability to move over water.\nRadiance: Stellar Glimmer: The final instance of DMG from each Normal Attack performed with the Blessed Spear becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
+      "upgrades": [],
+      "type": "ELEMENTAL_SKILL",
+      "img": "https://gi.deve.sh/anastasya/talent-skill.png",
+      "id": 11492,
+      "scaling": {
+        "labels": [
+          "Tap Skill DMG|{param1:F1P}",
+          "Hold Skill DMG|{param2:F1P}",
+          "Palestar Crown Cryo DMG|{param3:F1P}×2",
+          "Palestar Crown Stellar-Conduct/Stellar Swirl DMG|{param4:F1P}/{param5:F1P}",
+          "1-Hit Cryo DMG|{param6:F1P}",
+          "2-Hit Cryo DMG|{param7:F1P}×2",
+          "3-Hit Cryo DMG|{param8:F1P}",
+          "4-Hit Cryo DMG|{param9:F1P}×3",
+          "5-Hit Cryo DMG|{param10:F1P}×3",
+          "1-Hit Stellar-Conduct/Stellar Swirl DMG|{param11:F1P}/{param12:F1P}",
+          "2-Hit Stellar-Conduct/Stellar Swirl DMG|{param13:F1P}/{param14:F1P}",
+          "3-Hit Stellar-Conduct/Stellar Swirl DMG|{param15:F1P}/{param16:F1P}",
+          "4-Hit Stellar-Conduct/Stellar Swirl DMG|{param17:F1P}/{param18:F1P}",
+          "5-Hit Stellar-Conduct/Stellar Swirl DMG|{param19:F1P}/{param20:F1P}",
+          "Palestar Crown Duration|{param21:F1}s",
+          "Blessing of Honor Duration|{param22:F1}s",
+          "CD|{param23:F1}s"
+        ],
+        "params": [
+          [
+            1.182,
+            1.576,
+            0.64,
+            0.336,
+            0.504,
+            0.626984,
+            0.328488,
+            0.797496,
+            0.294176,
+            0.354328,
+            0.433362,
+            0.650042,
+            0.454093,
+            0.681139,
+            0.551219,
+            0.826829,
+            0.630021,
+            0.945032,
+            0.768709,
+            1.153064,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.27065,
+            1.6942,
+            0.688,
+            0.3612,
+            0.5418,
+            0.674008,
+            0.353125,
+            0.857308,
+            0.316239,
+            0.380903,
+            0.465864,
+            0.698796,
+            0.48815,
+            0.732225,
+            0.592561,
+            0.888841,
+            0.677273,
+            1.015909,
+            0.826363,
+            1.239544,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.3593,
+            1.8124,
+            0.736,
+            0.3864,
+            0.5796,
+            0.721032,
+            0.377761,
+            0.91712,
+            0.338302,
+            0.407477,
+            0.498366,
+            0.747549,
+            0.522207,
+            0.78331,
+            0.633902,
+            0.950853,
+            0.724525,
+            1.086787,
+            0.884016,
+            1.326024,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.4775,
+            1.97,
+            0.8,
+            0.42,
+            0.63,
+            0.78373,
+            0.41061,
+            0.99687,
+            0.36772,
+            0.44291,
+            0.541702,
+            0.812553,
+            0.567616,
+            0.851424,
+            0.689024,
+            1.033536,
+            0.787527,
+            1.18129,
+            0.960887,
+            1.44133,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.56615,
+            2.0882,
+            0.848,
+            0.4452,
+            0.6678,
+            0.830754,
+            0.435247,
+            1.056682,
+            0.389783,
+            0.469485,
+            0.574204,
+            0.861306,
+            0.601673,
+            0.902509,
+            0.730365,
+            1.095548,
+            0.834778,
+            1.252167,
+            1.01854,
+            1.52781,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.6548,
+            2.2064,
+            0.896,
+            0.4704,
+            0.7056,
+            0.877778,
+            0.459883,
+            1.116494,
+            0.411846,
+            0.496059,
+            0.606706,
+            0.910059,
+            0.63573,
+            0.953595,
+            0.771707,
+            1.15756,
+            0.88203,
+            1.323045,
+            1.076193,
+            1.61429,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.773,
+            2.364,
+            0.96,
+            0.504,
+            0.756,
+            0.940476,
+            0.492732,
+            1.196244,
+            0.441264,
+            0.531492,
+            0.650042,
+            0.975064,
+            0.681139,
+            1.021709,
+            0.826829,
+            1.240243,
+            0.945032,
+            1.417548,
+            1.153064,
+            1.729596,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.8912,
+            2.5216,
+            1.024,
+            0.5376,
+            0.8064,
+            1.003174,
+            0.525581,
+            1.275994,
+            0.470682,
+            0.566925,
+            0.693379,
+            1.040068,
+            0.726548,
+            1.089823,
+            0.881951,
+            1.322926,
+            1.008034,
+            1.512051,
+            1.229935,
+            1.844902,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.0094,
+            2.6792,
+            1.088,
+            0.5712,
+            0.8568,
+            1.065873,
+            0.55843,
+            1.355743,
+            0.500099,
+            0.602358,
+            0.736715,
+            1.105072,
+            0.771958,
+            1.157937,
+            0.937073,
+            1.405609,
+            1.071036,
+            1.606554,
+            1.306806,
+            1.960209,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.1276,
+            2.8368,
+            1.152,
+            0.6048,
+            0.9072,
+            1.128571,
+            0.591278,
+            1.435493,
+            0.529517,
+            0.63779,
+            0.780051,
+            1.170076,
+            0.817367,
+            1.226051,
+            0.992195,
+            1.488292,
+            1.134038,
+            1.701058,
+            1.383677,
+            2.075515,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.2458,
+            2.9944,
+            1.216,
+            0.6384,
+            0.9576,
+            1.19127,
+            0.624127,
+            1.515242,
+            0.558934,
+            0.673223,
+            0.823387,
+            1.235081,
+            0.862776,
+            1.294164,
+            1.047316,
+            1.570975,
+            1.197041,
+            1.795561,
+            1.460548,
+            2.190822,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.364,
+            3.152,
+            1.28,
+            0.672,
+            1.008,
+            1.253968,
+            0.656976,
+            1.594992,
+            0.588352,
+            0.708656,
+            0.866723,
+            1.300085,
+            0.908186,
+            1.362278,
+            1.102438,
+            1.653658,
+            1.260043,
+            1.890064,
+            1.537419,
+            2.306128,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.51175,
+            3.349,
+            1.36,
+            0.714,
+            1.071,
+            1.332341,
+            0.698037,
+            1.694679,
+            0.625124,
+            0.752947,
+            0.920893,
+            1.38134,
+            0.964947,
+            1.447421,
+            1.171341,
+            1.757011,
+            1.338795,
+            2.008193,
+            1.633507,
+            2.450261,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.6595,
+            3.546,
+            1.44,
+            0.756,
+            1.134,
+            1.410714,
+            0.739098,
+            1.794366,
+            0.661896,
+            0.797238,
+            0.975064,
+            1.462595,
+            1.021709,
+            1.532563,
+            1.240243,
+            1.860365,
+            1.417548,
+            2.126322,
+            1.729596,
+            2.594394,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.80725,
+            3.743,
+            1.52,
+            0.798,
+            1.197,
+            1.489087,
+            0.780159,
+            1.894053,
+            0.698668,
+            0.841529,
+            1.029234,
+            1.543851,
+            1.07847,
+            1.617706,
+            1.309146,
+            1.963718,
+            1.496301,
+            2.244451,
+            1.825685,
+            2.738527,
+            20,
+            15,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "To the New World",
+      "unlock": "Elemental Burst",
+      "description": "Anastasya's current Blessing determines which Elemental Burst she can use and how she wields the power of Sealing.\n\nTo the New World\nCan be used while Anastasya holds the Blessing of Love. Deals AoE Cryo DMG and pauses the Palestar Crown's duration timer.\nDuring this time, all nearby party members deal increased Stellar Glimmer reaction DMG, and the Palestar Crown deals 1 additional instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG with each attack. Anastasya also Seals herself when she switches off-field during this time. When her Sealed state ends, she can use the special Unsealing Elemental Skill Palestar Edict: Triumph.\n\nThe Evernight Yields to Dawn\nCan be used while Anastasya holds the Blessing of Honor. Unleashes the power of the Blessed Spear, dealing AoE Cryo DMG considered Stellar-Conduct reaction DMG, and pauses the Blessing's duration timer.\nAnastasya also Seals up to 3 other party members. When the Sealed state ends, Anastasya can use the special unsealing Elemental Skill Palestar Edict: Doom.\n\nRadiance: Stellar Glimmer: All Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
+      "upgrades": [],
+      "type": "ELEMENTAL_BURST",
+      "img": "https://gi.deve.sh/anastasya/talent-burst.png",
+      "id": 11495,
+      "scaling": {
+        "labels": [
+          "To the New World Skill DMG|{param1:F1P}",
+          "To the New World Stellar Glimmer Reaction DMG Increase|{param2:F1P}",
+          "Palestar Crown Additional Stellar-Conduct/Stellar Swirl DMG|{param3:F1P}/{param4:F1P}",
+          "Triumph Stellar-Conduct/Stellar Swirl DMG|{param5:F1P}/{param6:F1P}",
+          "The Evernight Yields to Dawn Stellar-Conduct/Stellar Swirl DMG|{param7:F1P}/{param8:F1P}",
+          "Doom 1-Hit Cryo DMG|{param9:F1P}×5",
+          "Doom 1-Hit Stellar-Conduct/Stellar Swirl DMG|{param10:F1P}/{param11:F1P}",
+          "Doom 2-Hit Stellar-Conduct/Stellar Swirl DMG|{param12:F1P}/{param13:F1P}",
+          "Doom 3-Hit Stellar-Conduct/Stellar Swirl DMG|{param14:F1P}/{param15:F1P}",
+          "To the New World Duration|{param16:F1}s",
+          "The Evernight Yields to Dawn Duration|{param17:F1}s",
+          "CD|{param18:F1}s",
+          "Energy Cost|{param19:I}"
+        ],
+        "params": [
+          [
+            2.004,
+            0.165,
+            0.112,
+            0.168,
+            2.226667,
+            3.34,
+            3.117333,
+            4.676,
+            0.2672,
+            0.668,
+            1.002,
+            1.113333,
+            1.67,
+            1.558667,
+            2.338,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.1543,
+            0.18,
+            0.1204,
+            0.1806,
+            2.393667,
+            3.5905,
+            3.351133,
+            5.0267,
+            0.28724,
+            0.7181,
+            1.07715,
+            1.196833,
+            1.79525,
+            1.675567,
+            2.51335,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.3046,
+            0.195,
+            0.1288,
+            0.1932,
+            2.560667,
+            3.841,
+            3.584933,
+            5.3774,
+            0.30728,
+            0.7682,
+            1.1523,
+            1.280333,
+            1.9205,
+            1.792467,
+            2.6887,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.505,
+            0.21,
+            0.14,
+            0.21,
+            2.783333,
+            4.175,
+            3.896667,
+            5.845,
+            0.334,
+            0.835,
+            1.2525,
+            1.391667,
+            2.0875,
+            1.948333,
+            2.9225,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.6553,
+            0.225,
+            0.1484,
+            0.2226,
+            2.950333,
+            4.4255,
+            4.130467,
+            6.1957,
+            0.35404,
+            0.8851,
+            1.32765,
+            1.475167,
+            2.21275,
+            2.065233,
+            3.09785,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.8056,
+            0.24,
+            0.1568,
+            0.2352,
+            3.117333,
+            4.676,
+            4.364267,
+            6.5464,
+            0.37408,
+            0.9352,
+            1.4028,
+            1.558667,
+            2.338,
+            2.182133,
+            3.2732,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3.006,
+            0.255,
+            0.168,
+            0.252,
+            3.34,
+            5.01,
+            4.676,
+            7.014,
+            0.4008,
+            1.002,
+            1.503,
+            1.67,
+            2.505,
+            2.338,
+            3.507,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3.2064,
+            0.27,
+            0.1792,
+            0.2688,
+            3.562667,
+            5.344,
+            4.987733,
+            7.4816,
+            0.42752,
+            1.0688,
+            1.6032,
+            1.781333,
+            2.672,
+            2.493867,
+            3.7408,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3.4068,
+            0.285,
+            0.1904,
+            0.2856,
+            3.785333,
+            5.678,
+            5.299467,
+            7.9492,
+            0.45424,
+            1.1356,
+            1.7034,
+            1.892667,
+            2.839,
+            2.649733,
+            3.9746,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3.6072,
+            0.3,
+            0.2016,
+            0.3024,
+            4.008,
+            6.012,
+            5.6112,
+            8.4168,
+            0.48096,
+            1.2024,
+            1.8036,
+            2.004,
+            3.006,
+            2.8056,
+            4.2084,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3.8076,
+            0.318,
+            0.2128,
+            0.3192,
+            4.230667,
+            6.346,
+            5.922933,
+            8.8844,
+            0.50768,
+            1.2692,
+            1.9038,
+            2.115333,
+            3.173,
+            2.961467,
+            4.4422,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4.008,
+            0.336,
+            0.224,
+            0.336,
+            4.453333,
+            6.68,
+            6.234667,
+            9.352,
+            0.5344,
+            1.336,
+            2.004,
+            2.226667,
+            3.34,
+            3.117333,
+            4.676,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4.2585,
+            0.354,
+            0.238,
+            0.357,
+            4.731667,
+            7.0975,
+            6.624333,
+            9.9365,
+            0.5678,
+            1.4195,
+            2.12925,
+            2.365833,
+            3.54875,
+            3.312167,
+            4.96825,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4.509,
+            0.372,
+            0.252,
+            0.378,
+            5.01,
+            7.515,
+            7.014,
+            10.521,
+            0.6012,
+            1.503,
+            2.2545,
+            2.505,
+            3.7575,
+            3.507,
+            5.2605,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4.7595,
+            0.39,
+            0.266,
+            0.399,
+            5.288333,
+            7.9325,
+            7.403667,
+            11.1055,
+            0.6346,
+            1.5865,
+            2.37975,
+            2.644167,
+            3.96625,
+            3.701833,
+            5.55275,
+            20,
+            14,
+            18,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "passiveTalents": [
+    {
+      "name": "The Radiant Reign of Night",
+      "unlock": "Unlocked at Ascension 1",
+      "description": "All party members gain Accolades for 20s after Anastasya uses her Elemental Skill Polestar's Divine Judgment, increasing their CRIT DMG by 12%.\nWhen a party member is Sealed, their Accolades are temporarily divided equally among party members who are not Sealed until 8s after that character's Sealed state ends.",
+      "level": 1,
+      "img": "https://gi.deve.sh/anastasya/talent-passive-1.png"
+    },
+    {
+      "name": "Lament for the Lost",
+      "unlock": "Unlocked at Ascension 4",
+      "description": "While Anastasya is in the party, Stellar Glimmer reactions triggered by any party member gain the following effects:\n·Stellar-Conduct: The Polestar Field will be further enhanced each time it grants a buff, and creating a Starlight Prism will cause the Field to generate a buff instantly;\n·Stellar Swirl: Newly created Stellar Vortices and Drifting Vortices are also immediately raised to Level 2. This level increase can trigger once every 1s. Stellar Swirl's base reaction multiplier is increased by 10%.",
+      "level": 4,
+      "img": "https://gi.deve.sh/anastasya/talent-passive-2.png"
+    },
+    {
+      "name": "Stellar Jubilee: Immaculate Return",
+      "unlock": "Unlocked Automatically",
+      "description": "Anastasya will be in the Radiance: Stellar-Conduct state while within a Polestar Field, and in the Radiance: Stellar Swirl state for 8s after a party member triggers a Stellar Swirl reaction nearby.\nParty members trigger Stellar-Conduct/Stellar Swirl reactions instead of Superconduct/Cryo Swirl reactions, respectively. Anastasya also increases party members' Stellar-Conduct and Stellar Swirl base DMG by 0.7% for every 100 ATK she has, up to a maximum increase of 14%.",
+      "img": "https://gi.deve.sh/anastasya/talent-passive-0.png"
+    },
+    {
+      "name": "The Falling Snow's Favor",
+      "unlock": "Unlocked Automatically",
+      "description": "Party members gradually restore HP while out of combat in Snezhnaya (excluding Nod-Krai). This does not take effect in Domains, Trounce Domains, or the Spiral Abyss.\nAdditionally, while Anastasya is in the party, the Eye of Graeae does not lose energy, and its energy is immediately replenished to 30% if it is below 30%.",
+      "img": "https://gi.deve.sh/anastasya/talent-passive-extra-3.png"
+    }
+  ],
+  "constellations": [
+    {
+      "name": "To Years Past, To Hearts Still Alight",
+      "unlock": "Constellation Lv. 1",
+      "description": "The Ascension Passive The Radiant Reign of Night is enhanced: Accolades also increase the ATK of Cryo characters by 15% and the Elemental Mastery of characters of other Elemental Types by 60.\nAdditionally, when a character is Sealed, the equal division of Accolades will not cause the sharing characters' Accolades to be dispelled. When Anastasya is Sealed, the Accolades split equally between each of the other characters will provide 300% of their original bonuses.",
+      "level": 1,
+      "img": "https://gi.deve.sh/anastasya/constellation-1.png"
+    },
+    {
+      "name": "To Winter, All Who Taste Its Bite",
+      "unlock": "Constellation Lv. 2",
+      "description": "After Anastasya uses her Elemental Skill, Polestar's Divine Judgment, the following effects apply based on her current Blessing:\n·Love: The CRIT DMG of Stellar Glimmer Reaction DMG dealt by all nearby party members is increased by 50% for 30s;\n·Honor: DMG dealt by Anastasya's Normal Attacks, Elemental Burst The Evernight Yields to Dawn, and special Unsealing Elemental Skill Palestar Edict: Doom is increased to 130% of the original for 15s.\n\nAdditionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is Elevated by 5%.",
+      "level": 2,
+      "img": "https://gi.deve.sh/anastasya/constellation-2.png"
+    },
+    {
+      "name": "To White Nights, Set Our Grief Afire",
+      "unlock": "Constellation Lv. 3",
+      "description": "Increases the Level of the Elemental Burst To the New World by 3.\nMaximum upgrade level is 15.",
+      "level": 3,
+      "img": "https://gi.deve.sh/anastasya/constellation-3.png"
+    },
+    {
+      "name": "To Tyrants, Sing The Rebel's Choir",
+      "unlock": "Constellation Lv. 4",
+      "description": "Enhances Accolades, increasing CRIT DMG, ATK, and Elemental Mastery bonuses to 130% of their original values.",
+      "level": 4,
+      "img": "https://gi.deve.sh/anastasya/constellation-4.png"
+    },
+    {
+      "name": "March On, Till Rot's Last Ember Dies",
+      "unlock": "Constellation Lv. 5",
+      "description": "Increases the Level of Polestar's Divine Judgment by 3.\nMaximum upgrade level is 15.",
+      "level": 5,
+      "img": "https://gi.deve.sh/anastasya/constellation-5.png"
+    },
+    {
+      "name": "Look Up, a Dawn Unstained Shall Rise",
+      "unlock": "Constellation Lv. 6",
+      "description": "After Anastasya uses her Elemental Skill, Polestar's Divine Judgment, the following effects apply based on her current Blessing:\n·Love: The next time another character is switched onto the field, an effect equivalent to Palestar Edict: Triumph will be triggered, dealing 200% of its original DMG. Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is Elevated by 10%;\n·Honor: The next time the Elemental Skill is tapped, an effect equivalent to the third attack of Palestar Edict: Doom will be triggered, dealing 250% of its original DMG. If the other party members are not Sealed, Anastasya is considered to possess the Accolades of all party members for this attack. The above effects are removed when other party members' Sealed status ends. Additionally, Stellar Glimmer Reaction DMG dealt by Anastasya is Elevated by 20%.\n\nThe above effects last for 30s and can be triggered once every 15s.",
+      "level": 6,
+      "img": "https://gi.deve.sh/anastasya/constellation-6.png"
+    }
+  ],
+  "vision_key": "CRYO",
+  "weapon_type": "BOW",
+  "img": {
+    "card": "https://gi.deve.sh/anastasya/card.png",
+    "constellation": "https://gi.deve.sh/anastasya/constellation.png",
+    "banner": "https://gi.deve.sh/anastasya/gacha-splash.png",
+    "icon": "https://gi.deve.sh/anastasya/icon.png",
+    "icon-big": "https://gi.deve.sh/anastasya/icon-big.png",
+    "portrait": "https://gi.deve.sh/anastasya/portrait.png"
+  },
+  "ascension_costs": [
+    {
+      "phase": 1,
+      "max_level": 40,
+      "mora": 20000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 3
+        },
+        {
+          "slug": "shivada-jade-sliver",
+          "quantity": 1
+        },
+        {
+          "slug": "chimeric-core",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "max_level": 50,
+      "mora": 40000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 10
+        },
+        {
+          "slug": "shivada-jade-fragment",
+          "quantity": 3
+        },
+        {
+          "slug": "chimeric-core",
+          "quantity": 15
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "max_level": 60,
+      "mora": 60000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 20
+        },
+        {
+          "slug": "shivada-jade-fragment",
+          "quantity": 6
+        },
+        {
+          "slug": "symbiotic-chimeric-nucleus",
+          "quantity": 12
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "max_level": 70,
+      "mora": 80000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 30
+        },
+        {
+          "slug": "shivada-jade-chunk",
+          "quantity": 3
+        },
+        {
+          "slug": "symbiotic-chimeric-nucleus",
+          "quantity": 18
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "max_level": 80,
+      "mora": 100000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 45
+        },
+        {
+          "slug": "shivada-jade-chunk",
+          "quantity": 6
+        },
+        {
+          "slug": "prime-chimeric-nexus",
+          "quantity": 12
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "max_level": 90,
+      "mora": 120000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 60
+        },
+        {
+          "slug": "shivada-jade-gemstone",
+          "quantity": 6
+        },
+        {
+          "slug": "prime-chimeric-nexus",
+          "quantity": 24
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 20
+        }
+      ]
+    }
+  ],
+  "talent_costs": {
+    "normal_attack": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-charity",
+            "quantity": 3
+          },
+          {
+            "slug": "chimeric-core",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 2
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 9
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 4
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 6
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 12
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 9
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 16
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 12
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "elemental_skill": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-charity",
+            "quantity": 3
+          },
+          {
+            "slug": "chimeric-core",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 2
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 9
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 4
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 6
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 12
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 9
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 16
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 12
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "elemental_burst": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-charity",
+            "quantity": 3
+          },
+          {
+            "slug": "chimeric-core",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 2
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 9
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 4
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 6
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 12
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 9
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 16
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 12
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "id": 10000149,
+  "growth": {
+    "hp": {
+      "init": 991.4528,
+      "curve": "GROW_CURVE_HP_S5"
+    },
+    "atk": {
+      "init": 27.7438,
+      "curve": "GROW_CURVE_ATTACK_S5"
+    },
+    "def": {
+      "init": 60.6078,
+      "curve": "GROW_CURVE_HP_S5"
+    },
+    "ascension": [
+      {
+        "hp": 0,
+        "atk": 0,
+        "def": 0,
+        "special": 0
+      },
+      {
+        "hp": 850.0811,
+        "atk": 23.7861,
+        "def": 51.9669,
+        "special": 0
+      },
+      {
+        "hp": 1454.0862,
+        "atk": 40.6867,
+        "def": 88.8908,
+        "special": 0.096
+      },
+      {
+        "hp": 2259.4263,
+        "atk": 63.2208,
+        "def": 138.1225,
+        "special": 0.192
+      },
+      {
+        "hp": 2863.4312,
+        "atk": 80.1215,
+        "def": 175.0464,
+        "special": 0.192
+      },
+      {
+        "hp": 3467.4363,
+        "atk": 97.0221,
+        "def": 211.9703,
+        "special": 0.288
+      },
+      {
+        "hp": 4071.4412,
+        "atk": 113.9227,
+        "def": 248.8941,
+        "special": 0.384
+      }
+    ],
+    "special_stat": "FIGHT_PROP_CRITICAL_HURT",
+    "max_level": 90
+  }
+}

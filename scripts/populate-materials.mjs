@@ -18,6 +18,7 @@
  * Usage:
  *   node scripts/populate-materials.mjs              # all missing
  *   node scripts/populate-materials.mjs slime-condensate  # one material
+ *   node scripts/populate-materials.mjs 113095 113097     # by ID, for ones yatta's list lacks
  */
 
 import S3 from 'aws-sdk/clients/s3.js';
@@ -27,13 +28,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { cleanText } from './lib/text.mjs';
 import { USER_AGENT } from './lib/source.mjs';
+import { BUCKET, PUBLIC_URL } from './lib/r2.mjs';
+import { materialTypeKey } from './lib/discover.mjs';
 
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '../data/materials');
-const BUCKET = 'genshin-images';
-const R2_PUBLIC = 'https://pub-1ad979b6618d4a07ab871591a84b954c.r2.dev';
 const YATTA = 'https://gi.yatta.moe';
 
 const s3 = new S3({
@@ -95,7 +96,7 @@ async function downloadBuffer(url) {
 
 async function uploadToR2(key, buffer) {
    await s3.putObject({ Bucket: BUCKET, Key: key, ContentType: 'image/png', Body: buffer }).promise();
-   return `${R2_PUBLIC}/${key}`;
+   return `${PUBLIC_URL}/${key}`;
 }
 
 async function processMaterial(item, existing) {
@@ -127,7 +128,7 @@ async function processMaterial(item, existing) {
    };
 
    // Upload icon
-   let img = `${R2_PUBLIC}/materials/${slug}/icon.png`;
+   let img = `${PUBLIC_URL}/materials/${slug}/icon.png`;
    try {
       const iconUrl = `${YATTA}/assets/UI/${item.icon}.png`;
       const buf = await downloadBuffer(iconUrl);
@@ -160,6 +161,21 @@ async function main() {
       (await fs.readdir(DATA_DIR)).map((f) => f.replace('.json', ''))
    );
    console.log(`Existing materials: ${existing.size}`);
+
+   // By ID: materials a released character or weapon needs before yatta's list has them
+   const ids = process.argv.slice(2).filter((a) => /^\d+$/.test(a));
+   if (ids.length) {
+      let written = 0;
+      for (const id of ids) {
+         const { data: d } = await fetchJSON(`${YATTA}/api/v2/en/material/${id}`);
+         const item = { id: Number(id), name: d.name, type: materialTypeKey(d.type), rank: d.rank, icon: d.icon };
+         if (await processMaterial(item, existing)) written++;
+         else console.error(`\n  ${id} (${d.name}): not written (already exists, or type "${d.type}" isn't one we keep)`);
+         await sleep(300);
+      }
+      console.log(`\n\nDone. ${written} materials written.`);
+      return;
+   }
 
    const listRes = await fetchJSON(`${YATTA}/api/v2/en/material`);
    const allItems = Object.values(listRes.data?.items || {});

@@ -98,8 +98,9 @@ async function main() {
   const problems = [];
   for (const [slug, c] of chars) {
     if (target ? slug !== target : !(all || needsWork(c))) continue;
-    const item = yattaBySlug.get(slug);
-    if (!item) { problems.push(`${slug}: not in yatta's avatar list`); continue; }
+    // yatta's list can lag behind its detail pages: fall back to the ID populate-characters.mjs wrote
+    const item = yattaBySlug.get(slug) ?? (Number.isInteger(c.id) ? { id: c.id } : null);
+    if (!item) { problems.push(`${slug}: no game id and not in yatta's avatar list`); continue; }
     process.stdout.write(`\n→ ${slug.padEnd(24)}`);
 
     const res = await fetchJSON(`${YATTA}/avatar/${item.id}`);
