@@ -24,7 +24,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { fetchJSON, sleep, YATTA } from './lib/discover.mjs';
+import { fetchJSON, materialTypeKey, sleep, YATTA } from './lib/discover.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MATS_DIR = path.join(__dirname, '../data/materials');
@@ -139,7 +139,7 @@ async function main() {
     const d = res.data;
 
     if (m.category === 'local-specialty') {
-      m.region = regionFromType(yattaType.get(Number(m.id)));
+      m.region = regionFromType(yattaType.get(Number(m.id)) ?? materialTypeKey(d.type));
       m.source = { type: 'local-specialty', region: m.region };
     } else {
       m.source = parseSource(d.source);

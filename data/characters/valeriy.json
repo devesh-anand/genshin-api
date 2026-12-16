@@ -13,44 +13,44 @@
     {
       "name": "Guard Tactics: Sword and Shield",
       "unlock": "Normal Attack",
+      "type": "NORMAL_ATTACK",
+      "id": 30601,
       "description": "Normal Attack\nPerforms up to 3 consecutive sword strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to leap forward and slam the ground, dealing Physical DMG to nearby opponents.\nWhen Valeriy has at least 40 Impact Momentum, he will consume all Impact Momentum to instead perform the special Charged Attack Direct-Fire Mortar: Point-Blank Bombardment.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
       "upgrades": [],
-      "type": "NORMAL_ATTACK",
-      "img": "https://gi.deve.sh/valeriy/talent-1.png",
-      "id": 30601
+      "img": "https://gi.deve.sh/valeriy/talent-1.png"
     },
     {
       "name": "Active Defense: Bastion Charge",
       "unlock": "Elemental Skill",
+      "type": "ELEMENTAL_SKILL",
+      "id": 30602,
       "description": "Valeriy raises his shield cannon and charges forward, dealing AoE Electro DMG, gaining 40 Impact Momentum, and deploying a Supercharged Shield.\nThe Supercharged Shield's DMG Absorption scales with Valeriy's ATK, and has 250% absorption efficiency against Electro DMG.",
       "upgrades": [],
-      "type": "ELEMENTAL_SKILL",
-      "img": "https://gi.deve.sh/valeriy/talent-skill.png",
-      "id": 30602
+      "img": "https://gi.deve.sh/valeriy/talent-skill.png"
     },
     {
       "name": "Focused Fire: Lightning Salvo",
       "unlock": "Elemental Burst",
+      "type": "ELEMENTAL_BURST",
+      "id": 30605,
       "description": "Deals AoE Electro DMG to nearby opponents and fires a Thunderburst Shell high into the air. The Thunderburst Shell disperses into a barrage of projectiles that rain down, dealing AoE Electro DMG to nearby opponents.",
       "upgrades": [],
-      "type": "ELEMENTAL_BURST",
-      "img": "https://gi.deve.sh/valeriy/talent-burst.png",
-      "id": 30605
+      "img": "https://gi.deve.sh/valeriy/talent-burst.png"
     }
   ],
   "passiveTalents": [
     {
       "name": "Advance With the Creeping Barrage",
       "unlock": "Unlocked at Ascension 1",
-      "description": "Valeriy gains 5 Impact Momentum whenever another nearby active character in the party hits an opponent with an Electro attack while the Thunderburst Shells from his Elemental Burst Focused Fire: Lightning Salvo are falling. He can gain up to 80 Impact Momentum in this way after each use of his Elemental Burst.",
       "level": 1,
+      "description": "Valeriy gains 5 Impact Momentum whenever another nearby active character in the party hits an opponent with an Electro attack while the Thunderburst Shells from his Elemental Burst Focused Fire: Lightning Salvo are falling. He can gain up to 80 Impact Momentum in this way after each use of his Elemental Burst.",
       "img": "https://gi.deve.sh/valeriy/talent-passive-1.png"
     },
     {
       "name": "Into the Breach",
       "unlock": "Unlocked at Ascension 4",
-      "description": "Offensive Directive is enhanced based on the amount of Impact Momentum consumed when performing his special Charged Attack Direct-Fire Mortar: Point-Blank Bombardment. Each point consumed further increases the DMG Bonus granted by Offensive Directive. If Valeriy is:\n·In the Radiance: Stellar-Conduct state: Each point of Impact Momentum consumed increases this DMG Bonus by an amount equal to 0.9% of Valeriy's ATK;\n·Not in the Radiance: Stellar-Conduct state: Each point of Impact Momentum consumed increases this DMG Bonus by an amount equal to 0.3% of Valeriy's ATK.",
       "level": 4,
+      "description": "Offensive Directive is enhanced based on the amount of Impact Momentum consumed when performing his special Charged Attack Direct-Fire Mortar: Point-Blank Bombardment. Each point consumed further increases the DMG Bonus granted by Offensive Directive. If Valeriy is:\n·In the Radiance: Stellar-Conduct state: Each point of Impact Momentum consumed increases this DMG Bonus by an amount equal to 0.9% of Valeriy's ATK;\n·Not in the Radiance: Stellar-Conduct state: Each point of Impact Momentum consumed increases this DMG Bonus by an amount equal to 0.3% of Valeriy's ATK.",
       "img": "https://gi.deve.sh/valeriy/talent-passive-2.png"
     },
     {
@@ -58,6 +58,12 @@
       "unlock": "Unlocked Automatically",
       "description": "Valeriy enters the Radiance: Stellar-Conduct state while within a Polestar Field.",
       "img": "https://gi.deve.sh/valeriy/talent-passive-0.png"
+    },
+    {
+      "name": "Tundra Operational Intelligence",
+      "unlock": "Unlocked Automatically",
+      "description": "Gains 25% more rewards when dispatched on a Snezhnaya (not including Nod-Krai) Expedition for 20 hours.",
+      "img": "https://gi.deve.sh/valeriy/talent-passive-extra-3.png"
     }
   ],
   "constellations": [

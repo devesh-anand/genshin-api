@@ -13,51 +13,57 @@
     {
       "name": "Vila Blade Dance",
       "unlock": "Normal Attack",
+      "type": "NORMAL_ATTACK",
+      "id": 11431,
       "description": "Normal Attack\nPerforms up to 6 consecutive strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to trample opponents in front of her.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along her path and dealing AoE DMG upon impact.",
       "upgrades": [],
-      "type": "NORMAL_ATTACK",
-      "img": "https://gi.deve.sh/vesna/talent-1.png",
-      "id": 11431
+      "img": "https://gi.deve.sh/vesna/talent-1.png"
     },
     {
       "name": "The Art of Victory",
       "unlock": "Elemental Skill",
+      "type": "ELEMENTAL_SKILL",
+      "id": 11432,
       "description": "Calls forth Spirit Blades passed down through generations of the Vila to deal AoE Anemo DMG, then switches to the Armed for Action mode and gains 2 stacks of Sword Essence.\n\nArmed for Action\nDMG dealt by Vesna with her Normal Attacks, Charged Attacks, and Plunging Attacks become Anemo DMG that cannot be overridden by another elemental infusion instead. She will also summon a wind pinion that attacks the opponent at the same time, dealing additional Anemo DMG. Each time the wind pinion is summoned, Vesna will regenerate a certain amount of Sword Essence.\nVesna can consume Sword Essence to unleash the special Elemental Skill Windborne Sword, which deals to the opponent Anemo DMG.\nEach use of the special Elemental Skill Windborne Sword in the same instance of Armed for Action will increase the level of Windborne Sword, beginning from Lv. 1 to Lv. 3 max, for more Anemo DMG. Using Windborne Sword at Lv. 2 and Lv. 3 will also summon Spirit Blades which deal Anemo DMG.\nVesna will exit the mode when its duration ends or when she has used Windborne Sword at the highest level 3 times. Exiting will clear all remaining Sword Essence she has accrued.\nAdditionally, when in this mode, Vesna's resistance to interruption is increased.\nRadiance: Stellar Swirl: DMG dealt with the Spirit Blades becomes Anemo DMG that is also considered Stellar Swirl reaction DMG.",
       "upgrades": [],
-      "type": "ELEMENTAL_SKILL",
-      "img": "https://gi.deve.sh/vesna/talent-skill.png",
-      "id": 11432
+      "img": "https://gi.deve.sh/vesna/talent-skill.png"
     },
     {
-      "name": "Elemental Burst",
+      "name": "For the Tsaritsa!",
       "unlock": "Elemental Burst",
-      "description": "",
-      "upgrades": [],
       "type": "ELEMENTAL_BURST",
-      "img": "https://gi.deve.sh/vesna/talent-burst.png",
-      "id": 11435
+      "id": 11435,
+      "description": "Summons multiple Spirit Blades, dealing AoE Anemo DMG. Also gains a stack of Sword Essence.",
+      "upgrades": [],
+      "img": "https://gi.deve.sh/vesna/talent-burst.png?v=2"
     }
   ],
   "passiveTalents": [
     {
-      "name": "",
-      "unlock": "Unlocked at Ascension 1",
-      "description": "",
-      "level": 1,
-      "img": "https://gi.deve.sh/vesna/talent-passive-1.png"
-    },
-    {
-      "name": "For the Tsaritsa!",
-      "unlock": "Unlocked at Ascension 4",
-      "description": "Summons multiple Spirit Blades, dealing AoE Anemo DMG. Also gains a stack of Sword Essence.",
-      "level": 4,
-      "img": "https://gi.deve.sh/vesna/talent-passive-2.png"
-    },
-    {
       "name": "Rite of Spring's Procession",
-      "unlock": "Unlocked Automatically",
+      "unlock": "Unlocked at Ascension 1",
+      "level": 1,
       "description": "After Vesna uses the special Elemental Skill Windborne Sword or the Elemental Burst For the Tsaritsa!, she also gains 1 stack of Disciplinary Action which lasts 20s. Max 6 stacks, and the duration of each stack is independent of the others'.\nWhen she has Disciplinary Action stacks active, the Spirit Blades summoned by Vesna will deal DMG equal to (100% + 10% × Disciplinary Action stack count) of the original DMG instead. All active stacks of Disciplinary Action are cleared when Vesna uses the Elemental Skill The Art of Victory or when she leaves the field.",
-      "img": "https://gi.deve.sh/vesna/talent-passive-0.png"
+      "img": "https://gi.deve.sh/vesna/talent-passive-1.png?v=2"
+    },
+    {
+      "name": "Truth Prevails",
+      "unlock": "Unlocked at Ascension 4",
+      "level": 4,
+      "description": "Radiance: Stellar Swirl: Vesna will gain the corresponding effect based on the Elemental Type of her party members: \n· For every Cryo or Anemo character in her current party, Vesna's ATK increases by 6%; and\n· For every character of all other Elemental Types in her current party, Vesna's Elemental Mastery increases by 25 instead.",
+      "img": "https://gi.deve.sh/vesna/talent-passive-2.png?v=2"
+    },
+    {
+      "name": "Stellar Jubilee: Splendid Prelude",
+      "unlock": "Unlocked Automatically",
+      "description": "When party members trigger Cryo Swirl, it will be changed to a Stellar Swirl reaction, and party members' Base DMG for the Stellar Swirl will be increased based on Vesna's ATK. Every 100 ATK she has increases the Base Stellar Swirl DMG by 0.7%. The maximum DMG increase that can be gained this way is 14%.\nAfter a party member triggers a Stellar Swirl reaction nearby, Vesna enters the Radiance: Stellar Swirl state for 8s.",
+      "img": "https://gi.deve.sh/vesna/talent-passive-0.png?v=2"
+    },
+    {
+      "name": "The Grand Circuit",
+      "unlock": "Unlocked Automatically",
+      "description": "Holding on Sprint or Jump when Vesna is not in combat will cause her to enter the Coursing state.\n\nCoursing\nContinuously consumes Stamina to hover in mid-air. Sprinting or tapping Jump to go higher expends additional Stamina. Including the hold on Jump that triggers Coursing, Vesna can go higher up to 3 times in each instance of the Coursing state.\n\nAdditionally, in Snezhnaya (excluding Nod-Krai), when Vesna is switched onto the field while the currently active party member is in mid-air and not in combat, she will immediately enter the Coursing state and regenerate 50 Stamina. This effect can trigger once every 10s, and does not take effect in Domains, Trounce Domains, or the Spiral Abyss.",
+      "img": "https://gi.deve.sh/vesna/talent-passive-extra-3.png"
     }
   ],
   "constellations": [

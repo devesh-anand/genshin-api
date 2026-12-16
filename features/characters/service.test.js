@@ -74,6 +74,21 @@ describe('characters service: model-facing helpers', () => {
    });
 });
 
+describe('character records', () => {
+   it('have one normal attack, skill and burst, both ascension passives, and no blank talents', async () => {
+      for (const { slug } of await svc.listCharacters()) {
+         const c = await svc.getCharacter(slug);
+         for (const type of ['NORMAL_ATTACK', 'ELEMENTAL_SKILL', 'ELEMENTAL_BURST']) {
+            assert.equal(c.skillTalents.filter((t) => t.type === type).length, 1, `${slug} ${type}`);
+         }
+         for (const t of [...c.skillTalents, ...c.passiveTalents]) {
+            assert.ok(t.name?.trim() && t.description?.trim(), `${slug}: blank talent (${t.unlock})`);
+         }
+         assert.ok(!c.passiveTalents.some((p) => c.skillTalents.some((t) => t.name === p.name)), `${slug}: combat talent listed as a passive`);
+      }
+   });
+});
+
 describe('characters service: nicknames', () => {
    it('resolve, appear in the overview, and are searchable', async () => {
       assert.equal((await svc.resolveCharacter('Childe')).slug, 'tartaglia');

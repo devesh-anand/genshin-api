@@ -1,0 +1,706 @@
+{
+  "name": "Danica",
+  "title": "Winter Palace's Attendant Shadow",
+  "vision": "Electro",
+  "weapon": "Claymore",
+  "nation": "Snezhnaya",
+  "affiliation": "Zapolyarny Palace",
+  "rarity": 5,
+  "constellation": "Orcinus Orca",
+  "birthday": "0000-04-09",
+  "description": "The Head Maid of Zapolyarny Palace, exacting in her duties and formidable in combat.",
+  "skillTalents": [
+    {
+      "name": "Canon of Cleanliness",
+      "unlock": "Normal Attack",
+      "description": "Normal Attack\nPerforms up to 4 consecutive strikes.\n\nCharged Attack\nDrains Stamina over time to perform continuous slashes.\nAt the end of the sequence, performs a more powerful slash.\n\nPlunging Attack\nPlunges from mid-air to strike the ground, damaging opponents along the path and dealing AoE DMG upon impact.",
+      "upgrades": [],
+      "type": "NORMAL_ATTACK",
+      "img": "https://gi.deve.sh/danica/talent-1.png",
+      "id": 11471
+    },
+    {
+      "name": "Scouring Anchor",
+      "unlock": "Elemental Skill",
+      "description": "Swings her chain and anchor to deal AoE Electro DMG to nearby opponents and summon a Storm Anchor, an indispensable tool for any maid.\nThe Storm Anchor follows your own active character and assists in combat in different ways depending on whether or not Danica is on the field. If Danica is:\n·Off field: The Storm Anchor performs a coordinated attack that deals AoE Electro DMG when your active character's Electro or Cryo attacks hit an opponent. This effect can be triggered once every 1.5s;\n·On field: Danica uses the Storm Anchor for her Normal Attacks, dealing Electro DMG that cannot be overridden by any other elemental infusion. She cannot perform Charged or Plunging Attacks.\n\nAdditionally, Danica can accumulate the special resource Will to Cleanse while the Storm Anchor is present. She gains this resource when another active character in your party hits an opponent with an Electro or Cryo attack, or when her own Normal Attacks using the Storm Anchor hit an opponent.\nOnce Will to Cleanse reaches its maximum, Danica can consume all her Will to Cleanse to use a special Elemental Skill based on whether or not she is on the field. If Danica is:\n·Off field: Switching to Danica unleashes the special Elemental Skill Will to Protect, creating a Royal Aegis and causing her to enter Maid: Royal Guard form;\n·On field: Danica can use the special Elemental Skill Will to Purge and enter Maid: Cleaner form.\n\nUsing Danica's Elemental Skill again while her Storm Anchor is active will not refresh the existing Storm Anchor's duration.",
+      "upgrades": [],
+      "type": "ELEMENTAL_SKILL",
+      "img": "https://gi.deve.sh/danica/talent-skill.png",
+      "id": 11472
+    },
+    {
+      "name": "Rite to Cleanse the World",
+      "unlock": "Elemental Burst",
+      "description": "Takes command of the battlefield as befits the Tsaritsa's trusted retainer, unleashing 5 consecutive attacks that each deal AoE Electro DMG.\n\nRadiance: Stellar-Conduct:\n·The first and fifth attacks deal additional AoE Electro DMG that is considered Stellar-Conduct reaction DMG;\n·For 20s after using her Elemental Burst, Danica also gains additional enhancements while in an Attendant Form, depending on the form she is in. If Danica is in:\nMaid: Royal Guard form: Increases the ATK of all party members based on Danica's ATK;\nMaid: Cleaner form: Fills Danica's Will to Cleanse to its maximum and increases the DMG dealt by the special Elemental Skill Will to Purge.\nThe corresponding enhancements are removed when Danica leaves her Attendant Form.",
+      "upgrades": [],
+      "type": "ELEMENTAL_BURST",
+      "img": "https://gi.deve.sh/danica/talent-burst.png",
+      "id": 11475
+    }
+  ],
+  "passiveTalents": [
+    {
+      "name": "Hymn of Ancient Waves",
+      "unlock": "Unlocked at Ascension 1",
+      "description": "The Storm Anchor also reduces nearby opponents' Electro RES by 15%.\nRadiance: Stellar-Conduct: Opponents near the Storm Anchor have their Electro RES reduced by an additional 15% and their Cryo RES reduced by 30%.",
+      "level": 1,
+      "img": "https://gi.deve.sh/danica/talent-passive-1.png"
+    },
+    {
+      "name": "Time to Clean House",
+      "unlock": "Unlocked at Ascension 4",
+      "description": "After using Will to Purge, Danica gains 20% ATK SPD, and her Normal Attacks using the Storm Anchor grant her an additional 25 Will to Cleanse when they hit an opponent. The above effects can stack up to 3 times.\nDanica gains 20% ATK after using Will to Protect.\nEach of these effects lasts until its corresponding Attendant Form ends.",
+      "level": 4,
+      "img": "https://gi.deve.sh/danica/talent-passive-2.png"
+    },
+    {
+      "name": "Stellar Jubilee: Nothing Overlooked",
+      "unlock": "Unlocked Automatically",
+      "description": "When party members trigger Superconduct, it will be changed to Stellar-Conduct, and party members' Base Stellar-Conduct DMG will be increased based on Danica's ATK: Every 100 ATK she has increases the Base Stellar-Conduct DMG by 0.7%. The maximum increase that can be gained this way is 14%.\nAdditionally, when Danica is within a Polestar Field, she will enter the Radiance: Stellar-Conduct state.",
+      "img": "https://gi.deve.sh/danica/talent-passive-0.png"
+    },
+    {
+      "name": "Unbothered by Frost and Snow",
+      "unlock": "Unlocked Automatically",
+      "description": "Your own party members gain the Swift Stride effect in Sheer Cold environments: Movement SPD is increased by 10% while Stamina Consumption is decreased by 10%. Does not take effect in Domains, Trounce Domains, or Spiral Abyss. Swift Stride does not stack with itself.",
+      "img": "https://gi.deve.sh/danica/talent-passive-extra-3.png"
+    }
+  ],
+  "constellations": [
+    {
+      "name": "Service in the Frozen Palace",
+      "unlock": "Constellation Lv. 1",
+      "description": "Danica regenerates 20 Elemental Energy when she uses the special Elemental Skill Will to Purge or Will to Protect. This effect can be triggered once every 14s.\nAdditionally, using the Elemental Burst Rite to Cleanse the World increases the enhancements for Maid: Cleaner form by 120% and the enhancements for Maid: Royal Guard form by 100%.",
+      "level": 1,
+      "img": "https://gi.deve.sh/danica/constellation-1.png"
+    },
+    {
+      "name": "Stillness Amid Searing Sands",
+      "unlock": "Constellation Lv. 2",
+      "description": "Danica can immediately use the special Elemental Skill Will to Protect when she enters combat.\nDanica gains Cleansing Edict for 6s after using her special Elemental Skill in this way. For the duration, she can hold the Normal Attack button to use the special Elemental Skill Will to Purge, dealing 150% of its original DMG and switching to Maid: Cleaner form. Cleansing Edict is removed when Danica leaves the field.\nThe above effects will not be triggered again while Storm Anchor is active.\n\nDanica also grants 10 stacks of Raise a Chorus to all nearby party members when she summons Storm Anchor.\nCharacters with this effect consume 1 stack of Raise a Chorus when dealing Stellar-Conduct reaction DMG, increasing that DMG by an amount equal to 80% of Danica's ATK.\nAdditionally, Danica can consume up to 2 stacks of Raise a Chorus when she deals Stellar-Conduct reaction DMG in Maid: Cleaner form, increasing that DMG by an amount equal to 500% of her ATK.\nResetting Storm Anchor's duration or using the special Elemental Skill Will to Purge by holding the Normal Attack button resets the number of Raise a Chorus stacks held by all nearby party members.",
+      "level": 2,
+      "img": "https://gi.deve.sh/danica/constellation-2.png"
+    },
+    {
+      "name": "Shadow in a Forest of Blades",
+      "unlock": "Constellation Lv. 3",
+      "description": "Increases the Level of Rite to Cleanse the World by 3.\nMaximum upgrade level is 15.",
+      "level": 3,
+      "img": "https://gi.deve.sh/danica/constellation-3.png"
+    },
+    {
+      "name": "Shield in the Bitter Cold",
+      "unlock": "Constellation Lv. 4",
+      "description": "Other nearby party members regenerate 3 Elemental Energy when the active character protected by Royal Aegis deals Stellar-Conduct reaction DMG to an opponent. This effect can be triggered once every 3.5s.\nDanica also creates a Royal Aegis when she enters Maid: Cleaner form. This shield lasts until she leaves this form or leaves the field.",
+      "level": 4,
+      "img": "https://gi.deve.sh/danica/constellation-4.png"
+    },
+    {
+      "name": "Mediation Amid Discord",
+      "unlock": "Constellation Lv. 5",
+      "description": "Increases the Level of Scouring Anchor by 3.\nMaximum upgrade level is 15.",
+      "level": 5,
+      "img": "https://gi.deve.sh/danica/constellation-5.png"
+    },
+    {
+      "name": "The Star That Wakes Ere Dawn Breaks",
+      "unlock": "Constellation Lv. 6",
+      "description": "Nearby party members' Stellar-Conduct reaction DMG is elevated by 15% while the Storm Anchor is present.\nAdditionally, Danica's Attendant Forms gain the following enhancements:\nMaid: Royal Guard form: Increases the Stellar-Conduct reaction DMG dealt by the active party member by 10% for every 1000 ATK Danica has, up to a maximum increase of 40%;\nMaid: Cleaner form: Danica's special Elemental Skill Will to Purge gains 2.5% CRIT Rate and 25% CRIT DMG for every 500 ATK she has. These bonuses are capped at 10% CRIT Rate and 100% CRIT DMG.\nThese form-specific enhancements last until Danica leaves the corresponding Attendant Form.",
+      "level": 6,
+      "img": "https://gi.deve.sh/danica/constellation-6.png"
+    }
+  ],
+  "vision_key": "ELECTRO",
+  "weapon_type": "CLAYMORE",
+  "img": {
+    "card": "https://gi.deve.sh/danica/card.png",
+    "constellation": "https://gi.deve.sh/danica/constellation.png",
+    "banner": "https://gi.deve.sh/danica/gacha-splash.png",
+    "icon": "https://gi.deve.sh/danica/icon.png",
+    "icon-big": "https://gi.deve.sh/danica/icon-big.png",
+    "portrait": "https://gi.deve.sh/danica/portrait.png"
+  },
+  "ascension_costs": [
+    {
+      "phase": 1,
+      "max_level": 40,
+      "mora": 20000,
+      "materials": [
+        {
+          "slug": "flockingweed",
+          "quantity": 3
+        },
+        {
+          "slug": "vajrada-amethyst-sliver",
+          "quantity": 1
+        },
+        {
+          "slug": "ethereal-glimmershard",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "max_level": 50,
+      "mora": 40000,
+      "materials": [
+        {
+          "slug": "flockingweed",
+          "quantity": 10
+        },
+        {
+          "slug": "vajrada-amethyst-fragment",
+          "quantity": 3
+        },
+        {
+          "slug": "ethereal-glimmershard",
+          "quantity": 15
+        },
+        {
+          "slug": "damaged-flint",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "max_level": 60,
+      "mora": 60000,
+      "materials": [
+        {
+          "slug": "flockingweed",
+          "quantity": 20
+        },
+        {
+          "slug": "vajrada-amethyst-fragment",
+          "quantity": 6
+        },
+        {
+          "slug": "ethereal-crystal",
+          "quantity": 12
+        },
+        {
+          "slug": "damaged-flint",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "max_level": 70,
+      "mora": 80000,
+      "materials": [
+        {
+          "slug": "flockingweed",
+          "quantity": 30
+        },
+        {
+          "slug": "vajrada-amethyst-chunk",
+          "quantity": 3
+        },
+        {
+          "slug": "ethereal-crystal",
+          "quantity": 18
+        },
+        {
+          "slug": "damaged-flint",
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "max_level": 80,
+      "mora": 100000,
+      "materials": [
+        {
+          "slug": "flockingweed",
+          "quantity": 45
+        },
+        {
+          "slug": "vajrada-amethyst-chunk",
+          "quantity": 6
+        },
+        {
+          "slug": "ethereal-crystalscale-stone",
+          "quantity": 12
+        },
+        {
+          "slug": "damaged-flint",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "max_level": 90,
+      "mora": 120000,
+      "materials": [
+        {
+          "slug": "flockingweed",
+          "quantity": 60
+        },
+        {
+          "slug": "vajrada-amethyst-gemstone",
+          "quantity": 6
+        },
+        {
+          "slug": "ethereal-crystalscale-stone",
+          "quantity": 24
+        },
+        {
+          "slug": "damaged-flint",
+          "quantity": 20
+        }
+      ]
+    }
+  ],
+  "talent_costs": {
+    "normal_attack": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-glory",
+            "quantity": 3
+          },
+          {
+            "slug": "ethereal-glimmershard",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 2
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 4
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 6
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 9
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 4
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 4
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 6
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 6
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 12
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 9
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 16
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 12
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "elemental_skill": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-glory",
+            "quantity": 3
+          },
+          {
+            "slug": "ethereal-glimmershard",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 2
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 4
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 6
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 9
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 4
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 4
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 6
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 6
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 12
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 9
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 16
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 12
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "elemental_burst": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-glory",
+            "quantity": 3
+          },
+          {
+            "slug": "ethereal-glimmershard",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 2
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 4
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 6
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-glory",
+            "quantity": 9
+          },
+          {
+            "slug": "ethereal-crystal",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 4
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 4
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 6
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 6
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 12
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 9
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-glory",
+            "quantity": 16
+          },
+          {
+            "slug": "ethereal-crystalscale-stone",
+            "quantity": 12
+          },
+          {
+            "slug": "twisted-withered-branch",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "id": 10000147
+}

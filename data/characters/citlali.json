@@ -13,63 +13,57 @@
     {
       "name": "Shadow-Stealing Spirit Vessel",
       "unlock": "Normal Attack",
+      "type": "NORMAL_ATTACK",
+      "id": 11071,
       "description": "Normal Attack\nCalls upon secret arts passed down through the Masters of the Night-Wind from generation to generation, performing up to three strikes that deal Cryo DMG.\n\nCharged Attack\nEnters Aiming Mode, and after Holding, consumes a certain amount of Stamina to call forth a Frost Star that deals Cryo DMG to opponents in its path.\n\nPlunging Attack\nGathers the power of Cryo and plunges towards the ground from mid-air, damaging all opponents in her path. Deals Aoe Cryo DMG upon impact with the ground.",
       "upgrades": [],
-      "type": "NORMAL_ATTACK",
-      "img": "https://gi.deve.sh/citlali/talent-1.png",
-      "id": 11071
+      "img": "https://gi.deve.sh/citlali/talent-1.png"
     },
     {
       "name": "Dawnfrost Darkstar",
       "unlock": "Elemental Skill",
+      "type": "ELEMENTAL_SKILL",
+      "id": 11072,
       "description": "Invoking secret pacts passed down by her tribe over the millennia, Citlali deploys an Opal Shield and calls forth \"Obsidian Tzitzimitl: Itzpapa,\" a creature that is (reputedly) terrifying beyond compare, dealing Nightsoul-aligned AoE Cryo DMG.\nThe Opal Shield's DMG absorption scales based on Citlali's Elemental Mastery, and absorbs Cryo DMG with 250% efficiency. When it is deployed, it will cause Citlali to briefly be affected by Cryo.\nAfter using this skill, Citlali gains 24 Nightsoul points and enters the Nightsoul's Blessing state.\n\nNightsoul's Blessing: Citlali\nWhen Itzpapa leaves the field, Citlali exits the Nightsoul's Blessing state.\n\nItzpapa\n·Itzpapa will follow the character.\n·If Citlali has at least 50 Nightsoul points, Itzpapa enters the Opal Fire state and continuously consumes Nightsoul points to whip up a Frostfall Storm that follows the character and attacks opponents within its AoE, dealing Nightsoul-aligned Cryo DMG.\n·When Citlali's Nightsoul points are fully depleted, Itzpapa's Opal Fire state also ends.\n\nUsually, the wills that symbolize different stars cannot coexist, for how can purest black be reflected in purest white?\nBe that as it may, Citlali has never harbored a particular preference for colors themselves, and that is just how things played out.",
       "upgrades": [],
-      "type": "ELEMENTAL_SKILL",
-      "img": "https://gi.deve.sh/citlali/talent-skill.png",
-      "id": 11072
+      "img": "https://gi.deve.sh/citlali/talent-skill.png"
     },
     {
-      "name": "Elemental Burst",
+      "name": "Edict of Entwined Splendor",
       "unlock": "Elemental Burst",
-      "description": "",
-      "upgrades": [],
       "type": "ELEMENTAL_BURST",
-      "img": "https://gi.deve.sh/citlali/talent-burst.png",
-      "id": 11075
+      "id": 11075,
+      "description": "Summons \"allies\" from the starry skies and the vast earth, hurling forth an ice storm to bombard the area in front and deal Nightsoul-aligned AoE Cryo DMG. This restores a set amount of Nightsoul points for Citlali, and also summons a Spiritvessel Skull near a maximum of 3 opponents within the AoE, with 1 Skull for each opponent. Spiritvessel Skulls explode after some time, dealing Nightsoul-aligned AoE Cryo DMG and restoring a set amount of Nightsoul points for Citlali.\n\n\"Ugh, enough of this 'dark star, opal star' stuff! Citlalin, Itzpapa, get 'em!\"",
+      "upgrades": [],
+      "img": "https://gi.deve.sh/citlali/talent-burst.png?v=2"
     }
   ],
   "passiveTalents": [
     {
-      "name": "Edict of Entwined Splendor",
-      "unlock": "Unlocked at Ascension 1",
-      "description": "Summons \"allies\" from the starry skies and the vast earth, hurling forth an ice storm to bombard the area in front and deal Nightsoul-aligned AoE Cryo DMG. This restores a set amount of Nightsoul points for Citlali, and also summons a Spiritvessel Skull near a maximum of 3 opponents within the AoE, with 1 Skull for each opponent. Spiritvessel Skulls explode after some time, dealing Nightsoul-aligned AoE Cryo DMG and restoring a set amount of Nightsoul points for Citlali.\n\n\"Ugh, enough of this 'dark star, opal star' stuff! Citlalin, Itzpapa, get 'em!\"",
-      "level": 1,
-      "img": "https://gi.deve.sh/citlali/talent-passive-1.png"
-    },
-    {
       "name": "Mamaloaco's Frigid Rain",
-      "unlock": "Unlocked at Ascension 4",
+      "unlock": "Unlocked at Ascension 1",
+      "level": 1,
       "description": "While Itzpapa is on the field, after nearby party members trigger the Frozen or Melt reactions, the Pyro and Hydro RES of opponents affected by that reaction decreases by 20% for 12s. Additionally, Citlali will regain 16 Nightsoul points. Nightsoul points can be restored this way once every 8s.",
-      "level": 4,
-      "img": "https://gi.deve.sh/citlali/talent-passive-2.png"
+      "img": "https://gi.deve.sh/citlali/talent-passive-1.png?v=2"
     },
     {
       "name": "Itzpapalotl's Star Garments",
-      "unlock": "Unlocked Automatically",
+      "unlock": "Unlocked at Ascension 4",
+      "level": 4,
       "description": "During the Elemental Skill Dawnfrost Darkstar, Itzpapa's Frostfall Storm DMG is increased by 90% of Citlali's Elemental Mastery. During the Elemental Burst Edict of Entwined Splendor, Ice Storm DMG is increased by 1200% of Citlali's Elemental Mastery.\nIn addition, when nearby party members trigger Nightsoul Bursts, Citlali regains 4 Nightsoul points.",
-      "img": "https://gi.deve.sh/citlali/talent-passive-0.png"
+      "img": "https://gi.deve.sh/citlali/talent-passive-2.png?v=2"
     },
     {
       "name": "Night Realm's Gift: Smoke, Mirrors, and the Flowing Winds",
       "unlock": "Unlocked Automatically",
       "description": "While in an area with Phlogiston Mechanics within Natlan, can use Nightsoul Transmission: Citlali. When the active character is currently high enough in the air, the following will trigger when switching to Citlali: Citlali will leap up high, and will deploy \"White Obsidian Tzitzimitl: Citlalin\" to float in the air. Nightsoul Transmission can be triggered once every 10s by your party.\n\nHolding Aiming Mode will cause Citlali to enter the \"Spiritspeaker\" state, which will allow her to interact with \"Nightspirit Graffiti\" and \"Nightspirit Sigils,\" extracting information and power from them. The rules for interacting with these objects follow the same rules as those governing Iktomisaurus interactions.\n\nAdditionally, holding the jump button will cause Citlali to consume 75 Stamina and leap. In areas within Natlan where Phlogiston mechanics are present, Citlali will prioritize consuming 5 Phlogiston to leap to a height higher still.\nWhen in the air, Citlali can Hold her Normal Attack to consume Phlogiston or Stamina and enter Aiming Mode and trigger Charged Attacks. When initiating Charged Attacks in mid-air, Citlali will prioritize consuming 20 Phlogiston.",
-      "img": "https://gi.deve.sh/citlali/talent-passive-extra-3.png"
+      "img": "https://gi.deve.sh/citlali/talent-passive-0.png?v=2"
     },
     {
       "name": "Songs of Profound Mystery",
       "unlock": "Unlocked Automatically",
       "description": "While in an area with Phlogiston Mechanics within Natlan, triggering \"Nightsoul Burst\" restores 20 Phlogiston.\nThis cannot take effect in Domains, Trounce Domains, or the Spiral Abyss.",
-      "img": "https://gi.deve.sh/citlali/talent-passive-extra-4.png"
+      "img": "https://gi.deve.sh/citlali/talent-passive-extra-3.png?v=2"
     }
   ],
   "constellations": [

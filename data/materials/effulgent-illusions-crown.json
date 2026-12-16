@@ -1,0 +1,22 @@
+{
+  "id": 113095,
+  "name": "Effulgent Illusion's Crown",
+  "description": "A crown that fell from the brow of the Matrix of Eternally Transcendent Algorithms after it was subdued.\nThe crown of illusion is both truth and delusion, both the helmet of salvation and a splendor that beguiles the world. For it shall proclaim the name of the One upon the throne among all nations, uphold all things through the commands of divine power, and exalt the One upon the throne above all existence in this heaven and earth.",
+  "rarity": 5,
+  "category": "weekly-boss-drop",
+  "dropped_by": [],
+  "used_by": {
+    "characters": [
+      "anastasya"
+    ],
+    "weapons": []
+  },
+  "img": "https://gi.deve.sh/materials/effulgent-illusions-crown/icon.png",
+  "family": null,
+  "tier": null,
+  "source": {
+    "type": "boss",
+    "description": "Lv. 70+ Matrix of Eternally Transcendent Algorithms Challenge Reward"
+  },
+  "craft": null
+}

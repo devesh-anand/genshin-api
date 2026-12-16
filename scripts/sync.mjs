@@ -174,6 +174,27 @@ async function syncMaterials() {
   return { added, failed: 0 };
 }
 
+// Materials that new costs refer to but yatta's list doesn't have yet (add-*-costs.mjs writes them
+// as unknown-<id>). Fetched by ID; link-data.mjs then swaps the placeholders for the real slugs.
+async function syncReferencedMaterials() {
+  header('Materials named in costs');
+  const ids = new Set();
+  for (const dir of ['characters', 'weapons']) {
+    for (const f of await fs.readdir(path.join(DATA, dir))) {
+      const raw = await fs.readFile(path.join(DATA, dir, f), 'utf8');
+      for (const [, id] of raw.matchAll(/"unknown-(\d+)"/g)) ids.add(id);
+    }
+  }
+  if (ids.size === 0) {
+    console.log('  None missing.');
+    return { added: 0, failed: 0 };
+  }
+  const before = (await localSlugs('materials')).size;
+  const ok = await run('populate-materials.mjs', ...ids) && await run('enrich-materials.mjs');
+  const added = (await localSlugs('materials')).size - before;
+  return { added, failed: ok ? ids.size - added : Math.max(1, ids.size - added) };
+}
+
 // id / skillTalents[].id for any character missing them (matches showcase data to our records)
 async function addGameIds() {
   header('Character game IDs');
@@ -286,6 +307,7 @@ try {
   if (TARGET === 'all' || TARGET === 'weapons')    results.weapons    = await syncWeapons();
   if (TARGET === 'all' || TARGET === 'weapons')    results.weapon_stats = await addWeaponStats();
   if (TARGET === 'all')                            results.progression = await syncProgression();
+  results.cost_materials = await syncReferencedMaterials();
   // Always last, whatever the target: keeps every reference consistent
   results.links = await linkData();
 } catch (e) {

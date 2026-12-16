@@ -1,0 +1,706 @@
+{
+  "name": "Anastasya",
+  "title": "Frostcrown Revival",
+  "vision": "Cryo",
+  "weapon": "Bow",
+  "nation": "Snezhnaya",
+  "affiliation": "Court of the Pale Star",
+  "rarity": 5,
+  "constellation": "Autocratrix Anastasis",
+  "birthday": "0000-12-22",
+  "description": "The Tsaritsa, sovereign of all Snezhnaya and the Cryo Archon whom the Fatui serve — she who has sworn to defy the Heavenly Principles.",
+  "skillTalents": [
+    {
+      "name": "The Dawn Beyond the Everwinter",
+      "unlock": "Normal Attack",
+      "description": "Normal Attack\nPerforms up to 5 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, Cryo will accumulate on the arrowhead. A fully charged Cryo arrow will deal Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, hitting opponents along the path and dealing AoE DMG upon impact.",
+      "upgrades": [],
+      "type": "NORMAL_ATTACK",
+      "img": "https://gi.deve.sh/anastasya/talent-1.png",
+      "id": 11491
+    },
+    {
+      "name": "Polestar's Divine Judgment",
+      "unlock": "Elemental Skill",
+      "description": "Reveals the true nature of Transcendence, dealing AoE Cryo DMG and unleashing her power in different ways and gaining different Blessings depending on whether the skill is tapped or held.\n\nTap\nGains the Blessing of Love and summons the Palestar Crown, an heirloom of the imperial court.\nThe Palestar Crown follows the active character and deals 2 instances of AoE Cryo DMG to nearby opponents every 2s.\nRadiance: Stellar Glimmer: The second instance of DMG dealt by each Palestar Crown attack becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\nHold\nGains the Blessing of Honor and demonstrates the consummate skill at arms passed down by the imperial court.\nIn this mode, Anastasya's Normal Attacks are replaced by a sequence of up to 5 attacks with the Blessed Spear: Dolgomernoye, dealing AoE Cryo DMG that cannot be overridden by other Elemental Infusions. She cannot perform Charged Attacks in this mode, and gains increased interruption resistance along with the ability to move over water.\nRadiance: Stellar Glimmer: The final instance of DMG from each Normal Attack performed with the Blessed Spear becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
+      "upgrades": [],
+      "type": "ELEMENTAL_SKILL",
+      "img": "https://gi.deve.sh/anastasya/talent-skill.png",
+      "id": 11492
+    },
+    {
+      "name": "To the New World",
+      "unlock": "Elemental Burst",
+      "description": "Anastasya's current Blessing determines which Elemental Burst she can use and how she wields the power of Sealing.\n\nTo the New World\nCan be used while Anastasya holds the Blessing of Love. Deals AoE Cryo DMG and pauses the Palestar Crown's duration timer.\nDuring this time, all nearby party members deal increased Stellar Glimmer reaction DMG, and the Palestar Crown deals 1 additional instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG with each attack. Anastasya also Seals herself when she switches off-field during this time. When her Sealed state ends, she can use the special Unsealing Elemental Skill Palestar Edict: Triumph.\n\nThe Evernight Yields to Dawn\nCan be used while Anastasya holds the Blessing of Honor. Unleashes the power of the Blessed Spear, dealing AoE Cryo DMG considered Stellar-Conduct reaction DMG, and pauses the Blessing's duration timer.\nAnastasya also Seals up to 3 other party members. When the Sealed state ends, Anastasya can use the special unsealing Elemental Skill Palestar Edict: Doom.\n\nRadiance: Stellar Glimmer: All Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
+      "upgrades": [],
+      "type": "ELEMENTAL_BURST",
+      "img": "https://gi.deve.sh/anastasya/talent-burst.png",
+      "id": 11495
+    }
+  ],
+  "passiveTalents": [
+    {
+      "name": "The Radiant Reign of Night",
+      "unlock": "Unlocked at Ascension 1",
+      "description": "All party members gain Accolades for 20s after Anastasya uses her Elemental Skill Polestar's Divine Judgment, increasing their CRIT DMG by 12%.\nWhen a party member is Sealed, their Accolades are temporarily divided equally among party members who are not Sealed until 8s after that character's Sealed state ends.",
+      "level": 1,
+      "img": "https://gi.deve.sh/anastasya/talent-passive-1.png"
+    },
+    {
+      "name": "Lament for the Lost",
+      "unlock": "Unlocked at Ascension 4",
+      "description": "While Anastasya is in the party, Stellar Glimmer reactions triggered by any party member gain the following effects:\n·Stellar-Conduct: The Polestar Field will be further enhanced each time it grants a buff, and creating a Starlight Prism will cause the Field to generate a buff instantly;\n·Stellar Swirl: Newly created Stellar Vortices and Drifting Vortices are also immediately raised to Level 2. This level increase can trigger once every 1s. Stellar Swirl's base reaction multiplier is increased by 10%.",
+      "level": 4,
+      "img": "https://gi.deve.sh/anastasya/talent-passive-2.png"
+    },
+    {
+      "name": "Stellar Jubilee: Immaculate Return",
+      "unlock": "Unlocked Automatically",
+      "description": "Anastasya will be in the Radiance: Stellar-Conduct state while within a Polestar Field, and in the Radiance: Stellar Swirl state for 8s after a party member triggers a Stellar Swirl reaction nearby.\nParty members trigger Stellar-Conduct/Stellar Swirl reactions instead of Superconduct/Cryo Swirl reactions, respectively. Anastasya also increases party members' Stellar-Conduct and Stellar Swirl base DMG by 0.7% for every 100 ATK she has, up to a maximum increase of 14%.",
+      "img": "https://gi.deve.sh/anastasya/talent-passive-0.png"
+    },
+    {
+      "name": "The Falling Snow's Favor",
+      "unlock": "Unlocked Automatically",
+      "description": "Party members gradually restore HP while out of combat in Snezhnaya (excluding Nod-Krai). This does not take effect in Domains, Trounce Domains, or the Spiral Abyss.\nAdditionally, while Anastasya is in the party, the Eye of Graeae does not lose energy, and its energy is immediately replenished to 30% if it is below 30%.",
+      "img": "https://gi.deve.sh/anastasya/talent-passive-extra-3.png"
+    }
+  ],
+  "constellations": [
+    {
+      "name": "To Years Past, To Hearts Still Alight",
+      "unlock": "Constellation Lv. 1",
+      "description": "The Ascension Passive The Radiant Reign of Night is enhanced: Accolades also increase the ATK of Cryo characters by 15% and the Elemental Mastery of characters of other Elemental Types by 60.\nAdditionally, when a character is Sealed, the equal division of Accolades will not cause the sharing characters' Accolades to be dispelled. When Anastasya is Sealed, the Accolades split equally between each of the other characters will provide 300% of their original bonuses.",
+      "level": 1,
+      "img": "https://gi.deve.sh/anastasya/constellation-1.png"
+    },
+    {
+      "name": "To Winter, All Who Taste Its Bite",
+      "unlock": "Constellation Lv. 2",
+      "description": "After Anastasya uses her Elemental Skill, Polestar's Divine Judgment, the following effects apply based on her current Blessing:\n·Love: The CRIT DMG of Stellar Glimmer Reaction DMG dealt by all nearby party members is increased by 50% for 30s;\n·Honor: DMG dealt by Anastasya's Normal Attacks, Elemental Burst The Evernight Yields to Dawn, and special Unsealing Elemental Skill Palestar Edict: Doom is increased to 130% of the original for 15s.\n\nAdditionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is Elevated by 5%.",
+      "level": 2,
+      "img": "https://gi.deve.sh/anastasya/constellation-2.png"
+    },
+    {
+      "name": "To White Nights, Set Our Grief Afire",
+      "unlock": "Constellation Lv. 3",
+      "description": "Increases the Level of the Elemental Burst To the New World by 3.\nMaximum upgrade level is 15.",
+      "level": 3,
+      "img": "https://gi.deve.sh/anastasya/constellation-3.png"
+    },
+    {
+      "name": "To Tyrants, Sing The Rebel's Choir",
+      "unlock": "Constellation Lv. 4",
+      "description": "Enhances Accolades, increasing CRIT DMG, ATK, and Elemental Mastery bonuses to 130% of their original values.",
+      "level": 4,
+      "img": "https://gi.deve.sh/anastasya/constellation-4.png"
+    },
+    {
+      "name": "March On, Till Rot's Last Ember Dies",
+      "unlock": "Constellation Lv. 5",
+      "description": "Increases the Level of Polestar's Divine Judgment by 3.\nMaximum upgrade level is 15.",
+      "level": 5,
+      "img": "https://gi.deve.sh/anastasya/constellation-5.png"
+    },
+    {
+      "name": "Look Up, a Dawn Unstained Shall Rise",
+      "unlock": "Constellation Lv. 6",
+      "description": "After Anastasya uses her Elemental Skill, Polestar's Divine Judgment, the following effects apply based on her current Blessing:\n·Love: The next time another character is switched onto the field, an effect equivalent to Palestar Edict: Triumph will be triggered, dealing 200% of its original DMG. Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is Elevated by 10%;\n·Honor: The next time the Elemental Skill is tapped, an effect equivalent to the third attack of Palestar Edict: Doom will be triggered, dealing 250% of its original DMG. If the other party members are not Sealed, Anastasya is considered to possess the Accolades of all party members for this attack. The above effects are removed when other party members' Sealed status ends. Additionally, Stellar Glimmer Reaction DMG dealt by Anastasya is Elevated by 20%.\n\nThe above effects last for 30s and can be triggered once every 15s.",
+      "level": 6,
+      "img": "https://gi.deve.sh/anastasya/constellation-6.png"
+    }
+  ],
+  "vision_key": "CRYO",
+  "weapon_type": "BOW",
+  "img": {
+    "card": "https://gi.deve.sh/anastasya/card.png",
+    "constellation": "https://gi.deve.sh/anastasya/constellation.png",
+    "banner": "https://gi.deve.sh/anastasya/gacha-splash.png",
+    "icon": "https://gi.deve.sh/anastasya/icon.png",
+    "icon-big": "https://gi.deve.sh/anastasya/icon-big.png",
+    "portrait": "https://gi.deve.sh/anastasya/portrait.png"
+  },
+  "ascension_costs": [
+    {
+      "phase": 1,
+      "max_level": 40,
+      "mora": 20000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 3
+        },
+        {
+          "slug": "shivada-jade-sliver",
+          "quantity": 1
+        },
+        {
+          "slug": "chimeric-core",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "max_level": 50,
+      "mora": 40000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 10
+        },
+        {
+          "slug": "shivada-jade-fragment",
+          "quantity": 3
+        },
+        {
+          "slug": "chimeric-core",
+          "quantity": 15
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "max_level": 60,
+      "mora": 60000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 20
+        },
+        {
+          "slug": "shivada-jade-fragment",
+          "quantity": 6
+        },
+        {
+          "slug": "symbiotic-chimeric-nucleus",
+          "quantity": 12
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "max_level": 70,
+      "mora": 80000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 30
+        },
+        {
+          "slug": "shivada-jade-chunk",
+          "quantity": 3
+        },
+        {
+          "slug": "symbiotic-chimeric-nucleus",
+          "quantity": 18
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "max_level": 80,
+      "mora": 100000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 45
+        },
+        {
+          "slug": "shivada-jade-chunk",
+          "quantity": 6
+        },
+        {
+          "slug": "prime-chimeric-nexus",
+          "quantity": 12
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "max_level": 90,
+      "mora": 120000,
+      "materials": [
+        {
+          "slug": "fairy-wormwood",
+          "quantity": 60
+        },
+        {
+          "slug": "shivada-jade-gemstone",
+          "quantity": 6
+        },
+        {
+          "slug": "prime-chimeric-nexus",
+          "quantity": 24
+        },
+        {
+          "slug": "shattered-stability-anchor",
+          "quantity": 20
+        }
+      ]
+    }
+  ],
+  "talent_costs": {
+    "normal_attack": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-charity",
+            "quantity": 3
+          },
+          {
+            "slug": "chimeric-core",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 2
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 9
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 4
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 6
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 12
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 9
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 16
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 12
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "elemental_skill": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-charity",
+            "quantity": 3
+          },
+          {
+            "slug": "chimeric-core",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 2
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 9
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 4
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 6
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 12
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 9
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 16
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 12
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "elemental_burst": [
+      {
+        "level": 2,
+        "mora": 12500,
+        "materials": [
+          {
+            "slug": "teachings-of-charity",
+            "quantity": 3
+          },
+          {
+            "slug": "chimeric-core",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mora": 17500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 2
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mora": 25000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mora": 30000,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mora": 37500,
+        "materials": [
+          {
+            "slug": "guide-to-charity",
+            "quantity": 9
+          },
+          {
+            "slug": "symbiotic-chimeric-nucleus",
+            "quantity": 9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mora": 120000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 4
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 4
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mora": 260000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 6
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 6
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mora": 450000,
+        "materials": [
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 12
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 9
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mora": 700000,
+        "materials": [
+          {
+            "slug": "crown-of-insight",
+            "quantity": 1
+          },
+          {
+            "slug": "philosophies-of-charity",
+            "quantity": 16
+          },
+          {
+            "slug": "prime-chimeric-nexus",
+            "quantity": 12
+          },
+          {
+            "slug": "effulgent-illusions-crown",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "id": 10000149
+}

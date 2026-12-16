@@ -28,6 +28,7 @@ export const CHARACTER_ALIASES = {
    nahida: ['Kusanali', 'Lesser Lord Kusanali', 'Buer', 'Dendro Archon'],
    furina: ['Focalors', 'Hydro Archon'],
    mavuika: ['Pyro Archon'],
+   anastasya: ['Tsaritsa', 'The Tsaritsa', 'Cryo Archon'],
    tartaglia: ['Childe', 'Ajax'],
    wanderer: ['Scaramouche', 'Scara', 'Kunikuzushi', 'Kabukimono'],
    arlecchino: ['Arle', 'Knave', 'The Knave'],
