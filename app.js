@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import errorHandle from './middlewares/errorHandle.js';
-import rateLimiter, { showcaseRateLimiter } from './middlewares/rateLimiter.js';
+import rateLimiter, { newPlayerRateLimiter, showcaseRateLimiter } from './middlewares/rateLimiter.js';
 import { cacheControl } from './middlewares/cache.js';
 import { createMcpRouter } from './mcp/http.js';
 
@@ -15,6 +15,8 @@ import search from './features/search/rest.js';
 import health from './features/health/rest.js';
 import planner from './features/planner/rest.js';
 import showcase from './features/showcase/rest.js';
+import players from './features/players/rest.js';
+import wishes, { SYNC_BODY_LIMIT } from './features/wishes/rest.js';
 
 /**
  * REST route registry — every feature's router is mounted here, explicitly.
@@ -31,6 +33,8 @@ export const ROUTES = [
    ['/health', health],
    ['/planner', planner],
    ['/showcase', showcase],
+   ['/players', players],
+   ['/wishes', wishes],
 ];
 
 /**
@@ -62,9 +66,12 @@ export function createApp({ rateLimit = true, mcp = {} } = {}) {
    app.use('/mcp', createMcpRouter(mcp));
 
    app.use(bodyParser.urlencoded({ extended: false }));
+   app.use('/wishes/sync', bodyParser.json({ limit: SYNC_BODY_LIMIT })); // a full batch of pulls exceeds the default 100 KB
    app.use(bodyParser.json());
    if (rateLimit) app.use(rateLimiter);
    if (rateLimit) app.use('/showcase', showcaseRateLimiter); // each lookup can cost an Enka request
+   if (rateLimit) app.use('/players/me/:uid/verify/check', showcaseRateLimiter); // reads the signature through Enka
+   if (rateLimit) app.use('/wishes/sync', newPlayerRateLimiter);
    app.use(cacheControl(3600)); // 1-hour default; /health overrides to no-store, /search to 5 min
 
    app.get('/', (req, res) => {

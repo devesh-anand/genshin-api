@@ -24,3 +24,17 @@ export const showcaseRateLimiter = rateLimit({
    keyGenerator: rateLimitKey,
    message: { error: 'Too many showcase lookups. Please try again in a minute.' },
 });
+
+/**
+ * New private keys only (`create: true` on an upload): there is no sign-up, so this is what stops
+ * one address from filling the database with empty or fake players. Generous for shared addresses.
+ */
+export const newPlayerRateLimiter = rateLimit({
+   windowMs: 60 * 60 * 1000,
+   max: 20,
+   standardHeaders: true,
+   legacyHeaders: false,
+   keyGenerator: rateLimitKey,
+   skip: (req) => req.body?.create !== true,
+   message: { error: 'Too many new wish pages from this network. Please try again in an hour.' },
+});

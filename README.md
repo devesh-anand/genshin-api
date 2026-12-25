@@ -12,7 +12,7 @@ For contribution guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Caching
 
-All `GET` endpoints set `Cache-Control: public, max-age=3600` (1 hour) by default. Clients and CDNs may cache responses for up to an hour. The `/health` endpoint is always fresh (`no-store`). The `/search` endpoint caches for 5 minutes. `/showcase/:uid` caches until Enka.Network would refresh that player (about a minute); its errors are never cached.
+All `GET` endpoints set `Cache-Control: public, max-age=3600` (1 hour) by default. Clients and CDNs may cache responses for up to an hour. The `/health` endpoint is always fresh (`no-store`). The `/search` endpoint caches for 5 minutes. `/showcase/:uid` caches until Enka.Network would refresh that player (about a minute); its errors are never cached. `/players` and `/wishes` are never cached.
 
 ---
 
@@ -494,6 +494,84 @@ Errors: `400` not a 9–10 digit UID, `404` no player with that UID, `503` (with
 Enka.Network is down, busy or updating after a game patch.
 
 Nothing is stored: each UID is kept in a size-limited memory cache until Enka would refresh it, then dropped.
+
+---
+
+## Players and wishes
+
+Wish history without accounts. The desktop app makes a random **private key** and uploads pulls under it;
+whoever holds the key can read, change and delete that history, so treat it like a password. Send it as
+`Authorization: Bearer <key>`. Only a hash of it is stored.
+
+This API never accepts wish links or HoYoverse authkeys: the app fetches pulls on the player's own PC.
+A key is 32 random bytes in base64url (43 characters). Responses are never cached. All of these need a
+database (`503` without one).
+
+### `POST /wishes/sync`
+
+```json
+{
+  "uid": "800000000",
+  "create": true,
+  "pulls": [
+    { "id": "1700000000000000001", "gacha_type": "301", "time": "2026-06-01 12:00:00",
+      "name": "Hu Tao", "item_type": "Character", "rank_type": "5", "item_id": "" }
+  ]
+}
+```
+
+- Up to 500 pulls at a time, with fields named as in HoYoverse's history and [UIGF](https://uigf.org/en/standards/uigf.html)
+  files. Send names in English, or an `item_id`. Sending a pull again is harmless.
+- `create: true` goes only with the first upload of a new key. Otherwise a key nobody has used is a `401`, which
+  tells an app that its key was reset. New keys are limited to 20 per hour per IP.
+- An empty `pulls` is allowed and returns `latest`: the newest saved pull ID per `gacha_type`, to know where to stop.
+
+```json
+{ "uid": "800000000", "received": 1, "added": 1, "total": 1, "latest": { "301": "1700000000000000001" } }
+```
+
+### Reading
+
+| Endpoint | Returns |
+|---|---|
+| `GET /wishes/:uid` | Per banner (`character`, `weapon`, `chronicled`, `standard`, `beginner`): totals, pity, guarantee, average, 5★ list |
+| `GET /wishes/:uid/pulls` | Pulls, newest first. Optional `banner`, `rarity`, `limit` (max 200, default 50), `offset` |
+| `GET /wishes/:uid/export` | The whole history as a UIGF 4.2 file (owner only) |
+
+One banner of `GET /wishes/:uid`:
+
+```json
+{
+  "total": 183, "pity": 0, "at_least": false, "hard_pity": 90, "pity_4": 3, "guaranteed": true,
+  "average_5": 61, "won": 1, "lost": 1,
+  "five_stars": [
+    { "key": "keqing", "type": "character", "name": "Keqing", "rarity": 5, "img": "https://…",
+      "time": "2026-06-01 12:00:00", "pulls": 78, "at_least": false, "result": "lost" }
+  ]
+}
+```
+
+- `at_least: true` means the saved history starts partway, so the real count may be higher. Those are left out of `average_5`.
+- `result` is `won`, `lost`, `guaranteed`, or `null` when it can't be known (the first 5★, or a banner with no featured item).
+- Times are the game server's local time; `utc_offset` on the response says which.
+- `key` and `img` are `null` for an item newer than this API's data.
+
+Without a key, or with someone else's, the first two work only for a UID whose owner made wishes public.
+Otherwise they are `404`, the same as for a UID that isn't saved.
+
+### Owning and sharing
+
+| Endpoint | What it does |
+|---|---|
+| `GET /players/me` | The UIDs under your key, with `synced_at`, `verified` and `sharing` |
+| `POST /players/me/reset-key` | Returns a new `key`; the old one stops working |
+| `DELETE /players/me/:uid` | Deletes the UID and everything saved for it (`204`) |
+| `POST /players/me/:uid/verify/start` | Returns a `code` to put in the in-game signature, valid for 24 hours |
+| `POST /players/me/:uid/verify/check` | Looks for the code through Enka.Network. `{ "verified": false, "check_again_at": … }` until it shows up |
+| `PATCH /players/me/:uid/sharing` | `{ "wishes": true }` makes wishes public. Needs a verified UID |
+| `GET /players/:uid` | Public: what a UID shares, or `404` |
+
+Verification proves who owns a UID. It doesn't prove that every pull is genuine, since uploads come from the player's PC.
 
 ---
 

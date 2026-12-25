@@ -2,7 +2,7 @@
 import { weaponStore, queryWeapons, weaponCurves } from './store.js';
 import { FIGHT_PROPS } from '../../lib/fightProps.js';
 import { sortResults } from '../../lib/sort.js';
-import { resolveName, resolveOrThrow, matchesSearchTerm } from '../../lib/nameResolver.js';
+import { resolveName, resolveOrThrow, matchesSearchTerm, slugify } from '../../lib/nameResolver.js';
 import { WEAPON_ALIASES } from './aliases.js';
 
 export { WEAPON_ALIASES };
@@ -48,6 +48,11 @@ const byGameId = lazyIndex(weaponStore, (w) => (w.id ? Number(w.id) : null));
 
 /** Weapon by the game's item ID (as in Enka showcases, e.g. 15508), or null. */
 export const findWeaponByGameId = (id) => byGameId(Number(id));
+
+const byExactName = lazyIndex(weaponStore, (w) => slugify(w.name));
+
+/** Weapon by full English name as the game writes it (case and punctuation ignored), or null. No guessing. */
+export const findWeaponByExactName = (name) => byExactName(slugify(name));
 
 export async function findWeapon(name) {
    return resolveName(await weaponStore.getAll(), name, { aliases: WEAPON_ALIASES });
