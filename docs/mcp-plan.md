@@ -30,7 +30,7 @@ so adding login later doesn't require restructuring.
 | 3 | Material planner: `plan_materials`, `get_farming_schedule` + `POST /planner/*`; inventory + crafting | ✅ #20–#23 |
 | 3b | Showcase: `get_showcase` + `GET /showcase/:uid` via Enka.Network (public data, bounded cache, no storage); feeds the planner | in progress |
 | 4 | Teams & DPS: ingest public community calc DBs (check licenses/attribution); likely Postgres | next |
-| 5 | Accounts + wish history (desktop sync app); OAuth 2.1 on `/mcp`; personal tools | |
+| 5 | Wish history: private keys instead of accounts, UIDs proven by in-game signature; desktop sync app; personal tools on `/mcp` | REST API in progress |
 
 ### Phase 1 tools (shipped)
 

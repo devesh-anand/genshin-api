@@ -2,7 +2,7 @@
 
 Unofficial Genshin Impact data API (Express, Node ≥ 22, ES modules, plain JS).
 Public REST API plus an MCP server: hosted at `/mcp` (Streamable HTTP) and local over stdio.
-Planned: material planner, team/DPS data, wish history with accounts — see `docs/mcp-plan.md`.
+Players and wish history (private keys, no accounts) live in Postgres. Planned: team/DPS data — see `docs/mcp-plan.md`.
 
 ## Commands
 
@@ -63,6 +63,7 @@ app.test.js         HTTP integration tests + codebase convention checks
 1. **Logic goes in `service.js`.** `rest.js` (and later `mcp.js`) are thin adapters.
    If you're writing an `if` about data in a router, move it to the service.
 2. **Cross-feature imports go through `service.js` only** — never another feature's `store.js` or `rest.js`.
+   One exception: a `schema.js` may import another `schema.js` for a foreign key.
 3. **Services throw `lib/errors.js` errors** for expected failures (bad input, not found, auth).
    The REST error middleware maps them to HTTP statuses; MCP will map them to `isError` results.
    Unexpected errors become a generic 500 — never leak internals.
@@ -147,6 +148,20 @@ Schema changes: edit `features/<name>/schema.js` → `npm run db:generate` → r
 `drizzle-kit push` to production, never edit an applied migration. Production migrations run in Railway's
 pre-deploy step (`npm run db:migrate`). The Railway Postgres is small (0.5 vCPU / 512 MB, max_connections 20):
 keep the pool at `POOL_DEFAULTS`, index every filter, and precompute anything aggregated per request.
+
+Tests that need tables call `useTestDatabase()` from `db/testing.js` (in-memory, migrated).
+
+## Players and wishes
+
+- Everything saved for a player hangs off a `players` row (private key hash + UID). A new feature with player data
+  references `players.id` with `onDelete: 'cascade'`, reads through `findReadable(key, uid, feature)`, and adds its
+  name to `SHAREABLE` in `features/players/service.js`. Sharing is per feature and off by default.
+- `rest.js` takes the key with `bearerKey(req)` and mounts `noStore`: the app-wide default caches GETs publicly.
+  Never log a key or put one in a URL.
+- A UID is only a label until verified. Never show data by UID without `findReadable`.
+- `features/wishes/pool.js` is hand-kept. When a new 5★ joins the standard pool, update it, or losing to that
+  item will count as a win.
+- Never accept a wish link or authkey, even "just to fetch once".
 
 ## Gotchas
 

@@ -4,12 +4,12 @@
  */
 import { characterStore, queryCharacters } from './store.js';
 import { sortResults } from '../../lib/sort.js';
-import { resolveName, resolveOrThrow, matchesSearchTerm } from '../../lib/nameResolver.js';
+import { resolveName, resolveOrThrow, matchesSearchTerm, slugify } from '../../lib/nameResolver.js';
 import { CHARACTER_ALIASES } from './aliases.js';
 
 export { CHARACTER_ALIASES };
 import { omitKeys, pick } from '../../lib/objects.js';
-import { lazyGroups } from '../../lib/lazyIndex.js';
+import { lazyGroups, lazyIndex } from '../../lib/lazyIndex.js';
 
 /** Public sort keys → data fields. */
 export const SORT_FIELDS = {
@@ -84,6 +84,11 @@ export async function findCharacterByGameId(id, { skillIds = [], element } = {})
       ?? (element ? hits.find((e) => e.data.vision === element) : null)
       ?? null;
 }
+
+const byExactName = lazyIndex(characterStore, (c) => slugify(c.name));
+
+/** Character by full English name as the game writes it (case and punctuation ignored), or null. No guessing. */
+export const findCharacterByExactName = (name) => byExactName(slugify(name));
 
 export const listElements = () => characterStore.getDistinct('vision');
 export const listNations = () => characterStore.getDistinct('nation');

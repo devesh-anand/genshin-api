@@ -5,6 +5,8 @@ import fs from 'fs';
 import path from 'path';
 import { createApp, ROUTES } from './app.js';
 import { ROOT_DIR } from './lib/paths.js';
+import { useTestDatabase } from './db/testing.js';
+import { createKey } from './features/players/service.js';
 
 let server, base;
 before(async () => {
@@ -144,7 +146,89 @@ describe('REST showcase', () => {
    });
 });
 
+describe('REST players and wishes', () => {
+   const UID = '800000000';
+   const key = createKey();
+   const call = (method, p, { body, auth = key } = {}) => fetch(base + p, {
+      method,
+      headers: { ...(auth && { authorization: `Bearer ${auth}` }), ...(body && { 'content-type': 'application/json' }) },
+      body: body && JSON.stringify(body),
+   });
+   // As long as HoYoverse's own records, to prove a full batch fits the body limit
+   const pulls = Array.from({ length: 500 }, (_, i) => ({
+      uid: UID, gacha_type: '301', item_id: '', count: '1', time: '2026-06-01 12:00:00', name: 'Prototype Rancour',
+      lang: 'en-us', item_type: 'Weapon', rank_type: '4', id: String(1700000000000000000n + BigInt(i)),
+   }));
+
+   it('without a database they are 503, not cached, and game data still works', async () => {
+      const r = await call('GET', '/players/me');
+      assert.equal(r.status, 503);
+      assert.equal(r.headers.get('cache-control'), 'no-store');
+      assert.equal((await get('/characters/nahida')).status, 200);
+   });
+
+   describe('with a database', () => {
+      let cleanup;
+      before(async () => { cleanup = await useTestDatabase(); });
+      after(() => cleanup());
+
+      it('syncs a full batch, reads it back and exports it', async () => {
+         const sync = await call('POST', '/wishes/sync', { body: { uid: UID, create: true, pulls } });
+         assert.equal(sync.status, 200);
+         assert.equal((await sync.json()).added, 500);
+         const w = await call('GET', `/wishes/${UID}`);
+         assert.equal((await w.json()).banners.character.total, 500);
+         assert.equal((await (await call('GET', `/wishes/${UID}/pulls?limit=3`)).json()).items.length, 3);
+         const file = await call('GET', `/wishes/${UID}/export`);
+         assert.match(file.headers.get('content-disposition'), /wishes-800000000\.json/);
+      });
+
+      it('never lets a personal response be cached, errors included', async () => {
+         for (const [p, auth, status] of [
+            ['/players/me', key, 200], [`/wishes/${UID}`, key, 200], [`/wishes/${UID}/pulls`, key, 200], [`/wishes/${UID}/export`, key, 200],
+            ['/players/me', null, 401], [`/wishes/${UID}`, null, 404], [`/wishes/${UID}/export`, null, 401], [`/players/${UID}`, null, 404],
+         ]) {
+            const r = await call('GET', p, { auth });
+            assert.equal(r.status, status, p);
+            assert.equal(r.headers.get('cache-control'), 'no-store', p);
+         }
+      });
+
+      it('verification, sharing, reset and delete are wired up', async () => {
+         const start = await (await call('POST', `/players/me/${UID}/verify/start`)).json();
+         assert.ok(start.code);
+         assert.equal((await call('PATCH', `/players/me/${UID}/sharing`, { body: { wishes: true } })).status, 400);
+         const { key: next } = await (await call('POST', '/players/me/reset-key')).json();
+         assert.equal((await call('GET', '/players/me')).status, 401);
+         assert.equal((await call('DELETE', `/players/me/${UID}`, { auth: next })).status, 204);
+         assert.equal((await call('GET', '/players/me', { auth: next })).status, 401);
+      });
+   });
+});
+
 describe('REST rate limiting', () => {
+   it('limits new wish pages per address, but not later uploads', async () => {
+      const cleanup = await useTestDatabase();
+      const limited = createApp({ rateLimit: true }).listen(0);
+      await new Promise((r) => limited.once('listening', r));
+      const sync = (key, create) => fetch(`http://127.0.0.1:${limited.address().port}/wishes/sync`, {
+         method: 'POST',
+         headers: { 'content-type': 'application/json', authorization: `Bearer ${key}`, 'x-forwarded-for': '198.51.100.7' },
+         body: JSON.stringify({ uid: '800000000', create, pulls: [] }),
+      });
+      try {
+         const first = createKey();
+         assert.equal((await sync(first, true)).status, 200);
+         let res;
+         for (let i = 0; i < 20; i++) res = await sync(createKey(), true);
+         assert.equal(res.status, 429);
+         assert.equal((await sync(first, false)).status, 200);
+      } finally {
+         limited.close();
+         await cleanup();
+      }
+   });
+
    it('counts each client IP separately behind the proxy (trust proxy)', async () => {
       const limited = createApp({ rateLimit: true }).listen(0);
       await new Promise((r) => limited.once('listening', r));
@@ -181,6 +265,7 @@ describe('codebase conventions', () => {
       }
    });
 
+   // Exception: a schema.js may import another schema.js, because foreign keys need the table object.
    it("features import other features only through their service.js", () => {
       for (const f of features) {
          for (const file of fs.readdirSync(path.join(featuresDir, f)).filter((x) => x.endsWith('.js'))) {
@@ -188,6 +273,7 @@ describe('codebase conventions', () => {
             for (const [, spec] of src.matchAll(/from\s+['"](\.\.\/[^'"]+)['"]/g)) {
                const m = /^\.\.\/([^/]+)\/(.+)$/.exec(spec);
                if (m && m[1] !== '..' && !spec.startsWith('../../')) {
+                  if (file === 'schema.js' && m[2] === 'schema.js') continue;
                   assert.equal(m[2], 'service.js', `features/${f}/${file} imports ${spec} — use ../${m[1]}/service.js`);
                }
             }
