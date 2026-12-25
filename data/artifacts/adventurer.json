@@ -3,9 +3,8 @@
   "name": "Adventurer",
   "rarity": 4,
   "bonus": {
-    "1pc": "Max HP increased by 1,000.",
-    "2pc": "Opening a chest regenerates 30% Max HP over 5s.",
-    "3pc": null
+    "2pc": "Max HP increased by 1,000.",
+    "4pc": "Opening a chest regenerates 30% Max HP over 5s."
   },
   "pieces": {
     "flower": {

@@ -3,7 +3,7 @@
   "name": "Instructor",
   "rarity": 5,
   "bonus": {
-    "3pc": "Increases Elemental Mastery by 80.",
+    "2pc": "Increases Elemental Mastery by 80.",
     "4pc": "Upon triggering an Elemental Reaction, increases all party members' Elemental Mastery by 120 for 8s."
   },
   "pieces": {

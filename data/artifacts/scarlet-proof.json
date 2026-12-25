@@ -3,8 +3,8 @@
   "name": "Scarlet Proof",
   "rarity": 5,
   "bonus": {
-    "4pc": "ATK +18%.",
-    "5pc": "Increases the equipping character's CRIT Rate by 16%, and their Stellar Swirl reaction dealt by 40%, for 10s after they trigger a Stellar Swirl reaction."
+    "2pc": "ATK +18%.",
+    "4pc": "Increases the equipping character's CRIT Rate by 16%, and their Stellar Swirl reaction dealt by 40%, for 10s after they trigger a Stellar Swirl reaction."
   },
   "pieces": {
     "flower": {

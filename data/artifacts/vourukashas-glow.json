@@ -3,8 +3,8 @@
   "name": "Vourukasha's Glow",
   "rarity": 5,
   "bonus": {
-    "4pc": "HP +20%",
-    "5pc": "Elemental Skill and Elemental Burst DMG will be increased by 10%. After the equipping character takes DMG, the aforementioned DMG Bonus is increased by 80% for 5s. This effect increase can have 5 stacks. The duration of each stack is counted independently. These effects can be triggered even when the equipping character is not on the field."
+    "2pc": "HP +20%",
+    "4pc": "Elemental Skill and Elemental Burst DMG will be increased by 10%. After the equipping character takes DMG, the aforementioned DMG Bonus is increased by 80% for 5s. This effect increase can have 5 stacks. The duration of each stack is counted independently. These effects can be triggered even when the equipping character is not on the field."
   },
   "pieces": {
     "flower": {

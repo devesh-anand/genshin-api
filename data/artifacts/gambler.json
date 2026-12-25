@@ -3,7 +3,7 @@
   "name": "Gambler",
   "rarity": 5,
   "bonus": {
-    "3pc": "Increases Elemental Skill DMG by 20%.",
+    "2pc": "Increases Elemental Skill DMG by 20%.",
     "4pc": "Defeating an opponent has a 100% chance to remove Elemental Skill CD. Can only occur once every 15s."
   },
   "pieces": {

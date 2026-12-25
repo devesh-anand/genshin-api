@@ -3,8 +3,8 @@
   "name": "Pale Flame",
   "rarity": 5,
   "bonus": {
-    "4pc": "Physical DMG is increased by 25%.",
-    "5pc": "When an Elemental Skill hits an opponent, ATK is increased by 9% for 7s. This effect stacks up to 2 times and can be triggered once every 0.3s. Once 2 stacks are reached, the 2-set effect is increased by 100%."
+    "2pc": "Physical DMG is increased by 25%.",
+    "4pc": "When an Elemental Skill hits an opponent, ATK is increased by 9% for 7s. This effect stacks up to 2 times and can be triggered once every 0.3s. Once 2 stacks are reached, the 2-set effect is increased by 100%."
   },
   "pieces": {
     "flower": {

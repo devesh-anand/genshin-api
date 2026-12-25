@@ -11,7 +11,7 @@ export async function tools() {
          name: 'list_artifacts',
          title: 'List artifact sets',
          description:
-            'List artifact sets with their set bonuses (2-piece / 4-piece effects), optionally by rarity. ' +
+            'List artifact sets with their set bonuses (2-piece / 4-piece effects; 1-piece for the Prayers sets), optionally by rarity. ' +
             'Use this to find sets by effect (e.g. "Cryo DMG", "Elemental Mastery"). Paged (default 100): pass next_offset back as offset to get more.',
          inputSchema: { rarity: rarityOf(rarities).optional(), ...pageArgs },
          handler: async ({ limit, offset, ...filters }) => {

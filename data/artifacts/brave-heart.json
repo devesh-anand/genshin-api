@@ -3,7 +3,7 @@
   "name": "Brave Heart",
   "rarity": 5,
   "bonus": {
-    "3pc": "ATK +18%.",
+    "2pc": "ATK +18%.",
     "4pc": "Increases DMG by 30% against opponents with more than 50% HP."
   },
   "pieces": {

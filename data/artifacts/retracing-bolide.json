@@ -3,8 +3,8 @@
   "name": "Retracing Bolide",
   "rarity": 5,
   "bonus": {
-    "4pc": "Increases Shield Strength by 35%.",
-    "5pc": "While protected by a shield, gain an additional 40% Normal and Charged Attack DMG."
+    "2pc": "Increases Shield Strength by 35%.",
+    "4pc": "While protected by a shield, gain an additional 40% Normal and Charged Attack DMG."
   },
   "pieces": {
     "flower": {

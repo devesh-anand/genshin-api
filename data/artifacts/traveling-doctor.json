@@ -3,9 +3,8 @@
   "name": "Traveling Doctor",
   "rarity": 4,
   "bonus": {
-    "1pc": "Increases incoming healing by 20%.",
-    "2pc": "Using Elemental Burst restores 20% HP.",
-    "3pc": null
+    "2pc": "Increases incoming healing by 20%.",
+    "4pc": "Using Elemental Burst restores 20% HP."
   },
   "pieces": {
     "flower": {

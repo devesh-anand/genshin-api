@@ -3,7 +3,7 @@
   "name": "Defender's Will",
   "rarity": 5,
   "bonus": {
-    "3pc": "DEF +30%",
+    "2pc": "DEF +30%",
     "4pc": "For each different element present in your own party, the wearer's Elemental RES to that corresponding element is increased by 30%."
   },
   "pieces": {
