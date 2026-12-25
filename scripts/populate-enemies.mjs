@@ -15,14 +15,13 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { cleanText } from './lib/text.mjs';
+import { BUCKET, PUBLIC_URL } from './lib/r2.mjs';
 import { USER_AGENT } from './lib/source.mjs';
 
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '../data/enemies');
-const BUCKET = 'genshin-images';
-const R2_PUBLIC = 'https://pub-1ad979b6618d4a07ab871591a84b954c.r2.dev';
 const YATTA = 'https://gi.yatta.moe';
 
 const s3 = new S3({
@@ -72,7 +71,7 @@ async function downloadBuffer(url) {
 
 async function uploadToR2(key, buffer) {
    await s3.putObject({ Bucket: BUCKET, Key: key, ContentType: 'image/png', Body: buffer }).promise();
-   return `${R2_PUBLIC}/${key}`;
+   return `${PUBLIC_URL}/${key}`;
 }
 
 async function processEnemy(listEntry, existing) {
@@ -105,7 +104,7 @@ async function processEnemy(listEntry, existing) {
    const drops = [...new Set([...dropMap.values()].map(slugify))].filter(s => validMats.has(s));
 
    // Upload icon
-   let img = `${R2_PUBLIC}/enemies/${slug}/icon.png`;
+   let img = `${PUBLIC_URL}/enemies/${slug}/icon.png`;
    try {
       const iconUrl = `${YATTA}/assets/UI/monster/${listEntry.icon}.png`;
       const buf = await downloadBuffer(iconUrl);

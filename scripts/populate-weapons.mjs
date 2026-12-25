@@ -13,17 +13,16 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { cleanText } from './lib/text.mjs';
-import { isWeaponSkin } from './lib/discover.mjs';
+import { isWeaponSkin, weaponIsReleased } from './lib/discover.mjs';
+import { BUCKET, PUBLIC_URL } from './lib/r2.mjs';
 import { USER_AGENT } from './lib/source.mjs';
 
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '../data/weapons');
-const BUCKET = 'genshin-images';
 const ENKA = 'https://enka.network/ui';
 const YATTA = 'https://gi.yatta.moe/api/v2/en/weapon';
-const R2_PUBLIC = 'https://pub-1ad979b6618d4a07ab871591a84b954c.r2.dev';
 
 const s3 = new S3({
    endpoint: `https://${process.env.R2_ID}.r2.cloudflarestorage.com/`,
@@ -107,6 +106,13 @@ for (const weapon of toProcess) {
    const slug = slugify(weapon.name);
    process.stdout.write(`→ ${slug.padEnd(35)}`);
 
+   // Never add unreleased content, however this script was invoked (all weapons or one slug)
+   if (!(await weaponIsReleased(weapon.name))) {
+      console.log(' SKIPPED: not released yet, or no release date on the wiki');
+      await sleep(300);
+      continue;
+   }
+
    // Fetch full detail
    let detail;
    try {
@@ -153,8 +159,8 @@ for (const weapon of toProcess) {
       passive_desc: passiveUpgrades?.[0] ?? null,
       passive_upgrades: passiveUpgrades,
       img: {
-         icon:        iconOk  ? `${R2_PUBLIC}/weapons/${slug}/icon.png`        : null,
-         'icon-awaken': awakenOk ? `${R2_PUBLIC}/weapons/${slug}/icon-awaken.png` : null,
+         icon:        iconOk  ? `${PUBLIC_URL}/weapons/${slug}/icon.png`        : null,
+         'icon-awaken': awakenOk ? `${PUBLIC_URL}/weapons/${slug}/icon-awaken.png` : null,
       },
    };
 
