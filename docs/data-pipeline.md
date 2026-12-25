@@ -118,7 +118,7 @@ All images are downloaded and re-uploaded to R2. The public R2 URL never changes
 
 ## Scripts
 
-For a normal patch update, run `node scripts/sync.mjs` (also runs weekly via `.github/workflows/sync.yml`). It finds new characters, weapons, materials and enemies on yatta.moe and calls `populate-characters` + `add-character-costs` (then `add-game-ids` for any character missing game IDs), `populate-weapons` + `add-weapon-costs`, `populate-materials` and `populate-enemies`. On patch day yatta's lists lag behind its detail pages, so materials that new costs name but the list lacks are then fetched by ID (`populate-materials.mjs <id>…`). It does **not** handle traveler variants, so run `fix-traveler.mjs` by hand when a new traveler element ships. The per-script sections below are for that and for one-off fixes.
+For a normal patch update, run `node scripts/sync.mjs` (also runs weekly via `.github/workflows/sync.yml`, which tests the new data and opens a pull request for review; it never pushes to `main`). It finds new characters, weapons, materials and enemies on yatta.moe and calls `populate-characters` + `add-character-costs` (then `add-game-ids` for any character missing game IDs), `populate-weapons` + `add-weapon-costs`, `populate-materials` and `populate-enemies`. On patch day yatta's lists lag behind its detail pages, so materials that new costs name but the list lacks are then fetched by ID (`populate-materials.mjs <id>…`). It does **not** handle traveler variants, so run `fix-traveler.mjs` by hand when a new traveler element ships. The per-script sections below are for that and for one-off fixes.
 
 
 ### `scripts/populate-characters.mjs`

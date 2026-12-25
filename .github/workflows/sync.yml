@@ -25,7 +25,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # needed to commit updated data files
+      contents: write        # push the data branch
+      pull-requests: write   # open the pull request
 
     steps:
       - name: Checkout
@@ -47,15 +48,46 @@ jobs:
           R2_ID:   ${{ secrets.R2_ID }}
         run: node scripts/sync.mjs ${{ github.event.inputs.entity || 'all' }}
 
-      - name: Commit new data (if any)
+      # The pull request's own checks don't start by themselves (GitHub doesn't run workflows for
+      # pull requests opened with GITHUB_TOKEN), so test the new data here first.
+      - name: Test the new data
+        run: npm test
+
+      # main only accepts pull requests. Needs "Allow GitHub Actions to create and approve pull
+      # requests" in Settings → Actions → General. The branch is rebuilt from scratch on every run,
+      # so an unmerged pull request is updated rather than joined by a second one.
+      - name: Open a pull request (if there is new data)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENTITY: ${{ github.event.inputs.entity || 'all' }}
         run: |
+          git add data/
+          # meta.json gets a new timestamp on every run; on its own it isn't worth a pull request
+          if git diff --staged --quiet -- data/ ':!data/meta.json'; then
+            echo "No new data, nothing to open."
+            exit 0
+          fi
+          BRANCH="data-sync/$ENTITY"
+          TITLE="data: sync new content ($(date -u +'%Y-%m-%d'))"
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
-          if git diff --staged --quiet; then
-            echo "No data changes — nothing to commit."
+          git checkout -B "$BRANCH"
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+          {
+            echo "New game data from the weekly sync. Before merging, check that everything here is live in the game: materials and enemies have no release-date check."
+            echo
+            echo "The next sync overwrites this branch, so don't add commits to it."
+            echo
+            echo "**New files**"
+            echo
+            git diff --name-only --diff-filter=A HEAD~1 HEAD | sed 's/.*/- `&`/'
+            echo
+            echo "[Sync run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          } > "$RUNNER_TEMP/body.md"
+          NUMBER=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh pr edit "$NUMBER" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
           else
-            VERSION=$(date -u +'%Y-%m-%d')
-            git commit -m "data: sync new content ($VERSION)"
-            git push
+            gh pr create --head "$BRANCH" --base main --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
           fi
