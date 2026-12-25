@@ -3,8 +3,8 @@
  *
  * Discovers and adds new characters, weapons, materials, and enemies by
  * comparing local data against yatta.moe (plus IDs the character list skips).
- * Only released content is added: characters need a release time in the past
- * (see scripts/lib/source.mjs), and nothing past the newest listed ID is probed.
+ * Only released content is added: characters and weapons need a release time in the past
+ * (yatta's and the wiki's; see scripts/lib/source.mjs), and nothing past the newest listed ID is probed.
  *
  * Usage:
  *   node scripts/sync.mjs              # full sync (all entity types)
@@ -27,6 +27,7 @@ import { fileURLToPath } from 'url';
 import { promisify } from 'util';
 import {
   discoverNewCharacters,
+  discoverNewWeapons,
   discoverNew,
   slugify,
   charSlug,
@@ -124,7 +125,10 @@ async function syncWeapons() {
   const existing = await localSlugs('weapons');
   console.log(`  Local: ${existing.size}`);
 
-  const newWeapons = await discoverNew('weapon', existing);
+  const { released: newWeapons, unreleased } = await discoverNewWeapons(existing);
+  if (unreleased.length) {
+    console.log(`  Skipped ${unreleased.length} not yet released, or with no release date on the wiki: ${unreleased.map(w => w.name).join(', ')}`);
+  }
   if (newWeapons.length === 0) {
     console.log('  No new weapons found.');
     return { added: 0, failed: 0 };

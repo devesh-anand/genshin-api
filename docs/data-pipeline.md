@@ -104,8 +104,12 @@ All images are downloaded and re-uploaded to R2. The public R2 URL never changes
 - **Only released content.** Character discovery (`scripts/lib/discover.mjs`) never probes IDs past
   the highest one yatta lists, and every character must have a yatta `release` time in the past
   (`isReleased` in `scripts/lib/source.mjs`); `populate-characters.mjs` re-checks it, so a run by raw
-  ID can't add an unreleased character either. Weapons, materials, enemies and artifact sets come
-  only from yatta's public lists (they have no release field to check) — except materials that a
+  ID can't add an unreleased character either. yatta has no release time for weapons and lists some
+  before they are out, so a weapon is added only once the `releaseDate` on its wiki page has passed
+  (`weaponIsReleased` in `scripts/lib/discover.mjs`, re-checked by `populate-weapons.mjs`). No page, no
+  readable date or an `{{Upcoming}}` banner means not released; an unreachable wiki fails the sync.
+  Materials, enemies and artifact sets come only from yatta's public lists, with no release date
+  checked — except materials that a
   released character or weapon's costs name, which are fetched by ID when the list lacks them.
 - **One honest User-Agent.** Every request sends `USER_AGENT` from `scripts/lib/source.mjs` (project
   name + repo URL) — never a browser string. `scripts/lib/source.test.js` fails if a script
@@ -313,7 +317,7 @@ Older R2 folders (2022 uploads) have odd keys like `albedo/talent-na.png.png` an
 | yatta.moe list | `https://gi.yatta.moe/api/v2/en/avatar` | Character list, IDs, routes |
 | yatta.moe detail | `https://gi.yatta.moe/api/v2/en/avatar/{id}` | Talent icons, constellation icons, stats |
 | Enka CDN | `https://enka.network/ui/{filename}.png` | Game asset icons (icon, splash, talent) |
-| Genshin wiki API | `https://genshin-impact.fandom.com/api.php` | Card, portrait, constellation background |
+| Genshin wiki API | `https://genshin-impact.fandom.com/api.php` | Card, portrait, constellation background; weapon release dates |
 | R2 bucket | `genshin-images` | Stores all images served by the API |
 | Image host | `https://gi.deve.sh` | Public image base URL (bucket custom domain) |
 | R2 public URL (old) | `https://pub-1ad979b6618d4a07ab871591a84b954c.r2.dev` | Same keys; rate-limited, only for old links |

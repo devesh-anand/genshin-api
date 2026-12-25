@@ -4,11 +4,13 @@
  * yatta.moe's list endpoint sometimes lags behind its own detail endpoints, so characters are
  * also probed by ID — but only inside the range the list already covers, never past the newest
  * listed ID, and only characters whose release time has passed are returned (isReleased).
+ * Weapons have no release time on yatta, so theirs comes from the wiki (weaponIsReleased).
  * Unreleased content must never reach data/ (CLAUDE.md, "Content rules").
  */
-import { USER_AGENT, isReleased } from './source.mjs';
+import { USER_AGENT, isReleased, isReleasedOnWiki } from './source.mjs';
 
 export const YATTA = 'https://gi.yatta.moe/api/v2/en';
+export const WIKI_API = 'https://genshin-impact.fandom.com/api.php';
 export const TRAVELER_IDS = new Set([10000005, 10000007]);
 
 // Weapon IDs >= 100000 (310001, 350003, ...) are cosmetic Weapon Appearances
@@ -135,6 +137,38 @@ export async function discoverNewCharacters(localSlugs) {
     fromProbe: newFromProbe,
     unreleased,
   };
+}
+
+// ── Weapon discovery ──────────────────────────────────────────────────────────
+
+/**
+ * Is this weapon live, going by the release date on its wiki page? No page or no readable date → no.
+ * Throws when the wiki can't be reached, so an outage fails the sync instead of looking like
+ * "nothing new".
+ */
+export async function weaponIsReleased(name) {
+  const query = new URLSearchParams({
+    action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main',
+    redirects: '1', format: 'json', formatversion: '2', titles: name,
+  });
+  const res = await fetchJSON(`${WIKI_API}?${query}`);
+  const page = res?.query?.pages?.[0];
+  if (!page) throw new Error(`Failed to fetch the wiki page for ${name}`);
+  return isReleasedOnWiki(page.revisions?.[0]?.slots?.main?.content);
+}
+
+/**
+ * Weapons on yatta that are NOT yet in localSlugs, split by whether they are out. yatta lists
+ * upcoming weapons too (Blazing Lionfang was listed two weeks early).
+ * @returns {{ released: Array<{id, name, slug}>, unreleased: Array<{id, name, slug}> }}
+ */
+export async function discoverNewWeapons(localSlugs) {
+  const released = [], unreleased = [];
+  for (const w of await discoverNew('weapon', localSlugs)) {
+    (await weaponIsReleased(w.name) ? released : unreleased).push(w);
+    await sleep(200);
+  }
+  return { released, unreleased };
 }
 
 // ── Simple list-based discovery for weapons / materials / enemies ─────────────
