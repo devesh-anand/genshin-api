@@ -32,6 +32,14 @@ describe('artifacts service', () => {
       assert.equal((await svc.getArtifact(slug)).name, entry.name);
    });
 
+   it('labels bonuses by pieces needed: 1pc for one-piece sets, else 2pc and 4pc', async () => {
+      for (const { slug, data } of await svc.listArtifacts()) {
+         const expected = Object.keys(data.pieces).length === 1 ? ['1pc'] : ['2pc', '4pc'];
+         assert.deepEqual(Object.keys(data.bonus), expected, slug);
+         assert.ok(Object.values(data.bonus).every(Boolean), `${slug} has an empty bonus`);
+      }
+   });
+
    it('toSummary has a stable shape', async () => {
       const [entry] = await svc.listArtifacts();
       assert.deepEqual(Object.keys(svc.toSummary(entry)), ['key', 'name', 'rarity', 'bonus', 'img']);

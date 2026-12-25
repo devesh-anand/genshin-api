@@ -3,8 +3,8 @@
   "name": "Noblesse Oblige",
   "rarity": 5,
   "bonus": {
-    "4pc": "Elemental Burst DMG +20%",
-    "5pc": "Using an Elemental Burst increases all party members' ATK by 20% for 12s. This effect cannot stack."
+    "2pc": "Elemental Burst DMG +20%",
+    "4pc": "Using an Elemental Burst increases all party members' ATK by 20% for 12s. This effect cannot stack."
   },
   "pieces": {
     "flower": {

@@ -3,8 +3,8 @@
   "name": "Disenchantment in Deep Shadow",
   "rarity": 5,
   "bonus": {
-    "4pc": "ATK +18%.",
-    "5pc": "Increases Superconduct Reaction DMG by 80% and Stellar-Conduct Reaction DMG by 40%. When the wielder attacks opponents affected by Superconduct or Stellar-Conduct, this attack's CRIT Rate is increased by 16%."
+    "2pc": "ATK +18%.",
+    "4pc": "Increases Superconduct Reaction DMG by 80% and Stellar-Conduct Reaction DMG by 40%. When the wielder attacks opponents affected by Superconduct or Stellar-Conduct, this attack's CRIT Rate is increased by 16%."
   },
   "pieces": {
     "flower": {

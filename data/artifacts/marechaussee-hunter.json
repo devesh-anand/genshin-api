@@ -3,8 +3,8 @@
   "name": "Marechaussee Hunter",
   "rarity": 5,
   "bonus": {
-    "4pc": "Normal and Charged Attack DMG +15%",
-    "5pc": "When current HP increases or decreases, CRIT Rate will be increased by 12% for 5s. Max 3 stacks."
+    "2pc": "Normal and Charged Attack DMG +15%",
+    "4pc": "When current HP increases or decreases, CRIT Rate will be increased by 12% for 5s. Max 3 stacks."
   },
   "pieces": {
     "flower": {

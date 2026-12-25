@@ -3,8 +3,8 @@
   "name": "Wanderer's Troupe",
   "rarity": 5,
   "bonus": {
-    "4pc": "Increases Elemental Mastery by 80.",
-    "5pc": "Increases Charged Attack DMG by 35% if the character uses a Catalyst or a Bow."
+    "2pc": "Increases Elemental Mastery by 80.",
+    "4pc": "Increases Charged Attack DMG by 35% if the character uses a Catalyst or a Bow."
   },
   "pieces": {
     "flower": {

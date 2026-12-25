@@ -3,8 +3,8 @@
   "name": "Deepwood Memories",
   "rarity": 5,
   "bonus": {
-    "4pc": "Dendro DMG Bonus +15%.",
-    "5pc": "After Elemental Skills or Bursts hit opponents, the targets' Dendro RES will be decreased by 30% for 8s. This effect can be triggered even if the equipping character is not on the field."
+    "2pc": "Dendro DMG Bonus +15%.",
+    "4pc": "After Elemental Skills or Bursts hit opponents, the targets' Dendro RES will be decreased by 30% for 8s. This effect can be triggered even if the equipping character is not on the field."
   },
   "pieces": {
     "flower": {

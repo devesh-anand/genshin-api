@@ -3,8 +3,8 @@
   "name": "Fragment of Harmonic Whimsy",
   "rarity": 5,
   "bonus": {
-    "4pc": "ATK +18%.",
-    "5pc": "When the value of a Bond of Life increases or decreases, this character deals 18% increased DMG for 6s. Max 3 stacks."
+    "2pc": "ATK +18%.",
+    "4pc": "When the value of a Bond of Life increases or decreases, this character deals 18% increased DMG for 6s. Max 3 stacks."
   },
   "pieces": {
     "flower": {

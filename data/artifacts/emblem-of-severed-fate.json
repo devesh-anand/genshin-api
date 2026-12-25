@@ -3,8 +3,8 @@
   "name": "Emblem of Severed Fate",
   "rarity": 5,
   "bonus": {
-    "4pc": "Energy Recharge +20%",
-    "5pc": "Increases Elemental Burst DMG by 25% of Energy Recharge. A maximum of 75% bonus DMG can be obtained in this way."
+    "2pc": "Energy Recharge +20%",
+    "4pc": "Increases Elemental Burst DMG by 25% of Energy Recharge. A maximum of 75% bonus DMG can be obtained in this way."
   },
   "pieces": {
     "flower": {

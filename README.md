@@ -337,6 +337,8 @@ GET /artifacts/emblem-of-severed-fate
 GET /artifacts/pale-flame
 ```
 
+`bonus` is keyed by pieces needed: `2pc` and `4pc`, or only `1pc` for the one-piece Prayers sets.
+
 **Response:**
 ```json
 {

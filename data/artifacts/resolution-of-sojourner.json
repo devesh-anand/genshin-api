@@ -3,7 +3,7 @@
   "name": "Resolution of Sojourner",
   "rarity": 5,
   "bonus": {
-    "3pc": "ATK +18%.",
+    "2pc": "ATK +18%.",
     "4pc": "Increases Charged Attack CRIT Rate by 30%."
   },
   "pieces": {

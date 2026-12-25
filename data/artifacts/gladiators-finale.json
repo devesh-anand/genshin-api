@@ -3,8 +3,8 @@
   "name": "Gladiator's Finale",
   "rarity": 5,
   "bonus": {
-    "4pc": "ATK +18%.",
-    "5pc": "If the wielder of this artifact set uses a Sword, Claymore or Polearm, increases their Normal Attack DMG by 35%."
+    "2pc": "ATK +18%.",
+    "4pc": "If the wielder of this artifact set uses a Sword, Claymore or Polearm, increases their Normal Attack DMG by 35%."
   },
   "pieces": {
     "flower": {

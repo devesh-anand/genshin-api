@@ -3,8 +3,8 @@
   "name": "Thundersoother",
   "rarity": 5,
   "bonus": {
-    "4pc": "Electro RES increased by 40%.",
-    "5pc": "Increases DMG against opponents affected by Electro by 35%."
+    "2pc": "Electro RES increased by 40%.",
+    "4pc": "Increases DMG against opponents affected by Electro by 35%."
   },
   "pieces": {
     "flower": {

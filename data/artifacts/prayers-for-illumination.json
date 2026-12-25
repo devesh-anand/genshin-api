@@ -3,8 +3,7 @@
   "name": "Prayers for Illumination",
   "rarity": 5,
   "bonus": {
-    "3pc": "Affected by Pyro for 40% less time.",
-    "4pc": null
+    "1pc": "Affected by Pyro for 40% less time."
   },
   "pieces": {
     "circlet": {

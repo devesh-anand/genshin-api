@@ -3,9 +3,8 @@
   "name": "Lucky Dog",
   "rarity": 4,
   "bonus": {
-    "1pc": "DEF increased by 100.",
-    "2pc": "Picking up Mora restores 300 HP.",
-    "3pc": null
+    "2pc": "DEF increased by 100.",
+    "4pc": "Picking up Mora restores 300 HP."
   },
   "pieces": {
     "flower": {

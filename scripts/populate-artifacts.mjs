@@ -14,6 +14,7 @@ import * as dotenv from 'dotenv';
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { setBonuses } from './lib/artifacts.mjs';
 import { cleanText } from './lib/text.mjs';
 import { USER_AGENT } from './lib/source.mjs';
 
@@ -103,11 +104,14 @@ for (const set of toProcess) {
       continue;
    }
 
-   // Parse set bonuses: levelList [2,4] → 2pc and 4pc bonuses from affixList
-   const affixValues = Object.values(detail.affixList || {});
-   const bonuses = {};
-   const levels = detail.levelList ?? [];
-   levels.forEach((lvl, i) => { bonuses[`${lvl}pc`] = affixValues[i] != null ? cleanText(affixValues[i]) : null; });
+   let bonus;
+   try {
+      bonus = setBonuses(detail.affixList);
+   } catch (e) {
+      console.log(` SKIP (${e.message})`);
+      await sleep(300);
+      continue;
+   }
 
    // Parse pieces
    const pieces = {};
@@ -126,14 +130,14 @@ for (const set of toProcess) {
       process.stdout.write('.');
    }
 
-   // Max rarity from levelList length (sets with only 2-pc have levelList [2])
-   const maxRarity = levels.includes(4) ? 5 : 4;
+   // levelList holds the rarities the set drops in
+   const maxRarity = (detail.levelList ?? []).includes(4) ? 5 : 4;
 
    const json = {
       id: detail.id,
       name: detail.name,
       rarity: maxRarity,
-      bonus: bonuses,
+      bonus,
       pieces,
    };
 

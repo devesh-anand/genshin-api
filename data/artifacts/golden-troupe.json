@@ -3,8 +3,8 @@
   "name": "Golden Troupe",
   "rarity": 5,
   "bonus": {
-    "4pc": "Increases Elemental Skill DMG by 20%.",
-    "5pc": "Increases Elemental Skill DMG by 25%. Additionally, when not on the field, Elemental Skill DMG will be further increased by 25%. This effect will be cleared 2s after taking the field."
+    "2pc": "Increases Elemental Skill DMG by 20%.",
+    "4pc": "Increases Elemental Skill DMG by 25%. Additionally, when not on the field, Elemental Skill DMG will be further increased by 25%. This effect will be cleared 2s after taking the field."
   },
   "pieces": {
     "flower": {

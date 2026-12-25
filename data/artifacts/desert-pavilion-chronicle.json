@@ -3,8 +3,8 @@
   "name": "Desert Pavilion Chronicle",
   "rarity": 5,
   "bonus": {
-    "4pc": "Anemo DMG Bonus +15%",
-    "5pc": "When Charged Attacks hit opponents, the equipping character's Normal Attack SPD will increase by 10% while Normal, Charged, and Plunging Attack DMG will increase by 40% for 15s."
+    "2pc": "Anemo DMG Bonus +15%",
+    "4pc": "When Charged Attacks hit opponents, the equipping character's Normal Attack SPD will increase by 10% while Normal, Charged, and Plunging Attack DMG will increase by 40% for 15s."
   },
   "pieces": {
     "flower": {

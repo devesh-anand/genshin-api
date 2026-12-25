@@ -3,8 +3,8 @@
   "name": "Heart of Depth",
   "rarity": 5,
   "bonus": {
-    "4pc": "Hydro DMG Bonus +15%",
-    "5pc": "After using Elemental Skill, increases Normal Attack and Charged Attack DMG by 30% for 15s."
+    "2pc": "Hydro DMG Bonus +15%",
+    "4pc": "After using Elemental Skill, increases Normal Attack and Charged Attack DMG by 30% for 15s."
   },
   "pieces": {
     "flower": {

@@ -3,8 +3,8 @@
   "name": "Bloodstained Chivalry",
   "rarity": 5,
   "bonus": {
-    "4pc": "Physical DMG +25%",
-    "5pc": "After defeating an opponent, increases Charged Attack DMG by 50%, and reduces its Stamina cost to 0 for 10s."
+    "2pc": "Physical DMG +25%",
+    "4pc": "After defeating an opponent, increases Charged Attack DMG by 50%, and reduces its Stamina cost to 0 for 10s."
   },
   "pieces": {
     "flower": {
