@@ -1,4 +1,4 @@
-import { bigint, integer, pgTable, primaryKey, smallint, text, timestamp } from 'drizzle-orm/pg-core';
+import { bigint, boolean, integer, pgTable, primaryKey, smallint, text, timestamp } from 'drizzle-orm/pg-core';
 import { players } from '../players/schema.js';
 
 /** One row per pull. Pity and 50/50 results are worked out on read, never stored. */
@@ -11,4 +11,5 @@ export const wishPulls = pgTable('wish_pulls', {
    itemType: text('item_type'),                               // 'character' | 'weapon'
    itemName: text('item_name').notNull(),
    time: timestamp({ withTimezone: false, mode: 'string' }).notNull(), // game server's local time, as the game shows it
+   imported: boolean().notNull().default(false),               // from a file, not HoYoverse: easier to fake, so stats can leave it out
 }, (t) => [primaryKey({ columns: [t.playerId, t.pullId] })]);

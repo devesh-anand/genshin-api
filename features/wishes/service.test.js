@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { useTestDatabase } from '../../db/testing.js';
 import { NotFoundError, UnauthorizedError, ValidationError } from '../../lib/errors.js';
 import { checkVerification, createKey, removePlayer, setSharing, startVerification } from '../players/service.js';
+import { inArray } from 'drizzle-orm';
+import { getDb } from '../../lib/db.js';
+import { wishPulls } from './schema.js';
 import * as svc from './service.js';
 
 let cleanup;
@@ -35,6 +38,14 @@ describe('wishes: sync', () => {
       const again = await svc.syncPulls(key, { uid, pulls: [...pulls, ...pulls] });
       assert.deepEqual([again.added, again.total], [0, 4]);
       assert.deepEqual((await svc.syncPulls(key, { uid, pulls: [] })).latest, result.latest);
+   });
+
+   it('remembers which pulls came from a file, and never relabels a saved one', async () => {
+      const [synced, old] = [pull('Hu Tao', 5), pull('Diluc', 5, { time: '2021-01-01 12:00:00', imported: true })];
+      const { key, uid } = await history([synced, old]);
+      await svc.syncPulls(key, { uid, pulls: [{ ...synced, imported: true }] });
+      const rows = await (await getDb()).select().from(wishPulls).where(inArray(wishPulls.pullId, [BigInt(synced.id), BigInt(old.id)]));
+      assert.deepEqual(Object.fromEntries(rows.map((r) => [r.itemName, r.imported])), { 'Hu Tao': false, Diluc: true });
    });
 
    it('accepts a full batch and refuses a bigger one', async () => {

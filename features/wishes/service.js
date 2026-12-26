@@ -48,6 +48,7 @@ const pullSchema = z.object({
    item_id: blankable(intLike.refine((n) => Number.isInteger(n) && n > 0 && n < 2 ** 31, 'is not an item ID')),
    item_type: blankable(z.string().max(40)),
    rank_type: blankable(intLike.refine((n) => n >= 3 && n <= 5, 'must be 3, 4 or 5')),
+   imported: z.boolean().optional(),
 });
 
 const syncSchema = z.object({
@@ -102,6 +103,7 @@ async function toRow(p, index) {
       itemType: item?.type ?? (type === 'character' || type === 'weapon' ? type : null),
       itemName,
       time: p.time,
+      imported: p.imported ?? false,
    };
 }
 
