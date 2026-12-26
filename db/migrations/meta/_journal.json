@@ -15,6 +15,13 @@
       "when": 1798191836707,
       "tag": "0001_players_wishes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798295536133,
+      "tag": "0002_unknown_kid_colt",
+      "breakpoints": true
     }
   ]
 }

@@ -524,6 +524,7 @@ database (`503` without one).
   files. Send names in English, or an `item_id`. Sending a pull again is harmless.
 - `create: true` goes only with the first upload of a new key. Otherwise a key nobody has used is a `401`, which
   tells an app that its key was reset. New keys are limited to 20 per hour per IP.
+- `imported: true` on a pull says it came from a file another tracker exported, not from HoYoverse.
 - An empty `pulls` is allowed and returns `latest`: the newest saved pull ID per `gacha_type`, to know where to stop.
 
 ```json

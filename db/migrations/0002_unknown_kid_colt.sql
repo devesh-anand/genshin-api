@@ -1,0 +1,1 @@
+ALTER TABLE "wish_pulls" ADD COLUMN "imported" boolean DEFAULT false NOT NULL;
