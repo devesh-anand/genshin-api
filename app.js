@@ -16,6 +16,7 @@ import health from './features/health/rest.js';
 import planner from './features/planner/rest.js';
 import showcase from './features/showcase/rest.js';
 import players from './features/players/rest.js';
+import timeline from './features/timeline/rest.js';
 import wishes, { SYNC_BODY_LIMIT } from './features/wishes/rest.js';
 
 /**
@@ -32,6 +33,7 @@ export const ROUTES = [
    ['/search', search],
    ['/health', health],
    ['/planner', planner],
+   ['/timeline', timeline],
    ['/showcase', showcase],
    ['/players', players],
    ['/wishes', wishes],

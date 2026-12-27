@@ -30,6 +30,7 @@ export const INSTRUCTIONS = `Genshin Impact game data: characters, weapons, arti
   unsure, call search and decide from context (e.g. the character's weapon type and element), or ask.
 - For "what do I need to build X" use plan_materials (pass the player's inventory if known); for
   "what should I farm today" use get_farming_schedule. Don't add up costs yourself.
+- For current banners, events and resets use get_event_timeline, not memory: they change every few weeks.
 - Unofficial fan project, not affiliated with HoYoverse; game content belongs to HoYoverse / COGNOSPHERE.`;
 
 const DEFAULT_ANNOTATIONS = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
