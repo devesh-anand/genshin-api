@@ -17,7 +17,7 @@ import { LRUCache } from 'lru-cache';
 import { NotFoundError, UnavailableError, ValidationError } from '../../lib/errors.js';
 
 export const ENKA_API = 'https://enka.network/api/uid';
-export const USER_AGENT = 'genshin-api/1.0 (+https://genshin-api.deve.sh; github.com/devesh-anand/genshin-api)';
+export const USER_AGENT = 'genshin-api/1.0 (+https://api.traveler.moe; github.com/devesh-anand/genshin-api)';
 
 const MB = 1024 * 1024;
 const MIN_TTL = 60;          // seconds — never refetch a UID more often than this

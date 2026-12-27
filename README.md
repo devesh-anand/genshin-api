@@ -2,7 +2,10 @@
 
 Open-source REST API for Genshin Impact character, weapon, and artifact data — including stats, talents, constellations, and images.
 
-**Base URL:** `https://genshin-api.deve.sh`
+**Base URL:** `https://api.traveler.moe`
+
+The older `https://genshin-api.deve.sh` permanently redirects here, except `/mcp`, `/wishes` and `/players`,
+which still answer there: MCP clients and the desktop app don't follow redirects to another host.
 
 For contribution guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -640,7 +643,7 @@ Returns server status, uptime, total counts for each resource, and the showcase 
 genshin-api is also a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants
 like Claude can look up characters, weapons, artifacts, materials and enemies directly.
 
-**Hosted endpoint:** `https://genshin-api.deve.sh/mcp` (Streamable HTTP, no sign-in needed)
+**Hosted endpoint:** `https://api.traveler.moe/mcp` (Streamable HTTP, no sign-in needed)
 
 **Tools:**
 - Lookup: `search`, `list_characters`, `get_character`, `list_weapons`, `get_weapon`, `list_artifacts`,
@@ -657,7 +660,7 @@ of Dawn for `get_weapon` and Heart of Depth for `get_artifact`; `search` shows b
 
 **Claude Code:**
 ```bash
-claude mcp add --transport http genshin https://genshin-api.deve.sh/mcp
+claude mcp add --transport http genshin https://api.traveler.moe/mcp
 ```
 
 **Other clients:** any MCP client that supports Streamable HTTP can use the URL above.

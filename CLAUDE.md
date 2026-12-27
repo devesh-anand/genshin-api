@@ -183,7 +183,8 @@ Tests that need tables call `useTestDatabase()` from `db/testing.js` (in-memory,
 - There is no image upload endpoint: images are uploaded to R2 by the sync/populate scripts only.
 - The REST rate limiter (100 req/min/IP) is skipped in tests via `createApp({ rateLimit: false })`.
   `/mcp` has its own limiter (300/min/IP) — pass `createApp({ mcp: { rateLimit: false } })` to skip it.
-- Production path: client → Cloudflare (`genshin-api.deve.sh`, proxied) → Railway edge → app.
+- Production path: client → Cloudflare (`api.traveler.moe`, plus the older `genshin-api.deve.sh`, which a Cloudflare rule
+  redirects there except `/mcp`, `/wishes`, `/players`; both proxied) → Railway edge → app.
   Rate limits key on `lib/clientIp.js`: `trust proxy` (1 hop; `TRUST_PROXY` overrides) gives the hop
   Railway saw, and `CF-Connecting-IP` is used only when that hop is a Cloudflare IP (else it's
   spoofable via the Railway domain). Get this wrong and users share rate-limit buckets.
