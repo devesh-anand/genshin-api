@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.devesh-anand/genshin",
+  "title": "Genshin Impact data (unofficial)",
+  "description": "Genshin Impact characters, weapons, materials, build costs and farming days. Unofficial fan project.",
+  "version": "1.0.0",
+  "websiteUrl": "https://traveler.moe/mcp",
+  "repository": {
+    "url": "https://github.com/devesh-anand/genshin-api",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://traveler.moe/apple-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://api.traveler.moe/mcp" }
+  ]
+}
