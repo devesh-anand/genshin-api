@@ -230,7 +230,7 @@ export async function exportUigf(key, uid, { now = Date.now() } = {}) {
    const player = await findOwned(key, uid);
    const rows = await store.listPulls(player.id);
    return {
-      info: { export_timestamp: Math.floor(now / 1000), export_app: 'seven.moe', export_app_version: '1.0', version: 'v4.2' },
+      info: { export_timestamp: Math.floor(now / 1000), export_app: 'traveler.moe', export_app_version: '1.0', version: 'v4.2' },
       hk4e: [{
          uid: player.uid,
          timezone: player.utcOffset,
