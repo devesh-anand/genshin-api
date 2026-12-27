@@ -10,6 +10,7 @@
 import { createHash, randomBytes, randomInt } from 'crypto';
 import { NotFoundError, UnauthorizedError, ValidationError } from '../../lib/errors.js';
 import { getShowcase, parseUid } from '../showcase/service.js';
+import * as oauth from '../oauth/service.js';
 import * as store from './store.js';
 
 /** Features a player can make public. New ones start private for everyone. */
@@ -43,6 +44,13 @@ function hashKey(key) {
    return createHash('sha256').update(key).digest('hex');
 }
 
+/**
+ * Reads also accept the access a player gave an app (oauth findAccess) in place of the key. Everything
+ * else hashes a key, so an app can never change, share, reset or delete.
+ * @param {string|{ keyHash: string, features: string[] }} who
+ */
+const readerHash = (who) => who?.keyHash ?? hashKey(who);
+
 const unknownKey = () => new UnauthorizedError('This private link no longer works. It may have been reset or its data deleted.');
 const notFound = () => new NotFoundError('Nothing is shared for this UID.');
 
@@ -68,8 +76,8 @@ async function requireOwned(key, uid) {
 }
 
 /** Every UID saved under a key. @throws {UnauthorizedError} unknown key */
-export async function listPlayers(key) {
-   const rows = await store.listByKey(hashKey(key));
+export async function listPlayers(who) {
+   const rows = await store.listByKey(readerHash(who));
    if (!rows.length) throw unknownKey();
    return { players: rows.map(toOwnerView) };
 }
@@ -99,15 +107,24 @@ export const markSynced = (playerId, at = new Date()) => store.updatePlayer(play
  * Unshared and unknown UIDs give the same error, so a UID's presence is never revealed.
  * @returns {Promise<{ player: object, owner: boolean }>}
  */
-export async function findReadable(key, uid, feature) {
+export async function findReadable(who, uid, feature) {
    const id = parseUid(uid);
-   if (key) {
-      const own = await store.findByKey(hashKey(key), id);
+   if (who && (who.features?.includes(feature) ?? true)) {
+      const own = await store.findByKey(readerHash(who), id);
       if (own) return { player: own, owner: true };
    }
    const shared = await store.findVerified(id);
    if (!shared?.sharing.includes(feature)) throw notFound();
    return { player: shared, owner: false };
+}
+
+/** The UID to use when the caller named none. @throws {ValidationError} several are saved */
+export async function onlyUid(who) {
+   const { players } = await listPlayers(who);
+   if (players.length > 1) {
+      throw new ValidationError(`Several UIDs are saved. Pass one: ${players.map((p) => `${p.uid} (${p.server})`).join(', ')}.`);
+   }
+   return players[0].uid;
 }
 
 /** The caller's own row, for owner-only reads such as exports. */
@@ -121,8 +138,9 @@ export async function getPublicPlayer(uid) {
    return { uid: row.uid, server: serverOf(row.uid).server, shared };
 }
 
-/** Swaps the key for a new one; the old link stops working at once. */
+/** Swaps the key for a new one; the old link and every connected app stop working at once. */
 export async function resetKey(key) {
+   await oauth.disconnectAll(hashKey(key)); // first: a failure in between must not leave an app connected
    const next = createKey();
    if (await store.replaceKey(hashKey(key), hashKey(next)) === 0) throw unknownKey();
    return { key: next };
@@ -132,7 +150,23 @@ export async function resetKey(key) {
 export async function removePlayer(key, uid) {
    const row = await requireOwned(key, uid);
    await store.deletePlayer(row.keyHash, row.uid);
+   // The same key may start again later; an app connected to the deleted data must not come back with it
+   if (await store.countByKey(row.keyHash) === 0) await oauth.disconnectAll(row.keyHash);
 }
+
+// ── Connected apps ────────────────────────────────────────────────────────────
+
+/** The hash of a key that has something saved. @throws {UnauthorizedError} */
+async function requireKnown(key) {
+   const keyHash = hashKey(key);
+   if (await store.countByKey(keyHash) === 0) throw unknownKey();
+   return keyHash;
+}
+
+/** Lets an app read this player's data. @param {object} request - what the app opened the approval page with */
+export const connectApp = async (key, request) => oauth.approve(await requireKnown(key), request);
+export const listApps = async (key) => ({ apps: await oauth.listConnections(await requireKnown(key)) });
+export const disconnectApp = async (key, id) => oauth.disconnect(await requireKnown(key), id);
 
 /** Step 1 of proving a UID: a code for the player to put in their in-game signature. */
 export async function startVerification(key, uid, { now = Date.now() } = {}) {

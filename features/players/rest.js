@@ -8,6 +8,13 @@ router.use(noStore);
 // The caller's own UIDs. All need `Authorization: Bearer <private key>`.
 router.get('/me', handle(async (req, res) => res.send(await players.listPlayers(bearerKey(req)))));
 router.post('/me/reset-key', handle(async (req, res) => res.send(await players.resetKey(bearerKey(req)))));
+// Before /me/:uid, which would take "apps" for a UID
+router.get('/me/apps', handle(async (req, res) => res.send(await players.listApps(bearerKey(req)))));
+router.post('/me/apps', handle(async (req, res) => res.send(await players.connectApp(bearerKey(req), req.body))));
+router.delete('/me/apps/:id', handle(async (req, res) => {
+   await players.disconnectApp(bearerKey(req), req.params.id);
+   res.status(204).end();
+}));
 router.delete('/me/:uid', handle(async (req, res) => {
    await players.removePlayer(bearerKey(req), req.params.uid);
    res.status(204).end();

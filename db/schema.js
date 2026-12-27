@@ -6,5 +6,6 @@
  * generate migrations (npm run db:generate), and lib/db.js passes it to Drizzle.
  * Adding a feature with tables? Add one line. (Checked by db/schema.test.js.)
  */
+export * from '../features/oauth/schema.js';
 export * from '../features/players/schema.js';
 export * from '../features/wishes/schema.js';

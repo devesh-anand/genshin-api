@@ -15,6 +15,7 @@ import search from './features/search/rest.js';
 import health from './features/health/rest.js';
 import planner from './features/planner/rest.js';
 import showcase from './features/showcase/rest.js';
+import oauth, { wellKnown } from './features/oauth/rest.js';
 import players from './features/players/rest.js';
 import timeline from './features/timeline/rest.js';
 import wishes, { SYNC_BODY_LIMIT } from './features/wishes/rest.js';
@@ -36,6 +37,8 @@ export const ROUTES = [
    ['/timeline', timeline],
    ['/showcase', showcase],
    ['/players', players],
+   ['/oauth', oauth],
+   ['/.well-known', wellKnown],
    ['/wishes', wishes],
 ];
 

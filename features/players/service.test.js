@@ -4,6 +4,8 @@ import { sql } from 'drizzle-orm';
 import { useTestDatabase } from '../../db/testing.js';
 import { getDb } from '../../lib/db.js';
 import { NotFoundError, UnauthorizedError, ValidationError } from '../../lib/errors.js';
+import { createHash } from 'crypto';
+import * as oauth from '../oauth/service.js';
 import * as svc from './service.js';
 
 let cleanup;
@@ -132,5 +134,54 @@ describe('players: proving a UID and sharing', () => {
       for (const bad of [undefined, {}, { builds: true }, { wishes: 'yes' }]) {
          await assert.rejects(svc.setSharing(p.key, p.uid, bad), ValidationError);
       }
+   });
+});
+
+describe('players: connected apps', () => {
+   const redirect = 'https://claude.ai/api/mcp/auth_callback';
+   const verifier = 'v'.repeat(43);
+   async function connect(key) {
+      const { client_id } = oauth.registerClient({ redirect_uris: [redirect] });
+      const { redirect_to } = await svc.connectApp(key, {
+         client_id, response_type: 'code', code_challenge_method: 'S256',
+         code_challenge: createHash('sha256').update(verifier).digest('base64url'),
+      });
+      const code = new URL(redirect_to).searchParams.get('code');
+      return (await oauth.token({ grant_type: 'authorization_code', client_id, code, code_verifier: verifier })).access_token;
+   }
+
+   it('an app can read, and nothing else', async () => {
+      const { key, uid } = await newPlayer();
+      const access = await oauth.findAccess(await connect(key));
+      assert.equal(await svc.onlyUid(access), uid);
+      assert.equal((await svc.findReadable(access, uid, 'wishes')).owner, true);
+      await assert.rejects(svc.findReadable(access, uid, 'later-feature'), NotFoundError);
+      for (const act of [
+         () => svc.ensurePlayer(access, uid), () => svc.findOwned(access, uid), () => svc.removePlayer(access, uid), () => svc.resetKey(access),
+         () => svc.setSharing(access, uid, { wishes: false }), () => svc.startVerification(access, uid), () => svc.listApps(access), () => svc.connectApp(access, {}),
+      ]) await assert.rejects(act(), UnauthorizedError);
+   });
+
+   it('asks which UID when several are saved', async () => {
+      const { key, uid } = await newPlayer();
+      const other = newUid();
+      await svc.ensurePlayer(key, other);
+      await assert.rejects(svc.onlyUid(key), (e) => e instanceof ValidationError && e.message.includes(uid) && e.message.includes(other));
+   });
+
+   it('resetting the link or deleting the last UID disconnects apps', async () => {
+      const a = await newPlayer();
+      const token = await connect(a.key);
+      const { key } = await svc.resetKey(a.key);
+      assert.equal(await oauth.findAccess(token), null);
+
+      const second = newUid();
+      await svc.ensurePlayer(key, second);
+      const next = await connect(key);
+      await svc.removePlayer(key, second);
+      assert.ok(await oauth.findAccess(next), 'one UID is left');
+      await svc.removePlayer(key, a.uid);
+      await svc.ensurePlayer(key, a.uid, { create: true });
+      assert.equal(await oauth.findAccess(next), null, 'must not come back with the same key');
    });
 });
