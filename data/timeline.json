@@ -1,0 +1,586 @@
+{
+  "updated_at": "2026-12-27T18:59:55.135Z",
+  "versions": [
+    {
+      "version": "7.2",
+      "name": "Hour of Ruin",
+      "start": "2026-11-04 11:00:00+08:00"
+    },
+    {
+      "version": "7.3",
+      "name": "The World She Loves",
+      "start": "2026-12-16 11:00:00+08:00"
+    }
+  ],
+  "entries": [
+    {
+      "key": "to-temper-thyself-and-journey-far-2026-11-02",
+      "name": "To Temper Thyself and Journey Far Cycle 6",
+      "kind": "event",
+      "start": "2026-11-02 04:00:00",
+      "end": "2027-01-25 03:59:59",
+      "url": "https://www.hoyolab.com/article/47260024"
+    },
+    {
+      "key": "chanson-of-many-waters-2026-11-04",
+      "name": "Chanson of Many Waters",
+      "kind": "character-wish",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-11-24 17:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Furina",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Valeriy",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Charlotte",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Rosaria",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167139"
+    },
+    {
+      "key": "encounter-interlude-of-the-long-journey-event-2026-11-04",
+      "name": "Encounter: Interlude of the Long Journey",
+      "kind": "event",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-12-15 14:59:59",
+      "url": "https://www.hoyolab.com/article/47284165"
+    },
+    {
+      "key": "epitome-invocation-2026-11-04",
+      "name": "Epitome Invocation",
+      "kind": "weapon-wish",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-11-24 17:59:59",
+      "featured": [
+        {
+          "type": "weapon",
+          "name": "Starsealed Edict",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Splendor of Tranquil Waters",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "The Dockhand's Assistant",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Prospector's Drill",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Dawning Frost",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Rainslasher",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Rust",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167139"
+    },
+    {
+      "key": "hour-of-ruin-event-2026-11-04",
+      "name": "Hour of Ruin",
+      "kind": "event",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-12-15 14:59:59",
+      "url": "https://www.hoyolab.com/article/47284167"
+    },
+    {
+      "key": "miliastra-pass-2026-11-04",
+      "name": "Chronicle of Polyphony",
+      "kind": "miliastra",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-12-14 03:59:59",
+      "url": "https://www.hoyolab.com/article/47250717"
+    },
+    {
+      "key": "myriad-patterns-unfold-2026-11-04",
+      "name": "Myriad Patterns Unfold",
+      "kind": "character-wish",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-11-24 17:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Mitya",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Valeriy",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Charlotte",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Rosaria",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167139"
+    },
+    {
+      "key": "sacred-spirit-chronicle-2026-11-04",
+      "name": "Sacred Spirit Chronicle",
+      "kind": "battle-pass",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-12-14 03:59:59",
+      "url": "https://www.hoyolab.com/article/47284233"
+    },
+    {
+      "key": "the-forge-realms-temper-2026-11-04",
+      "name": "The Forge Realm's Temper: Endless Swarm",
+      "kind": "event",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-12-15 05:59:59+08:00",
+      "url": "https://www.hoyolab.com/article/47284162"
+    },
+    {
+      "key": "the-grand-defense-defy-the-unjust-judgment-2026-11-04",
+      "name": "The Grand Defense: Defy the Unjust Judgment",
+      "kind": "event",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2026-12-16 03:59:59+08:00",
+      "flagship": true,
+      "url": "https://www.hoyolab.com/article/47284166"
+    },
+    {
+      "key": "where-kristall-roots-run-deep-2026-11-04",
+      "name": "Where Kristall Roots Run Deep",
+      "kind": "event",
+      "start": "2026-11-04 11:00:00+08:00",
+      "end": "2027-01-26 14:59:59",
+      "url": "https://www.hoyolab.com/article/47284163"
+    },
+    {
+      "key": "stygian-onslaught-2026-11-11",
+      "name": "Stygian Onslaught: Battle Amid the Great Waves",
+      "kind": "endgame",
+      "start": "2026-11-11 10:00:00",
+      "end": "2026-12-15 03:59:59",
+      "url": "https://www.hoyolab.com/article/47375132"
+    },
+    {
+      "key": "stress-block-smashing-project-2026-11-20",
+      "name": "Stress Block Smashing Project",
+      "kind": "event",
+      "start": "2026-11-20 10:00:00",
+      "end": "2026-11-30 03:59:59",
+      "url": "https://www.hoyolab.com/article/47482557"
+    },
+    {
+      "key": "heated-battle-mode-2026-11-21",
+      "name": "Heated Battle Mode: Sprinting Stratagems",
+      "kind": "event",
+      "start": "2026-11-21 10:00:00",
+      "end": "2026-12-07 03:59:59",
+      "url": "https://www.hoyolab.com/article/47493297"
+    },
+    {
+      "key": "epitome-invocation-2026-11-24",
+      "name": "Epitome Invocation",
+      "kind": "weapon-wish",
+      "start": "2026-11-24 18:00:00",
+      "end": "2026-12-15 14:59:59",
+      "featured": [
+        {
+          "type": "weapon",
+          "name": "Lightbearing Moonshard",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Golden Frostbound Oath",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Portable Power Saw",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Range Gauge",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Sacrificial Sword",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Favonius Lance",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Eye of Perception",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167370"
+    },
+    {
+      "key": "harmonious-abundance-2026-11-24",
+      "name": "Harmonious Abundance",
+      "kind": "character-wish",
+      "start": "2026-11-24 18:00:00",
+      "end": "2026-12-15 14:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Zibai",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Illuga",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Aino",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Ningguang",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167370"
+    },
+    {
+      "key": "names-forged-beneath-blazing-skies-2026-11-24",
+      "name": "Names Forged Beneath Blazing Skies",
+      "kind": "chronicled-wish",
+      "start": "2026-11-24 18:00:00",
+      "end": "2026-12-15 14:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Varesa",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Chasca",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Xilonen",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Mualani",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Kinich",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Vivid Notions",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Astral Vulture's Crimson Plumage",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Peak Patrol Song",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Surf's Up",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Fang of the Mountain King",
+          "rarity": 5
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167370"
+    },
+    {
+      "key": "ya-hoho-compendium-2026-11-24",
+      "name": "Ya-hoho! Compendium",
+      "kind": "character-wish",
+      "start": "2026-11-24 18:00:00",
+      "end": "2026-12-15 14:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Linnea",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Illuga",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Aino",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Ningguang",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/167370"
+    },
+    {
+      "key": "frames-of-fierce-splendor-2026-11-27",
+      "name": "Frames of Fierce Splendor",
+      "kind": "event",
+      "start": "2026-11-27 11:00:00",
+      "end": "2026-12-07 03:59:59",
+      "url": "https://www.hoyolab.com/article/47558481"
+    },
+    {
+      "key": "starlight-voyage-2026-11-30",
+      "name": "Starlight Voyage: Spontaneous Composition",
+      "kind": "miliastra",
+      "start": "2026-11-30 10:00:00",
+      "end": "2026-12-14 03:59:59",
+      "url": "https://www.hoyolab.com/article/47250717"
+    },
+    {
+      "key": "ley-line-overflow-2026-12-07",
+      "name": "Ley Line Overflow",
+      "kind": "event",
+      "start": "2026-12-07 04:00:00",
+      "end": "2026-12-14 03:59:59",
+      "url": "https://www.hoyolab.com/article/47654970"
+    },
+    {
+      "key": "bequeathed-bounty-2026-12-16",
+      "name": "Bequeathed Bounty",
+      "kind": "battle-pass",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-25 03:59:59",
+      "url": "https://www.hoyolab.com/article/47788213"
+    },
+    {
+      "key": "darkest-night-turns-to-dawn-2026-12-16",
+      "name": "Darkest Night Turns to Dawn",
+      "kind": "character-wish",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-05 17:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Anastasya",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Alyosha",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Layla",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Sucrose",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/168308"
+    },
+    {
+      "key": "epitome-invocation-2026-12-16",
+      "name": "Epitome Invocation",
+      "kind": "weapon-wish",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-05 17:59:59",
+      "featured": [
+        {
+          "type": "weapon",
+          "name": "Silverdawn",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Torrents of Spring",
+          "rarity": 5
+        },
+        {
+          "type": "weapon",
+          "name": "Breezeborne Refrain",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Lion's Roar",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Rainslasher",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Favonius Lance",
+          "rarity": 4
+        },
+        {
+          "type": "weapon",
+          "name": "Sacrificial Fragments",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/168308"
+    },
+    {
+      "key": "in-the-pale-stars-service-2026-12-16",
+      "name": "In the Pale Star's Service",
+      "kind": "character-wish",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-05 17:59:59",
+      "featured": [
+        {
+          "type": "character",
+          "name": "Danica",
+          "rarity": 5
+        },
+        {
+          "type": "character",
+          "name": "Alyosha",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Layla",
+          "rarity": 4
+        },
+        {
+          "type": "character",
+          "name": "Sucrose",
+          "rarity": 4
+        }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/168308"
+    },
+    {
+      "key": "miliastra-pass-2026-12-16",
+      "name": "A Contest of Wits",
+      "kind": "miliastra",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-25 03:59:59",
+      "url": "https://www.hoyolab.com/article/47757006"
+    },
+    {
+      "key": "the-forge-realms-temper-2026-12-16",
+      "name": "The Forge Realm's Temper: Game of Wits",
+      "kind": "event",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-27 06:59:59+08:00",
+      "url": "https://www.hoyolab.com/article/47788143"
+    },
+    {
+      "key": "the-world-she-loves-event-2026-12-16",
+      "name": "The World She Loves",
+      "kind": "event",
+      "start": "2026-12-16 11:00:00+08:00",
+      "end": "2027-01-26 14:59:59",
+      "url": "https://www.hoyolab.com/article/47788142"
+    },
+    {
+      "key": "a-study-in-divergence-2026-12-18",
+      "name": "A Study in Divergence",
+      "kind": "event",
+      "start": "2026-12-18 10:00:00",
+      "end": "2026-12-28 03:59:59",
+      "url": "https://www.hoyolab.com/article/47811355"
+    },
+    {
+      "key": "stygian-onslaught-2026-12-23",
+      "name": "Stygian Onslaught: Frostblade Clash",
+      "kind": "endgame",
+      "start": "2026-12-23 10:00:00",
+      "end": "2027-01-26 03:59:59",
+      "url": "https://www.hoyolab.com/article/47893012"
+    },
+    {
+      "key": "winter-funfair-frolic-2026-12-28",
+      "name": "Winter Funfair Frolic",
+      "kind": "miliastra",
+      "start": "2026-12-28 12:00:00",
+      "end": "2027-01-15 03:59:59",
+      "url": "https://www.hoyolab.com/article/47959592"
+    },
+    {
+      "key": "the-winds-refrain-the-flowers-name-2026-12-31",
+      "name": "The Wind's Refrain, the Flower's Name",
+      "kind": "event",
+      "start": "2026-12-31 10:00:00",
+      "end": "2027-01-18 03:59:59",
+      "flagship": true,
+      "url": null
+    },
+    {
+      "key": "strategic-planning-insightful-inquiry-2027-01-08",
+      "name": "Strategic Planning: Insightful Inquiry",
+      "kind": "event",
+      "start": "2027-01-08 10:00:00",
+      "end": "2027-01-18 03:59:59",
+      "url": null
+    },
+    {
+      "key": "overflowing-favor-2027-01-18",
+      "name": "Overflowing Favor",
+      "kind": "event",
+      "start": "2027-01-18 10:00:00",
+      "end": "2027-01-25 03:59:59",
+      "url": "https://www.hoyolab.com/article/47185414"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ npm start          # production start
 npm test           # node:test — must pass before every commit
 node --test features/characters/service.test.js   # a single file
 node scripts/sync.mjs [characters|weapons|materials|enemies]   # pull new game data (network)
+node scripts/sync-timeline.mjs [--dry]   # event and banner dates → data/timeline.json (daily in CI)
 node scripts/image-variants.mjs [--write] [--prefix nahida/]   # resized WebP copies in R2 (dry run by default)
 npm run db:generate   # write a migration after editing features/*/schema.js (commit it)
 npm run db:migrate    # apply migrations (DATABASE_URL; pglite://.pglite works with no Postgres server)

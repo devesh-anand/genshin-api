@@ -425,6 +425,44 @@ Errors: `400` invalid input, `404` unknown character/weapon name (with suggestio
 
 ---
 
+## Timeline
+
+### `GET /timeline`
+
+Banners, events, endgame cycles and Battle Pass periods of the current and previous version, earliest first.
+`?kind=` keeps one kind: `character-wish`, `weapon-wish`, `chronicled-wish`, `other-wish`, `event`, `endgame`,
+`battle-pass` or `miliastra`.
+
+Most in-game times are read on each server's own clock, so `starts_at` and `ends_at` hold one UTC time per server
+(TW/HK/Macao = `asia`). Only entries with published dates are listed.
+
+```json
+{
+  "updated_at": "2026-12-27T19:05:00.000Z",
+  "servers": { "asia": 8, "europe": 1, "america": -5 },
+  "versions": [{ "version": "7.3", "name": "The World She Loves", "starts_at": "2026-12-16T03:00:00.000Z" }],
+  "entries": [
+    {
+      "key": "darkest-night-turns-to-dawn-2026-12-16",
+      "name": "Darkest Night Turns to Dawn",
+      "kind": "character-wish",
+      "flagship": false,
+      "starts_at": { "asia": "2026-12-16T03:00:00.000Z", "europe": "...", "america": "..." },
+      "ends_at": { "asia": "2027-01-05T09:59:59.000Z", "europe": "...", "america": "..." },
+      "featured": [
+        { "type": "character", "key": "anastasya", "name": "Anastasya", "rarity": 5, "element": "Cryo", "img": "...", "art": "..." }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/168308"
+    }
+  ]
+}
+```
+
+`key`, `img` and `art` in `featured` are `null` for a character or weapon that isn't in the data yet. `url` is the
+official notice, or `null`.
+
+---
+
 ## Showcase
 
 ### `GET /showcase/:uid`
@@ -651,6 +689,7 @@ like Claude can look up characters, weapons, artifacts, materials and enemies di
 - Planner: `plan_materials` (everything a build needs, optionally after your inventory) and
   `get_farming_schedule` (what to farm where, by weekday) — same engine as [`/planner`](#planner)
 - Showcase: `get_showcase` (a player's showcased builds by UID, with ready-made planner targets) — same data as [`/showcase`](#showcase)
+- Timeline: `get_event_timeline` (current and upcoming banners, events and resets for one server) — same data as [`/timeline`](#timeline)
 
 **claude.ai / Claude apps:** Settings → Connectors → *Add custom connector* → paste the endpoint URL.
 

@@ -76,6 +76,14 @@ describe('REST API', () => {
       assert.equal(body.stats.sub_stat.key, 'crit_dmg');
    });
 
+   it('GET /timeline has a time per server, and rejects unknown kinds', async () => {
+      const { status, body } = await get('/timeline?kind=endgame');
+      assert.equal(status, 200);
+      assert.deepEqual(Object.keys(body.entries[0].starts_at), Object.keys(body.servers));
+      assert.ok(body.entries.every((e) => e.kind === 'endgame'));
+      assert.equal((await get('/timeline?kind=nope')).status, 400);
+   });
+
    it('health reports the showcase cache', async () => {
       const { body } = await get('/health');
       assert.ok(body.showcase_cache.max_entries > 0 && body.showcase_cache.max_bytes > 0);
