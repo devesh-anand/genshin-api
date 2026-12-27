@@ -4,7 +4,7 @@ Open-source REST API for Genshin Impact character, weapon, and artifact data —
 
 **Base URL:** `https://api.traveler.moe`
 
-The older `https://genshin-api.deve.sh` serves the same API and keeps working.
+The older `https://genshin-api.deve.sh` permanently redirects here.
 
 For contribution guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
