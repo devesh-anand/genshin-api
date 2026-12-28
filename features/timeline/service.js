@@ -13,7 +13,7 @@ import { ValidationError } from '../../lib/errors.js';
 export const SERVERS = { asia: 8, europe: 1, america: -5 };
 
 export const KINDS = [
-   'character-wish', 'weapon-wish', 'chronicled-wish', 'other-wish', 'event', 'endgame', 'battle-pass', 'miliastra',
+   'character-wish', 'weapon-wish', 'chronicled-wish', 'other-wish', 'event', 'web-event', 'endgame', 'battle-pass', 'miliastra',
 ];
 
 const HOUR = 3600000;
@@ -31,15 +31,18 @@ const RECURRING = [
    { key: 'imaginarium-theater', name: 'Imaginarium Theater', day: 1 },
 ];
 
-/** Cycles that restart at 04:00 on a fixed day of the month: the previous, current and next one. */
-export function recurringEntries(now = Date.now()) {
+/** Cycles that restart at 04:00 on a fixed day of the month: from the one running at `since` to the next one. */
+export function recurringEntries(now = Date.now(), since = now) {
    const today = new Date(now);
+   const from = new Date(since);
+   const monthsBack = (today.getUTCFullYear() - from.getUTCFullYear()) * 12 + today.getUTCMonth() - from.getUTCMonth();
    const start = (day, month) => `${new Date(Date.UTC(today.getUTCFullYear(), month, day)).toISOString().slice(0, 10)} 04:00:00`;
    const end = (day, month) => `${new Date(Date.UTC(today.getUTCFullYear(), month, day)).toISOString().slice(0, 10)} 03:59:59`;
    return RECURRING.flatMap(({ key, name, day }) => {
       // The cycle running today began last month if its day hasn't come yet
-      const first = today.getUTCMonth() - (today.getUTCDate() < day ? 2 : 1);
-      return [first, first + 1, first + 2].map((month) => ({
+      const next = today.getUTCMonth() + (today.getUTCDate() < day ? 0 : 1);
+      const first = today.getUTCMonth() - monthsBack - (from.getUTCDate() < day ? 1 : 0);
+      return Array.from({ length: next - first + 1 }, (_, i) => first + i).map((month) => ({
          key: `${key}-${start(day, month).slice(0, 10)}`, name, kind: 'endgame',
          start: start(day, month), end: end(day, month + 1), url: null,
       }));
@@ -72,11 +75,12 @@ export async function getTimeline({ kind } = {}, now = Date.now()) {
       throw new ValidationError(`Unknown kind. Use one of: ${KINDS.join(', ')}.`);
    }
    const data = await loadTimeline();
+   const since = Date.parse(toInstants(data.versions[0].start).asia);
    const entries = await Promise.all(
-      [...data.entries, ...recurringEntries(now)]
+      [...data.entries, ...recurringEntries(now, since)]
          .filter((e) => !kind || e.kind === kind)
          .sort((a, b) => a.start.localeCompare(b.start) || a.key.localeCompare(b.key))
-         .map(async ({ start, end, featured, flagship, url, ...e }) => ({
+         .map(async ({ start, end, featured, flagship, noticed, url, ...e }) => ({
             ...e,
             flagship: Boolean(flagship),
             starts_at: toInstants(start),

@@ -1,5 +1,5 @@
 /**
- * Writes data/timeline.json: event and banner dates for the current version and the one before it.
+ * Writes data/timeline.json: event and banner dates since version 7.0.
  *
  *   node scripts/sync-timeline.mjs [--dry]
  *
@@ -16,6 +16,10 @@ import { applyNotices, eventListRows, parseEvent, parseWish, problems, templateF
 
 const FILE = path.join(DATA_DIR, 'timeline.json');
 const NOTICES = 'https://gi.yatta.moe/assets/data/event.json';
+/** Where the timeline begins. */
+const FIRST_VERSION = '7.0';
+/** Stops a broken chain of wiki pages from being followed forever. */
+const MAX_VERSIONS = 40;
 const TITLES_PER_REQUEST = 50; // the wiki's limit
 const dry = process.argv.includes('--dry');
 
@@ -65,13 +69,17 @@ async function version(number) {
 }
 
 const current = await version((await expand('{{CurrentVersion|version=no}}')).trim());
-const previous = await version(current.prev);
-const versions = [previous, current].map(({ version, name, start }) => ({ version, name, start }));
-const since = previous.start.slice(0, 10);
+const chain = [current];
+while (chain[0].version !== FIRST_VERSION) {
+   if (chain.length >= MAX_VERSIONS) throw new Error(`Version ${FIRST_VERSION} not found before ${current.version}`);
+   chain.unshift(await version(chain[0].prev));
+}
+const versions = chain.map(({ version, name, start }) => ({ version, name, start }));
+const since = versions[0].start.slice(0, 10);
 
 const banners = (await wishTitles()).filter((t) => {
    const suffix = t.split('/').at(-1);
-   return /^\d{4}-/.test(suffix) ? suffix >= since : suffix === current.version;
+   return /^\d{4}-/.test(suffix) ? suffix >= since : versions.some((v) => v.version === suffix);
 });
 const events = eventListRows(await expand('{{Event List}}')).filter((r) => r.end && r.end >= since).map((r) => r.title);
 
@@ -82,16 +90,16 @@ const parsed = [
 
 const notices = await fetchJSON(NOTICES);
 if (!notices) throw new Error('Failed to fetch the in-game notices');
-const { entries, corrections } = applyNotices(parsed, notices, versions);
+const old = await fs.readFile(FILE, 'utf8').then(JSON.parse).catch(() => null);
+const { entries, corrections } = applyNotices(parsed, notices, versions, old?.entries);
 entries.sort((a, b) => a.start.localeCompare(b.start) || a.key.localeCompare(b.key));
 
 for (const c of corrections) console.log(`  Corrected from the in-game notice: ${c}`);
 const bad = problems(entries);
 if (bad.length) throw new Error(`Refusing to write the timeline:\n  ${bad.join('\n  ')}`);
 
-const old = await fs.readFile(FILE, 'utf8').then(JSON.parse).catch(() => null);
 const same = old && JSON.stringify([old.versions, old.entries]) === JSON.stringify([versions, entries]);
-console.log(`  ${entries.length} entries since version ${previous.version}${same ? ', nothing new' : ''}`);
+console.log(`  ${entries.length} entries since version ${FIRST_VERSION}${same ? ', nothing new' : ''}`);
 if (!same && !dry) {
    await fs.writeFile(FILE, `${JSON.stringify({ updated_at: new Date().toISOString(), versions, entries }, null, 2)}\n`);
 }

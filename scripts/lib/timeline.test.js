@@ -57,7 +57,8 @@ describe('timeline: wiki pages', () => {
       assert.equal(kind('Battle Pass'), 'battle-pass');
       assert.equal(kind('Miliastra Wonderland'), 'miliastra');
       assert.equal(kind('Test Run'), undefined);
-      assert.equal(parseEvent('E', event({ type: 'Web' })), null);
+      assert.equal(parseEvent('E', event({ type: 'Web' })).kind, 'web-event');
+      assert.equal(parseEvent('E', event({ type: 'Collaboration' })), null);
       assert.equal(parseEvent('E', event({ time_end: '2050-01-01 00:00:00' })), null);
       assert.equal(parseEvent('E', event({ group: 'Flagship' })).flagship, true);
    });
@@ -97,6 +98,13 @@ describe('timeline: in-game notices', () => {
       assert.equal(entries[0].end, '2027-01-26 14:59:59');
       assert.equal(entries[0].start, '2026-12-16 11:00:00+08:00');
       assert.equal(corrections.length, 1);
+   });
+
+   it('dates a notice confirmed stay after the notice is gone', () => {
+      const e = parseEvent('Test Event', event({ time_start: '2026-12-16 11:00:00', time_start_offset: 'GMT+8', time_end: '2027-01-16 14:59:59' }));
+      const { entries: saved } = applyNotices([e], notice('"Test Event"', 'After the Version 7.3 update – 2027/01/26 14:59'), versions);
+      assert.equal(applyNotices([e], {}, versions, saved).entries[0].end, '2027-01-26 14:59:59');
+      assert.equal(applyNotices([e], {}, versions, [{ ...e, end: '2027-01-20 14:59:59' }]).entries[0].end, e.end);
    });
 
    it("another round's notice with the same name changes nothing", () => {

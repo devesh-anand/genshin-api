@@ -13,20 +13,20 @@ describe('timeline service', () => {
       assert.deepEqual(new Set(Object.values(svc.toInstants('2026-12-16 11:00:00+08:00'))), new Set(['2026-12-16T03:00:00.000Z']));
    });
 
-   it('Abyss and Theater: cycles follow on from each other and cover today, across a new year', () => {
+   it('Abyss and Theater: cycles run without a gap from the start date to the one after today', () => {
       for (const day of ['2026-12-27', '2027-01-01', '2027-01-16', '2027-02-28', '2028-02-29', '2027-01-31']) {
          const now = at(`${day}T12:00:00Z`);
+         const since = at('2026-08-12T03:00:00Z');
          for (const name of ['Spiral Abyss', 'Imaginarium Theater']) {
-            const runs = svc.recurringEntries(now).filter((e) => e.name === name)
+            const runs = svc.recurringEntries(now, since).filter((e) => e.name === name)
                .map((e) => ({ start: at(svc.toInstants(e.start).asia), end: at(svc.toInstants(e.end).asia) }));
-            assert.equal(runs.length, 3);
-            assert.ok(runs[1].start <= now && now <= runs[1].end, `${name} on ${day}`);
-            assert.equal(runs[0].end + 1000, runs[1].start);
-            assert.equal(runs[1].end + 1000, runs[2].start);
+            assert.ok(runs[0].start <= since && since <= runs[0].end, `${name} on ${day}`);
+            assert.ok(runs.at(-2).start <= now && now <= runs.at(-2).end, `${name} on ${day}`);
+            for (let i = 1; i < runs.length; i++) assert.equal(runs[i - 1].end + 1000, runs[i].start);
          }
       }
       const abyss = svc.recurringEntries(at('2026-12-27T12:00:00Z')).filter((e) => e.name === 'Spiral Abyss');
-      assert.deepEqual(abyss.map((e) => e.start.slice(0, 10)), ['2026-11-16', '2026-12-16', '2027-01-16']);
+      assert.deepEqual(abyss.map((e) => e.start.slice(0, 10)), ['2026-12-16', '2027-01-16']);
    });
 
    it('every entry has a known kind, a unique key and ends after it starts', async () => {
@@ -63,6 +63,15 @@ describe('timeline service', () => {
       assert.ok(s.current.every((e) => at(e.starts_at) <= now && at(e.ends_at) > now && e.ends_in));
       assert.ok(s.upcoming.every((e) => at(e.starts_at) > now && e.starts_in));
       assert.ok(s.current.some((e) => e.kind === 'character-wish'));
+   });
+
+   it('reaches back to version 7.0 without passing on bookkeeping fields', async () => {
+      const { versions, entries } = await svc.getTimeline();
+      assert.equal(versions[0].version, '7.0');
+      for (const v of versions) {
+         assert.ok(entries.some((e) => e.kind === 'character-wish' && e.starts_at.asia === v.starts_at), v.version);
+      }
+      assert.ok(entries.every((e) => !('noticed' in e)));
    });
 
    it('duration shows the two largest units', () => {
