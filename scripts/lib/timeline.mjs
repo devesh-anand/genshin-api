@@ -11,6 +11,8 @@ const DATE_TIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
 /** The wiki writes "no end date" as a year far in the future. */
 const NO_END_YEAR = 2049;
 const DAY = 86400000;
+/** The longest real event ran 336 days; a mistyped year adds 365. */
+const MAX_DAYS = 350;
 
 const stripComments = (s) => s.replace(/<!--[\s\S]*?-->/g, '');
 const asMs = (time) => Date.parse(`${time.slice(0, 10)}T${time.slice(11, 19)}Z`);
@@ -82,17 +84,19 @@ export function parseWish(title, wikitext) {
    return entry({ title, kind, fields, extra: { featured: featured(wikitext) } });
 }
 
-/** Not worth a line on a timeline: character trials, shop rotations and gifts sent by mail. */
-const SKIPPED_GROUPS = new Set(['Test Run', 'Mail']);
+/** Not worth a line on a timeline: character trials, which repeat the banners. Shop rotations are skipped by title. */
+const SKIPPED_GROUPS = new Set(['Test Run']);
+const EVENT_TYPES = new Set(['In-Game', 'Web']);
 
-/** An event's wiki page → entry. Null for web events, skipped groups and events without an end. */
+/** An event's wiki page → entry. Null for skipped groups and events without an end. */
 export function parseEvent(title, wikitext) {
    const fields = templateFields(wikitext, 'Event');
-   if (!fields || fields.type !== 'In-Game' || fields.time_known !== 'yes') return null;
+   if (!fields || !EVENT_TYPES.has(fields.type) || fields.time_known !== 'yes') return null;
    const groups = Object.keys(fields).filter((k) => /^group\d*$/.test(k)).map((k) => fields[k]);
    if (groups.some((g) => SKIPPED_GROUPS.has(g)) || title.startsWith('Raiment Collection')) return null;
    const kind =
-      groups.includes('Battle Pass') ? 'battle-pass'
+      fields.type === 'Web' ? 'web-event'
+      : groups.includes('Battle Pass') ? 'battle-pass'
       : groups.includes('Stygian Onslaught') ? 'endgame'
       : groups.some((g) => g?.startsWith('Miliastra')) ? 'miliastra'
       : 'event';
@@ -130,25 +134,31 @@ const letters = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 /**
  * Corrects wiki dates with the game's own notices: the wiki is typed by hand and does get end dates
  * wrong. A notice counts only when its title names the entry and it starts on the same day, since
- * banners and events reuse names.
+ * banners and events reuse names. Notices disappear when an event ends, so an entry one has confirmed is
+ * marked `noticed` and keeps its saved dates from then on.
  * @param {object[]} entries
  * @param {Record<string, object>} notices - yatta's event.json
  * @param {{ version: string, start: string }[]} versions
+ * @param {object[]} [saved] - the entries written last time
  * @returns {{ entries: object[], corrections: string[] }}
  */
-export function applyNotices(entries, notices, versions) {
+export function applyNotices(entries, notices, versions, saved = []) {
    const official = Object.values(notices ?? {}).flatMap((n) => {
       const window = noticeWindow(n.description?.EN);
       if (!window) return [];
       const startDay = (window.start ?? versions.find((v) => v.version === window.version)?.start)?.slice(0, 10);
       return startDay ? [{ title: letters(`${n.name?.EN} ${n.nameFull?.EN}`), startDay, ...window }] : [];
    });
+   const confirmed = new Map(saved.filter((e) => e.noticed).map((e) => [e.key, e]));
    const corrections = [];
    const fixed = entries.map((e) => {
       const name = letters(e.name.split(':')[0]);
       const match = official.find((o) => o.startDay === e.start.slice(0, 10) && o.title.includes(name));
-      if (!match || asMs(match.end) <= asMs(e.start)) return e;
-      const next = { ...e };
+      if (!match || asMs(match.end) <= asMs(e.start)) {
+         const old = confirmed.get(e.key);
+         return old ? { ...e, start: old.start, end: old.end, noticed: true } : e;
+      }
+      const next = { ...e, noticed: true };
       if (match.start && match.start.slice(0, 16) !== e.start.slice(0, 16)) next.start = match.start;
       if (match.end.slice(0, 16) !== e.end.slice(0, 16)) next.end = match.end;
       for (const side of ['start', 'end']) {
@@ -165,7 +175,7 @@ export function problems(entries) {
    const seen = new Set();
    for (const e of entries) {
       const days = (asMs(e.end) - asMs(e.start)) / DAY;
-      if (days <= 0 || days > 200) found.push(`${e.key}: lasts ${days.toFixed(1)} days`);
+      if (days <= 0 || days > MAX_DAYS) found.push(`${e.key}: lasts ${days.toFixed(1)} days`);
       if (seen.has(e.key)) found.push(`${e.key}: listed twice`);
       if (e.kind.endsWith('-wish') && !e.featured?.length) found.push(`${e.key}: a banner that features nobody`);
       seen.add(e.key);

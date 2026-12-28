@@ -9,7 +9,7 @@ export async function tools() {
          title: 'Get event timeline',
          description:
             'What is on in the game now and next: event wishes (banners) with the characters or weapons they feature, ' +
-            'limited events, Spiral Abyss, Imaginarium Theater, Stygian Onslaught and the Battle Pass, each with its start, ' +
+            'limited events, official web events, Spiral Abyss, Imaginarium Theater, Stygian Onslaught and the Battle Pass, each with its start, ' +
             'end and time left. Use for "who is on banner?", "what ends soon?" or "when does the Abyss reset?". Times ' +
             'differ per server, so pass the player\'s server if known. Only announced dates are listed; a banner that ' +
             'is missing has no published dates yet.',

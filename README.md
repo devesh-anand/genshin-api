@@ -429,8 +429,8 @@ Errors: `400` invalid input, `404` unknown character/weapon name (with suggestio
 
 ### `GET /timeline`
 
-Banners, events, endgame cycles and Battle Pass periods of the current and previous version, earliest first.
-`?kind=` keeps one kind: `character-wish`, `weapon-wish`, `chronicled-wish`, `other-wish`, `event`, `endgame`,
+Banners, events, endgame cycles and Battle Pass periods since version 7.0, earliest first.
+`?kind=` keeps one kind: `character-wish`, `weapon-wish`, `chronicled-wish`, `other-wish`, `event`, `web-event`, `endgame`,
 `battle-pass` or `miliastra`.
 
 Most in-game times are read on each server's own clock, so `starts_at` and `ends_at` hold one UTC time per server
