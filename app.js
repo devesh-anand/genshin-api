@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import errorHandle from './middlewares/errorHandle.js';
-import rateLimiter, { newPlayerRateLimiter, showcaseRateLimiter } from './middlewares/rateLimiter.js';
+import rateLimiter, { appRequestRateLimiter, newPlayerRateLimiter, showcaseRateLimiter } from './middlewares/rateLimiter.js';
 import { cacheControl } from './middlewares/cache.js';
 import { createMcpRouter } from './mcp/http.js';
 
@@ -15,6 +15,7 @@ import search from './features/search/rest.js';
 import health from './features/health/rest.js';
 import planner from './features/planner/rest.js';
 import showcase from './features/showcase/rest.js';
+import oauth, { wellKnown } from './features/oauth/rest.js';
 import players from './features/players/rest.js';
 import timeline from './features/timeline/rest.js';
 import wishes, { SYNC_BODY_LIMIT } from './features/wishes/rest.js';
@@ -36,6 +37,8 @@ export const ROUTES = [
    ['/timeline', timeline],
    ['/showcase', showcase],
    ['/players', players],
+   ['/oauth', oauth],
+   ['/.well-known', wellKnown],
    ['/wishes', wishes],
 ];
 
@@ -73,6 +76,7 @@ export function createApp({ rateLimit = true, mcp = {} } = {}) {
    if (rateLimit) app.use(rateLimiter);
    if (rateLimit) app.use('/showcase', showcaseRateLimiter); // each lookup can cost an Enka request
    if (rateLimit) app.use('/players/me/:uid/verify/check', showcaseRateLimiter); // reads the signature through Enka
+   if (rateLimit) app.use('/oauth/request', appRequestRateLimiter); // may fetch the app's description
    if (rateLimit) app.use('/wishes/sync', newPlayerRateLimiter);
    app.use(cacheControl(3600)); // 1-hour default; /health overrides to no-store, /search to 5 min
 

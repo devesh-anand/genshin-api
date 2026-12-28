@@ -30,7 +30,7 @@ so adding login later doesn't require restructuring.
 | 3 | Material planner: `plan_materials`, `get_farming_schedule` + `POST /planner/*`; inventory + crafting | ✅ #20–#23 |
 | 3b | Showcase: `get_showcase` + `GET /showcase/:uid` via Enka.Network (public data, bounded cache, no storage); feeds the planner | in progress |
 | 4 | Teams & DPS: ingest public community calc DBs (check licenses/attribution); likely Postgres | next |
-| 5 | Wish history: private keys instead of accounts, UIDs proven by in-game signature; desktop sync app; personal tools on `/mcp` | REST API in progress |
+| 5 | Wish history: private keys instead of accounts, UIDs proven by in-game signature; desktop sync app; personal tools on `/mcp` (OAuth with no accounts, `features/oauth`) | in progress |
 
 ### Phase 1 tools (shipped)
 
@@ -59,8 +59,8 @@ Largest default response is ~5.6k tokens (`list_artifacts` with bonuses); most a
 
 - Stateless: a fresh server + transport per POST; GET/DELETE return 405 (no SSE stream, no sessions).
 - JSON responses (`enableJsonResponse`), `Cache-Control: no-store`, 64 KB body limit.
-- No auth and no Origin/Host allowlist: the data is public and read-only, and there are no
-  credentials or user state a malicious page could abuse. Revisit both in Phase 5.
+- No Origin/Host allowlist: game data is public, and personal data needs a bearer token, which browsers never
+  attach by themselves (no cookies).
 - Usage log line per tool call: `{"event":"mcp_tool_call","tool","ok","ms","error"?,"unresolved"?}` — no IPs and
   no arguments, except the text of a name that didn't resolve (`unresolved: { entity, query }`, ≤ 64 chars),
   used to find missing nicknames.

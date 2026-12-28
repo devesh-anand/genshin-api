@@ -38,3 +38,13 @@ export const newPlayerRateLimiter = rateLimit({
    skip: (req) => req.body?.create !== true,
    message: { error: 'Too many new wish pages from this network. Please try again in an hour.' },
 });
+
+/** Opening the approval page can make us fetch an address the caller chose (features/oauth/clientDocument.js). */
+export const appRequestRateLimiter = rateLimit({
+   windowMs: 60 * 1000,
+   max: 20,
+   standardHeaders: true,
+   legacyHeaders: false,
+   keyGenerator: rateLimitKey,
+   message: { error: 'Too many connection requests. Please try again in a minute.' },
+});
