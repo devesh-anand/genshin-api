@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.devesh-anand/genshin",
   "title": "Genshin Impact data (unofficial)",
-  "description": "Genshin Impact characters, weapons, materials, build costs and farming days. Unofficial fan project.",
+  "description": "Genshin Impact data, build costs, farming days and your own wishes. Unofficial fan project.",
   "version": "1.0.0",
   "websiteUrl": "https://traveler.moe/mcp",
   "repository": {
