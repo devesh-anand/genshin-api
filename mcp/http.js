@@ -1,6 +1,9 @@
 /**
  * Public MCP endpoint over Streamable HTTP, mounted at /mcp by app.js.
  *
+ * Open to everyone. Tools with `signIn` can also use a player's own data: a call that needs it and has no
+ * good token gets a 401, which makes the client offer sign-in and then repeat the call.
+ *
  * Stateless: every POST gets a fresh McpServer + transport (no session IDs, no
  * server-side state), which suits public read-only data and scales horizontally.
  * Responses are plain JSON (enableJsonResponse) rather than SSE streams.
@@ -13,6 +16,8 @@ import rateLimit from 'express-rate-limit';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { createMcpServer, loadToolDefinitions } from './server.js';
 import { rateLimitKey } from '../lib/clientIp.js';
+import { bearerKey } from '../lib/http.js';
+import { challenge, findAccess, resourceMetadata } from '../features/oauth/service.js';
 
 export const MCP_BODY_LIMIT = '64kb';
 export const MCP_RATE_LIMIT = { windowMs: 60 * 1000, limit: 300 }; // ~one busy conversation per IP
@@ -29,6 +34,27 @@ export function sendRpcError(res, status, code, message, headers = {}) {
 /** One JSON line per tool call on stdout (Railway logs). No arguments except an unresolved name (see server.js). */
 export function logToolCall(entry) {
    console.log(JSON.stringify({ event: 'mcp_tool_call', ...entry }));
+}
+
+/** The calls in a request to tools that can use a sign-in, with their arguments. */
+function signInCalls(body, definitions) {
+   return [body].flat().filter((m) => m?.method === 'tools/call').flatMap((m) => {
+      const def = definitions.find((d) => d.signIn && d.name === m.params?.name);
+      return def ? [{ id: m.id ?? null, tool: def.name, needed: def.signIn(m.params.arguments) }] : [];
+   });
+}
+
+/** Claude goes by the status and header; ChatGPT by `_meta` in the tool result. */
+function sendSignIn(res, id, header) {
+   res.status(401).set({ 'WWW-Authenticate': header, 'Access-Control-Expose-Headers': 'WWW-Authenticate' }).json({
+      jsonrpc: '2.0',
+      id,
+      result: {
+         isError: true,
+         content: [{ type: 'text', text: 'The player needs to connect their traveler.moe wishes first.' }],
+         _meta: { 'mcp/www_authenticate': [header] },
+      },
+   });
 }
 
 /**
@@ -66,7 +92,18 @@ export function createMcpRouter({ rateLimit: limits = MCP_RATE_LIMIT, onToolCall
       let server;
       let transport;
       try {
-         server = await createMcpServer({ definitions: await getDefinitions(), onToolCall: onToolCall ?? undefined });
+         const definitions = await getDefinitions();
+         // Checked only for these tools, so game data never waits on the database or an old token
+         const calls = signInCalls(req.body, definitions);
+         const token = bearerKey(req);
+         const user = calls.length && token ? await findAccess(token) : null;
+         const refused = !user && calls.find((c) => token || c.needed);
+         if (refused) {
+            onToolCall?.({ tool: refused.tool, ok: false, ms: 0, error: 'SignInNeeded' });
+            return sendSignIn(res, refused.id, challenge(req.get('host'), { expired: Boolean(token) }));
+         }
+
+         server = await createMcpServer({ user, canSignIn: true, definitions, onToolCall: onToolCall ?? undefined });
          transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
          res.on('close', () => {
             transport.close();
@@ -78,6 +115,10 @@ export function createMcpRouter({ rateLimit: limits = MCP_RATE_LIMIT, onToolCall
          console.error('[mcp/http] request failed:', err);
          if (!res.headersSent) sendRpcError(res, 500, -32603, 'Internal server error.');
       }
+   });
+
+   router.get('/oauth-protected-resource', (req, res) => {
+      res.set('Cache-Control', 'no-store').json(resourceMetadata(req.get('host')));
    });
 
    // Stateless server: no server-initiated SSE stream (GET) and no sessions to end (DELETE).

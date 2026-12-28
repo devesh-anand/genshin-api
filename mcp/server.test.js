@@ -54,7 +54,7 @@ describe('MCP: tool catalogue', () => {
       for (const n of [
          'search', 'list_characters', 'get_character', 'list_weapons', 'get_weapon', 'list_artifacts',
          'get_artifact', 'list_materials', 'get_material', 'list_enemies', 'get_enemy', 'get_game_info',
-         'plan_materials', 'get_farming_schedule', 'get_showcase',
+         'plan_materials', 'get_farming_schedule', 'get_showcase', 'get_event_timeline',
       ]) assert.ok(names.includes(n), `tool ${n} disappeared`);
    });
 
@@ -116,6 +116,14 @@ describe('MCP: tool calls', () => {
       const ambiguous = await call('get_character', { name: 'aether' });
       assert.equal(ambiguous.isError, true);
       assert.match(ambiguous.text, /aether-anemo/);
+   });
+
+   it('get_event_timeline gives one server its own times and stays small', async () => {
+      const r = await call('get_event_timeline', { server: 'europe' });
+      assert.equal(r.isError, false);
+      assert.equal(r.json.server, 'europe');
+      assert.ok(r.json.current.some((e) => e.name === 'Spiral Abyss' && e.ends_in));
+      assert.ok(r.text.length < 24000 && !r.text.includes('https://'), 'no links or images');
    });
 
    it('invalid arguments are rejected, not executed', async () => {

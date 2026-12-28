@@ -11,5 +11,7 @@ import { tools as enemies } from '../features/enemies/mcp.js';
 import { tools as info } from '../features/info/mcp.js';
 import { tools as planner } from '../features/planner/mcp.js';
 import { tools as showcase } from '../features/showcase/mcp.js';
+import { tools as timeline } from '../features/timeline/mcp.js';
+import { tools as wishes } from '../features/wishes/mcp.js';
 
-export const TOOLSETS = [search, characters, weapons, artifacts, materials, enemies, info, planner, showcase];
+export const TOOLSETS = [search, characters, weapons, artifacts, materials, enemies, info, planner, showcase, timeline, wishes];

@@ -13,6 +13,7 @@ npm start          # production start
 npm test           # node:test — must pass before every commit
 node --test features/characters/service.test.js   # a single file
 node scripts/sync.mjs [characters|weapons|materials|enemies]   # pull new game data (network)
+node scripts/sync-timeline.mjs [--dry]   # event and banner dates → data/timeline.json (daily in CI)
 node scripts/image-variants.mjs [--write] [--prefix nahida/]   # resized WebP copies in R2 (dry run by default)
 npm run db:generate   # write a migration after editing features/*/schema.js (commit it)
 npm run db:migrate    # apply migrations (DATABASE_URL; pglite://.pglite works with no Postgres server)
@@ -48,7 +49,7 @@ mcp/                MCP server (transport-agnostic core + entry points)
   schema.js           zod helpers: enumOf() (data-derived enums), rarityOf(), sectionsOf(), pageArgs
   stdio.js            local entry point
   http.js             /mcp router: stateless Streamable HTTP, JSON responses, own rate limit + body limit,
-                      JSON-RPC errors, one log line per tool call (never arguments)
+                      JSON-RPC errors, one log line per tool call (never arguments), 401 when a call needs sign-in
   server.test.js      MCP client tests: catalogue rules, calls, errors, registry, stdio smoke test
   http.test.js        MCP client over HTTP + transport behaviour (405/413/429, CORS, logging)
 db/                 schema.js (registry of every features/*/schema.js), migrations/ (generated, committed)
@@ -125,7 +126,8 @@ and the full add-new-characters process.
 ## MCP tools
 
 A tool definition (from `tools()` in `features/<name>/mcp.js`):
-`{ name, title, description, inputSchema: { zod shape }, handler(args, { user }) → value, access?: 'public'|'auth' }`.
+`{ name, title, description, inputSchema: { zod shape }, handler(args, { user }) → value, access?: 'public'|'auth', signIn?: (args) => boolean }`.
+`signIn` marks a tool that can use a player's own data; it returns true when this call can't work without it.
 The server JSON-encodes the return value and turns `lib/errors.js` errors into `isError` results.
 Tools are read-only by default (annotations); override with `annotations` only for tools that write.
 
@@ -136,7 +138,8 @@ Tools are read-only by default (annotations); override with `annotations` only f
 - Resolve names with the service's `find*()`; on no match return `isError` + suggestions.
 - Keep the total tool count ≲ 30 — extend existing tools before adding near-duplicates.
 - Paginate lists (`pageArgs` + `paginate()`); keep any single response well under ~6k tokens.
-- Personal-data tools (Phase 5) take the user from the auth context, never from an argument.
+- Personal-data tools take the player from `user`, never from an argument. A `uid` argument only reaches public data or
+  one of the player's own UIDs. Don't pass names from another player's uploads to the model unless our data knows them.
 - **Never write to stdout** in code the MCP server runs — stdout is the stdio protocol channel.
   Use `console.error` for diagnostics.
 
@@ -162,6 +165,12 @@ Tests that need tables call `useTestDatabase()` from `db/testing.js` (in-memory,
 - `features/wishes/pool.js` is hand-kept. When a new 5★ joins the standard pool, update it, or losing to that
   item will count as a win.
 - Never accept a wish link or authkey, even "just to fetch once".
+- AI apps never get the private key. `features/oauth` gives them their own tokens (stored as hashes) after the player approves
+  on the website's `/connect` page. `findAccess()` returns who a token speaks for; in `features/players` only `listPlayers`,
+  `onlyUid` and `findReadable` accept it, so keep every write on `hashKey(key)`. New data needs a new entry in `SCOPES`.
+- Apps identify themselves by CIMD, with registration (stateless) as the fallback. Fetching an app's address goes only through
+  `features/oauth/clientDocument.js`, which refuses private addresses, redirects and big answers. Don't add another fetch of a caller's URL.
+- Anything that retires a key must also call `oauth.disconnectAll`.
 
 ## Gotchas
 
@@ -183,7 +192,8 @@ Tests that need tables call `useTestDatabase()` from `db/testing.js` (in-memory,
 - There is no image upload endpoint: images are uploaded to R2 by the sync/populate scripts only.
 - The REST rate limiter (100 req/min/IP) is skipped in tests via `createApp({ rateLimit: false })`.
   `/mcp` has its own limiter (300/min/IP) — pass `createApp({ mcp: { rateLimit: false } })` to skip it.
-- Production path: client → Cloudflare (`genshin-api.deve.sh`, proxied) → Railway edge → app.
+- Production path: client → Cloudflare (`api.traveler.moe`, plus the older `genshin-api.deve.sh`, which a Cloudflare rule
+  redirects there except `/mcp`, `/wishes`, `/players`; both proxied) → Railway edge → app.
   Rate limits key on `lib/clientIp.js`: `trust proxy` (1 hop; `TRUST_PROXY` overrides) gives the hop
   Railway saw, and `CF-Connecting-IP` is used only when that hop is a Cloudflare IP (else it's
   spoofable via the Railway domain). Get this wrong and users share rate-limit buckets.

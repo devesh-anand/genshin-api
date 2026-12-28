@@ -238,6 +238,27 @@ Options: `--force` (regenerate up-to-date variants), `--concurrency <n>` (defaul
 
 ---
 
+### `scripts/sync-timeline.mjs` — event and banner dates
+
+Writes `data/timeline.json` for `GET /timeline`: the current version and the one before it. Needs no R2 keys.
+`.github/workflows/timeline.yml` runs it daily and opens a pull request when a date changed.
+
+```bash
+node scripts/sync-timeline.mjs --dry   # print, don't write
+```
+
+- Banner and event pages come from the Fandom wiki. An entry is kept only when its start **and** end are published:
+  the wiki leaves guesses in HTML comments, which are ignored. That is what keeps leaks out, so don't relax it.
+- The wiki is typed by hand and gets end dates wrong, so the game's own notices (yatta.moe `event.json`) override it.
+  The log lists each correction.
+- Times are stored as the game writes them: bare (`2027-01-05 17:59:59`) means that time on each server, with an
+  offset (`2026-12-16 11:00:00+08:00`) means one moment everywhere.
+- Web events, character trials, mail gifts and events with no end are left out. Spiral Abyss and Imaginarium Theater
+  run on fixed days, so `features/timeline/service.js` computes them.
+- It refuses to write when a banner features nobody, there is no character banner, or a length makes no sense.
+
+---
+
 ### `scripts/fix-images.mjs` (obsolete)
 
 Older notes mention a separate `fix-images.mjs` pass to swap Enka card/portrait/constellation art for wiki art. It was never committed, and `populate-characters.mjs` now does the wiki lookup itself. There is no script to re-upgrade a character that got the Enka fallback; that has to be done manually for now.

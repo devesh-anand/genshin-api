@@ -7,11 +7,12 @@
  * decided by the players feature.
  */
 import { z } from 'zod';
-import { ValidationError } from '../../lib/errors.js';
+import { NotFoundError, ValidationError } from '../../lib/errors.js';
+import { omitKeys } from '../../lib/objects.js';
 import { paginate } from '../../lib/paginate.js';
 import { findCharacterByExactName, findCharacterByGameId } from '../characters/service.js';
 import { findWeaponByExactName, findWeaponByGameId } from '../weapons/service.js';
-import { ensurePlayer, findOwned, findReadable, markSynced, serverOf } from '../players/service.js';
+import { ensurePlayer, findOwned, findReadable, markSynced, onlyUid, serverOf } from '../players/service.js';
 import { BANNERS, GACHA_TYPES, bannerOf, walkBanner } from './pity.js';
 import * as store from './store.js';
 
@@ -182,7 +183,7 @@ async function toBannerSummary({ banner, rows, walk }) {
 
 /**
  * Pity, guarantee and 5★ history per banner.
- * @param {string|undefined} key - private key; without one, only a public history can be read
+ * @param {string|object|undefined} key - private key, or an app's access; without one, only a public history can be read
  */
 export async function getWishes(key, uid) {
    const { player, owner } = await findReadable(key, uid, FEATURE);
@@ -204,7 +205,7 @@ export async function getWishes(key, uid) {
  */
 export async function getPulls(key, uid, query) {
    const { banner, rarity, limit, offset } = parse(querySchema, query);
-   const { player } = await findReadable(key, uid, FEATURE);
+   const { player, owner } = await findReadable(key, uid, FEATURE);
    const all = (await loadBanners(player.id))
       .filter((b) => !banner || b.banner === banner)
       .flatMap((b) => b.rows.map((row) => ({ row, banner: b.banner, pulls: b.walk.counts.get(row) ?? null })))
@@ -215,12 +216,52 @@ export async function getPulls(key, uid, query) {
    const page = paginate(all, { limit, offset });
    return {
       uid: player.uid,
+      owner,
       ...page,
       items: await Promise.all(page.items.map(async (p) => ({
          id: String(p.row.pullId), banner: p.banner, ...(await toItem(p.row)), time: p.row.time, pulls: p.pulls,
       }))),
    };
 }
+
+// ── For AI apps ───────────────────────────────────────────────────────────────
+
+export const BRIEF_FIVE_STARS = 20; // per banner; a long history would flood the model
+
+/**
+ * An item without its image. A name we don't know is whatever was uploaded, so in someone else's history
+ * it could be text aimed at the model: leave it out.
+ */
+const brief = (item, owner) => ({ ...omitKeys(item, ['img', 'id']), ...(!item.key && !owner && { name: 'Unknown item' }) });
+
+/** Runs a read for the named UID, or for the caller's only one. */
+async function readFor(who, uid, read) {
+   try {
+      return await read(uid ?? await onlyUid(who));
+   } catch (err) {
+      if (!(err instanceof NotFoundError) || who) throw err;
+      throw new NotFoundError(`${err.message} If it is the player's own UID, call again without uid so they can connect their wishes.`);
+   }
+}
+
+/** getWishes(), short enough for a model. `who`: an app's access, or null. */
+export const getWishesBrief = (who, uid) => readFor(who, uid, async (id) => {
+   const wishes = await getWishes(who, id);
+   return {
+      ...wishes,
+      banners: Object.fromEntries(Object.entries(wishes.banners).filter(([, b]) => b.total).map(([name, b]) => [name, {
+         ...b,
+         five_star_total: b.five_stars.length,
+         five_stars: b.five_stars.slice(0, BRIEF_FIVE_STARS).map((f) => brief(f, wishes.owner)),
+      }])),
+   };
+});
+
+/** getPulls(), without images and IDs. */
+export const getPullsBrief = (who, uid, query) => readFor(who, uid, async (id) => {
+   const page = await getPulls(who, id, query);
+   return { ...page, items: page.items.map((p) => brief(p, page.owner)) };
+});
 
 const UIGF_TYPE = { 400: 301 }; // UIGF groups the two character banners, which share pity
 const ITEM_TYPE = { character: 'Character', weapon: 'Weapon' };
@@ -230,7 +271,7 @@ export async function exportUigf(key, uid, { now = Date.now() } = {}) {
    const player = await findOwned(key, uid);
    const rows = await store.listPulls(player.id);
    return {
-      info: { export_timestamp: Math.floor(now / 1000), export_app: 'seven.moe', export_app_version: '1.0', version: 'v4.2' },
+      info: { export_timestamp: Math.floor(now / 1000), export_app: 'traveler.moe', export_app_version: '1.0', version: 'v4.2' },
       hk4e: [{
          uid: player.uid,
          timezone: player.utcOffset,

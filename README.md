@@ -2,7 +2,10 @@
 
 Open-source REST API for Genshin Impact character, weapon, and artifact data — including stats, talents, constellations, and images.
 
-**Base URL:** `https://genshin-api.deve.sh`
+**Base URL:** `https://api.traveler.moe`
+
+The older `https://genshin-api.deve.sh` permanently redirects here, except `/mcp`, `/wishes` and `/players`,
+which still answer there: MCP clients and the desktop app don't follow redirects to another host.
 
 For contribution guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -422,6 +425,44 @@ Errors: `400` invalid input, `404` unknown character/weapon name (with suggestio
 
 ---
 
+## Timeline
+
+### `GET /timeline`
+
+Banners, events, endgame cycles and Battle Pass periods of the current and previous version, earliest first.
+`?kind=` keeps one kind: `character-wish`, `weapon-wish`, `chronicled-wish`, `other-wish`, `event`, `endgame`,
+`battle-pass` or `miliastra`.
+
+Most in-game times are read on each server's own clock, so `starts_at` and `ends_at` hold one UTC time per server
+(TW/HK/Macao = `asia`). Only entries with published dates are listed.
+
+```json
+{
+  "updated_at": "2026-12-27T19:05:00.000Z",
+  "servers": { "asia": 8, "europe": 1, "america": -5 },
+  "versions": [{ "version": "7.3", "name": "The World She Loves", "starts_at": "2026-12-16T03:00:00.000Z" }],
+  "entries": [
+    {
+      "key": "darkest-night-turns-to-dawn-2026-12-16",
+      "name": "Darkest Night Turns to Dawn",
+      "kind": "character-wish",
+      "flagship": false,
+      "starts_at": { "asia": "2026-12-16T03:00:00.000Z", "europe": "...", "america": "..." },
+      "ends_at": { "asia": "2027-01-05T09:59:59.000Z", "europe": "...", "america": "..." },
+      "featured": [
+        { "type": "character", "key": "anastasya", "name": "Anastasya", "rarity": 5, "element": "Cryo", "img": "...", "art": "..." }
+      ],
+      "url": "https://genshin.hoyoverse.com/en/news/detail/168308"
+    }
+  ]
+}
+```
+
+`key`, `img` and `art` in `featured` are `null` for a character or weapon that isn't in the data yet. `url` is the
+official notice, or `null`.
+
+---
+
 ## Showcase
 
 ### `GET /showcase/:uid`
@@ -570,7 +611,12 @@ Otherwise they are `404`, the same as for a UID that isn't saved.
 | `POST /players/me/:uid/verify/start` | Returns a `code` to put in the in-game signature, valid for 24 hours |
 | `POST /players/me/:uid/verify/check` | Looks for the code through Enka.Network. `{ "verified": false, "check_again_at": … }` until it shows up |
 | `PATCH /players/me/:uid/sharing` | `{ "wishes": true }` makes wishes public. Needs a verified UID |
+| `GET /players/me/apps` | The AI apps you connected, with `connected_at` and `last_used_at` |
+| `POST /players/me/apps` | Approves an app's request (used by the website's `/connect` page); returns `redirect_to` |
+| `DELETE /players/me/apps/:id` | Disconnects an app at once (`204`) |
 | `GET /players/:uid` | Public: what a UID shares, or `404` |
+
+Resetting the key, or deleting your last UID, also disconnects every app.
 
 Verification proves who owns a UID. It doesn't prove that every pull is genuine, since uploads come from the player's PC.
 
@@ -640,7 +686,7 @@ Returns server status, uptime, total counts for each resource, and the showcase 
 genshin-api is also a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants
 like Claude can look up characters, weapons, artifacts, materials and enemies directly.
 
-**Hosted endpoint:** `https://genshin-api.deve.sh/mcp` (Streamable HTTP, no sign-in needed)
+**Hosted endpoint:** `https://api.traveler.moe/mcp` (Streamable HTTP; sign-in only for your own wishes)
 
 **Tools:**
 - Lookup: `search`, `list_characters`, `get_character`, `list_weapons`, `get_weapon`, `list_artifacts`,
@@ -648,6 +694,12 @@ like Claude can look up characters, weapons, artifacts, materials and enemies di
 - Planner: `plan_materials` (everything a build needs, optionally after your inventory) and
   `get_farming_schedule` (what to farm where, by weekday) — same engine as [`/planner`](#planner)
 - Showcase: `get_showcase` (a player's showcased builds by UID, with ready-made planner targets) — same data as [`/showcase`](#showcase)
+- Timeline: `get_event_timeline` (current and upcoming banners, events and resets for one server) — same data as [`/timeline`](#timeline)
+- Wishes (hosted endpoint only): `get_wishes` (pity, guarantees, 50/50s) and `get_wish_history` (single pulls)
+
+**Your own wishes:** ask "what's my pity?" and the app offers to connect. You approve once at `traveler.moe/connect`, with
+no account. The app can then read your wishes and nothing else: it never gets your private key and can't change or delete
+anything. You can disconnect it on `traveler.moe/wishes`. Wishes a player made public can be read by UID without connecting.
 
 **claude.ai / Claude apps:** Settings → Connectors → *Add custom connector* → paste the endpoint URL.
 
@@ -657,10 +709,14 @@ of Dawn for `get_weapon` and Heart of Depth for `get_artifact`; `search` shows b
 
 **Claude Code:**
 ```bash
-claude mcp add --transport http genshin https://genshin-api.deve.sh/mcp
+claude mcp add --transport http genshin https://api.traveler.moe/mcp
 ```
 
 **Other clients:** any MCP client that supports Streamable HTTP can use the URL above.
+
+**For client authors:** sign-in is OAuth 2.1 with PKCE (S256), public clients only. Use a Client ID Metadata Document
+(CIMD); dynamic registration still works for older clients. It starts from a
+`401` with `resource_metadata` on a call that needs it. Access tokens last a day, refresh tokens 90 days, and refresh tokens rotate.
 
 **Run it locally instead (stdio):**
 ```bash

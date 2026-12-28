@@ -1,0 +1,65 @@
+name: Update the event timeline
+
+on:
+  # Banner and event dates are published a few days ahead, so look every day.
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # push the data branch
+      pull-requests: write   # open the pull request
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+
+      - name: Fetch the dates
+        run: node scripts/sync-timeline.mjs | tee "$RUNNER_TEMP/log.txt"
+        shell: bash   # with pipefail, so a failed sync fails the job
+
+      # A pull request opened with GITHUB_TOKEN doesn't start its own checks, so test here first.
+      - name: Test the new data
+        run: npm test
+
+      # Same rules as sync.yml: main only takes pull requests, and the branch is rebuilt every run.
+      - name: Open a pull request (if a date changed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/timeline.json
+          if git diff --staged --quiet; then
+            echo "No new dates, nothing to open."
+            exit 0
+          fi
+          BRANCH="data-sync/timeline"
+          TITLE="data: update the event timeline ($(date -u +'%Y-%m-%d'))"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+          {
+            echo "New or changed banner and event dates. The site shows them once this is merged and deployed."
+            echo
+            echo "The next run overwrites this branch, so don't add commits to it."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/log.txt"
+            echo '```'
+            echo
+            echo "[Run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          } > "$RUNNER_TEMP/body.md"
+          NUMBER=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh pr edit "$NUMBER" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base main --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
