@@ -49,23 +49,23 @@ describe('oauth: registration and requests', () => {
       assert.throws(() => svc.registerClient({}), code('invalid_client_metadata'));
    });
 
-   it('names an app by its address, unless we know it; a claimed name counts only for local apps', () => {
-      const app = (opts) => svc.describeRequest(request(opts).query).app;
-      assert.deepEqual(app(), { name: 'Claude', host: 'claude.ai', known: true, local: false });
-      assert.deepEqual(app({ redirect: 'https://evil.example/cb', name: 'Claude' }), { name: 'evil.example', host: 'evil.example', known: false, local: false });
-      assert.deepEqual(app({ redirect: 'http://localhost/callback', name: 'Claude Code<b>' }), { name: 'Claude Codeb', host: null, known: false, local: true });
+   it('names an app by its address, unless we know it; a claimed name counts only for local apps', async () => {
+      const app = async (opts) => (await svc.describeRequest(request(opts).query)).app;
+      assert.deepEqual(await app(), { name: 'Claude', host: 'claude.ai', published_by: null, known: true, local: false });
+      assert.deepEqual(await app({ redirect: 'https://evil.example/cb', name: 'Claude' }), { name: 'evil.example', host: 'evil.example', published_by: null, known: false, local: false });
+      assert.deepEqual(await app({ redirect: 'http://localhost/callback', name: 'Claude Code<b>' }), { name: 'Claude Codeb', host: null, published_by: null, known: false, local: true });
    });
 
-   it('answers only at a registered address, ignoring the port of a local app', () => {
+   it('answers only at a registered address, ignoring the port of a local app', async () => {
       const local = request({ redirect: 'http://localhost/callback' }).query;
-      assert.ok(svc.describeRequest({ ...local, redirect_uri: 'http://localhost:51234/callback' }));
-      assert.throws(() => svc.describeRequest({ ...local, redirect_uri: 'http://localhost:51234/other' }), code('invalid_request'));
-      assert.throws(() => svc.describeRequest({ ...local, redirect_uri: CLAUDE }), code('invalid_request'));
-      assert.throws(() => svc.describeRequest({ ...request().query, redirect_uri: `${CLAUDE}/x` }), code('invalid_request'));
-      assert.throws(() => svc.describeRequest({ ...request().query, redirect_uri: 'https://claude.ai:444/api/mcp/auth_callback' }), code('invalid_request'));
+      assert.ok(await svc.describeRequest({ ...local, redirect_uri: 'http://localhost:51234/callback' }));
+      await assert.rejects(svc.describeRequest({ ...local, redirect_uri: 'http://localhost:51234/other' }), code('invalid_request'));
+      await assert.rejects(svc.describeRequest({ ...local, redirect_uri: CLAUDE }), code('invalid_request'));
+      await assert.rejects(svc.describeRequest({ ...request().query, redirect_uri: `${CLAUDE}/x` }), code('invalid_request'));
+      await assert.rejects(svc.describeRequest({ ...request().query, redirect_uri: 'https://claude.ai:444/api/mcp/auth_callback' }), code('invalid_request'));
    });
 
-   it('refuses unknown apps, missing PKCE and other servers', () => {
+   it('refuses unknown apps, missing PKCE and other servers', async () => {
       const { query } = request();
       for (const [change, name] of [
          [{ client_id: undefined }, 'invalid_client'], [{ client_id: 'nope' }, 'invalid_client'],
@@ -73,12 +73,12 @@ describe('oauth: registration and requests', () => {
          [{ code_challenge: undefined }, 'invalid_request'], [{ code_challenge_method: 'plain' }, 'invalid_request'],
          [{ response_type: 'token' }, 'unsupported_response_type'], [{ resource: 'https://evil.example/mcp' }, 'invalid_target'],
          [{ state: ['a', 'b'] }, 'invalid_request'],
-      ]) assert.throws(() => svc.describeRequest({ ...query, ...change }), code(name), JSON.stringify(change));
-      for (const resource of ['https://api.traveler.moe/mcp', 'https://genshin-api.deve.sh/mcp/']) assert.ok(svc.describeRequest({ ...query, resource }));
+      ]) await assert.rejects(svc.describeRequest({ ...query, ...change }), code(name), JSON.stringify(change));
+      for (const resource of ['https://api.traveler.moe/mcp', 'https://genshin-api.deve.sh/mcp/']) assert.ok(await svc.describeRequest({ ...query, resource }));
    });
 
    it('cancel and approve both return state and iss to the app', async () => {
-      const cancel = new URL(svc.describeRequest(request().query).cancel_url);
+      const cancel = new URL((await svc.describeRequest(request().query)).cancel_url);
       const { url } = await approved();
       for (const u of [cancel, url]) {
          assert.equal(u.origin + u.pathname, CLAUDE);

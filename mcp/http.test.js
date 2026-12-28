@@ -261,7 +261,7 @@ describe('/mcp sign-in', () => {
 
       // The website's page: show the app, then approve with the private key
       const shown = await (await fetch(`${app.base}/oauth/request${approvalUrl.search}`)).json();
-      assert.deepEqual(shown.app, { name: 'Test Host', host: null, known: false, local: true });
+      assert.deepEqual(shown.app, { name: 'Test Host', host: null, published_by: null, known: false, local: true });
       const request = Object.fromEntries(approvalUrl.searchParams);
       assert.equal((await rest('POST', '/players/me/apps', request, createKey())).status, 401, 'an unknown key cannot approve');
       const { redirect_to } = await (await rest('POST', '/players/me/apps', request)).json();

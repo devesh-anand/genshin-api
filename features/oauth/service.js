@@ -7,12 +7,14 @@
  * can only read, only what their scope names, and stop working when the player disconnects the app, resets
  * the private link or deletes their data.
  *
- * Apps register themselves (RFC 7591), but nothing is stored for it: a client_id is the registration itself,
- * encoded. All clients are public, so there is no secret to keep and nothing gained by forging one.
+ * An app's client_id is normally the address of its own description (CIMD, ./clientDocument.js). Older apps
+ * register instead (RFC 7591, deprecated in MCP). Nothing is stored for either: a registered client_id is the
+ * registration itself, encoded. All clients are public, so there is no secret to keep and nothing gained by forging one.
  */
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { z } from 'zod';
 import { AppError, NotFoundError } from '../../lib/errors.js';
+import { getClientDocument, isClientUrl } from './clientDocument.js';
 import * as store from './store.js';
 
 /** Scope → the players feature it can read. New features need a new scope, so old approvals never cover them. */
@@ -63,7 +65,8 @@ export const serverMetadata = () => ({
    issuer: issuer(),
    authorization_endpoint: `${site()}/connect`,
    token_endpoint: `${issuer()}/oauth/token`,
-   registration_endpoint: `${issuer()}/oauth/register`,
+   client_id_metadata_document_supported: true,
+   registration_endpoint: `${issuer()}/oauth/register`, // for apps without CIMD
    revocation_endpoint: `${issuer()}/oauth/revoke`,
    scopes_supported: Object.keys(SCOPES),
    response_types_supported: ['code'],
@@ -111,6 +114,9 @@ const clientSchema = z.object({
 });
 const MAX_CLIENT_ID = 4000;
 
+/** A name an app gives itself, safe to show. */
+const cleanName = (name) => name?.replace(/[^\p{L}\p{N} .()_-]/gu, '').trim().slice(0, 60) || undefined;
+
 /** RFC 7591. @param {object} input - the app's metadata; fields we don't use are ignored */
 export function registerClient(input) {
    const parsed = clientSchema.safeParse(input ?? {});
@@ -119,8 +125,8 @@ export function registerClient(input) {
    if (!redirect_uris.every(parseRedirect)) {
       throw new OAuthError('invalid_redirect_uri', 'Every redirect_uri must be https, or an app on the same computer.');
    }
-   const name = client_name?.replace(/[^\p{L}\p{N} .()_-]/gu, '').trim().slice(0, 60);
-   const client_id = Buffer.from(JSON.stringify({ n: name || undefined, r: redirect_uris })).toString('base64url');
+   const name = cleanName(client_name);
+   const client_id = Buffer.from(JSON.stringify({ n: name, r: redirect_uris })).toString('base64url');
    if (client_id.length > MAX_CLIENT_ID) throw new OAuthError('invalid_client_metadata', 'Those redirect_uris are too long.');
    return {
       client_id,
@@ -133,7 +139,27 @@ export function registerClient(input) {
    };
 }
 
-function readClient(clientId) {
+const documentSchema = z.object({
+   client_id: z.string(),
+   client_name: z.string().max(200),
+   redirect_uris: z.array(z.string()).min(1).max(50),
+   token_endpoint_auth_method: z.string().optional(),
+   token_endpoint_auth_methods_supported: z.array(z.string()).optional(), // what ChatGPT's lists, next to a preference we may not support
+   client_secret: z.undefined().optional(),
+});
+
+function parseDocument(clientId, document) {
+   const { success, data } = documentSchema.safeParse(document);
+   const methods = success ? data.token_endpoint_auth_methods_supported ?? [data.token_endpoint_auth_method ?? 'none'] : [];
+   if (!success || data.client_id !== clientId || !methods.includes('none')) {
+      throw new OAuthError('invalid_client', 'This app\'s own description is not valid, so we can\'t tell who is asking.');
+   }
+   return { client_id: clientId, client_name: cleanName(data.client_name), redirect_uris: data.redirect_uris.filter(parseRedirect), host: new URL(clientId).hostname };
+}
+
+/** `host` is who published the app's description; a registered app has none. */
+async function readClient(clientId) {
+   if (isClientUrl(clientId)) return getClientDocument(clientId, (document) => parseDocument(clientId, document));
    if (typeof clientId === 'string' && clientId.length <= MAX_CLIENT_ID) {
       try {
          const { n, r } = JSON.parse(Buffer.from(clientId, 'base64url').toString());
@@ -162,9 +188,9 @@ function withParams(uri, params) {
 
 const sameResource = (value) => origins().some((o) => value.replace(/\/$/, '') === `${o}/mcp`);
 
-function checkRequest(input) {
+async function checkRequest(input) {
    const q = input ?? {};
-   const client = readClient(q.client_id);
+   const client = await readClient(q.client_id);
    const redirectUri = q.redirect_uri ?? (client.redirect_uris.length === 1 ? client.redirect_uris[0] : undefined);
    if (typeof redirectUri !== 'string' || !client.redirect_uris.some((r) => sameRedirect(redirectUri, r))) {
       throw new OAuthError('invalid_request', 'This app asked to be answered at an address it did not register.');
@@ -180,24 +206,29 @@ function checkRequest(input) {
 
    const url = new URL(redirectUri);
    const local = isLocal(url);
-   const known = local ? undefined : KNOWN_APPS[url.hostname];
+   const known = local || (client.host && client.host !== url.hostname) ? undefined : KNOWN_APPS[url.hostname];
    return {
       client,
       redirectUri,
       state: q.state,
       challenge: q.code_challenge,
-      // A local app's name is only its own claim; the page says so
-      app: { name: known ?? (local ? client.client_name ?? null : url.hostname), host: local ? null : url.hostname, known: Boolean(known), local },
+      app: {
+         name: known ?? (local ? client.client_name ?? null : url.hostname),
+         host: local ? null : url.hostname,
+         published_by: client.host ?? null,
+         known: Boolean(known),
+         local, // any program on the computer can use another's name and publisher; the page says so
+      },
    };
 }
 
 /**
  * What the approval page shows, and where "Cancel" goes.
  * @param {object} query - the parameters the app opened the page with
- * @throws {OAuthError} the request is broken: show the message, never redirect
+ * @throws {OAuthError|UnavailableError} the request is broken or can't be checked: show the message, never redirect
  */
-export function describeRequest(query) {
-   const r = checkRequest(query);
+export async function describeRequest(query) {
+   const r = await checkRequest(query);
    return {
       app: r.app,
       reads: Object.values(SCOPES),
@@ -210,7 +241,7 @@ export function describeRequest(query) {
  * @returns {Promise<{ redirect_to: string }>} where to send the browser, with the one-time code
  */
 export async function approve(keyHash, query, { now = Date.now() } = {}) {
-   const r = checkRequest(query);
+   const r = await checkRequest(query);
    const code = secret();
    const expiresAt = new Date(now + CODE_TTL_MS);
    await store.insertConnection({

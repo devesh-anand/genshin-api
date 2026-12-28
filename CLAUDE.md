@@ -168,6 +168,8 @@ Tests that need tables call `useTestDatabase()` from `db/testing.js` (in-memory,
 - AI apps never get the private key. `features/oauth` gives them their own tokens (stored as hashes) after the player approves
   on the website's `/connect` page. `findAccess()` returns who a token speaks for; in `features/players` only `listPlayers`,
   `onlyUid` and `findReadable` accept it, so keep every write on `hashKey(key)`. New data needs a new entry in `SCOPES`.
+- Apps identify themselves by CIMD, with registration (stateless) as the fallback. Fetching an app's address goes only through
+  `features/oauth/clientDocument.js`, which refuses private addresses, redirects and big answers. Don't add another fetch of a caller's URL.
 - Anything that retires a key must also call `oauth.disconnectAll`.
 
 ## Gotchas

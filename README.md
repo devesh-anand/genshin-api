@@ -714,7 +714,8 @@ claude mcp add --transport http genshin https://api.traveler.moe/mcp
 
 **Other clients:** any MCP client that supports Streamable HTTP can use the URL above.
 
-**For client authors:** sign-in is OAuth 2.1 with PKCE (S256) and dynamic registration, public clients only. It starts from a
+**For client authors:** sign-in is OAuth 2.1 with PKCE (S256), public clients only. Use a Client ID Metadata Document
+(CIMD); dynamic registration still works for older clients. It starts from a
 `401` with `resource_metadata` on a call that needs it. Access tokens last a day, refresh tokens 90 days, and refresh tokens rotate.
 
 **Run it locally instead (stdio):**

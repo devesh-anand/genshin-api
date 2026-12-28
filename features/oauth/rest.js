@@ -17,7 +17,7 @@ router.post('/revoke', handle(async (req, res) => {
    res.end();
 }));
 // For the website's approval page. Approving is POST /players/me/apps, which needs the private key.
-router.get('/request', handle(async (req, res) => res.send(oauth.describeRequest(req.query))));
+router.get('/request', handle(async (req, res) => res.send(await oauth.describeRequest(req.query))));
 router.use(oauthErrors);
 
 export default router;
