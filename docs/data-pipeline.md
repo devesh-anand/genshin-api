@@ -241,7 +241,8 @@ Options: `--force` (regenerate up-to-date variants), `--concurrency <n>` (defaul
 ### `scripts/sync-timeline.mjs` — event and banner dates
 
 Writes `data/timeline.json` for `GET /timeline`: everything since version 7.0 (`FIRST_VERSION`). Needs no R2 keys.
-`.github/workflows/timeline.yml` runs it daily and opens a pull request when a date changed.
+`.github/workflows/timeline.yml` runs it daily. When a date changed it opens a pull request
+and, as the sync and the tests have passed by then, merges it. The weekly `sync.yml` still waits for a person.
 
 ```bash
 node scripts/sync-timeline.mjs --dry   # print, don't write
