@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write        # push the data branch
-      pull-requests: write   # open the pull request
+      pull-requests: write   # open and merge the pull request
 
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +29,9 @@ jobs:
       - name: Test the new data
         run: npm test
 
-      # Same rules as sync.yml: main only takes pull requests, and the branch is rebuilt every run.
-      - name: Open a pull request (if a date changed)
+      # main only takes pull requests, and the branch is rebuilt every run. Unlike sync.yml this one merges itself:
+      # it can only hold data/timeline.json, and a failed sync or test stops the job before this step.
+      - name: Open and merge a pull request (if a date changed)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -47,7 +48,7 @@ jobs:
           git commit -m "$TITLE"
           git push --force origin "$BRANCH"
           {
-            echo "New or changed banner and event dates. The site shows them once this is merged and deployed."
+            echo "New or changed banner and event dates. Merges itself: the sync's checks and the tests passed in the run below."
             echo
             echo "The next run overwrites this branch, so don't add commits to it."
             echo
@@ -63,3 +64,10 @@ jobs:
           else
             gh pr create --head "$BRANCH" --base main --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
           fi
+          # GitHub needs a moment to work out whether a fresh branch can be merged. The commit is pinned, so only
+          # what was tested goes in. If every try fails the job fails, which sends an email.
+          for try in 1 2 3 4 5; do
+            sleep 10
+            gh pr merge "$BRANCH" --squash --match-head-commit "$(git rev-parse HEAD)" && exit 0
+          done
+          exit 1
